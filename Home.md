@@ -1,5 +1,6 @@
-# Edamame Threat Model Wiki
+# Edamame Threat Models Wiki
 
+## macOS
 
 English: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-macOS-EN
 
