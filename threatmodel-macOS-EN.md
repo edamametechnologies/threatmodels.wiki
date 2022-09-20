@@ -121,7 +121,7 @@ Contents
 ## Threat
 
 
-**Dimension : system services**
+**Dimension : system services / Severity : 5**
 
 Edamame's Helper software is not running or requires an update. It's required for maximum Security Score analysis.
 ## Implementation
@@ -150,7 +150,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 5**
 
 You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your computer is or can be remotely administered by a 3rd party. If this is your personal computer, this is a grave threat and the profiles should be removed.
 ## Implementation
@@ -176,7 +176,7 @@ https://en.wikipedia.org/wiki/Mobile_device_management
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 5**
 
 Your computer is or can be remotely administered by a 3rd party using the JAMF MDM framework. If this is your personal computer, this is a grave threat and JAMF should be removed.
 ## Implementation
@@ -202,7 +202,7 @@ https://www.jamf.com/en
 ## Threat
 
 
-**Dimension : network**
+**Dimension : network / Severity : 1**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_wake_network_access_disable*
 
@@ -233,7 +233,7 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 ## Threat
 
 
-**Dimension : applications**
+**Dimension : applications / Severity : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_software_update_app_update_enforce*
 
@@ -264,7 +264,7 @@ Applications are constantly updated to fix potential security issues. It's your 
 ## Threat
 
 
-**Dimension : network**
+**Dimension : network / Severity : 2**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_enable*
 
@@ -295,7 +295,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 ## Threat
 
 
-**Dimension : credentials**
+**Dimension : credentials / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_automatic_login_disable*
 
@@ -323,7 +323,7 @@ https://www.youtube.com/watch?v=G89On8uvQuQ
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_ssh_disable*
 
@@ -354,7 +354,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_remote_management_disable*
 
@@ -385,7 +385,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 ## Threat
 
 
-**Dimension : system services**
+**Dimension : system services / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_smbd_disable*
 
@@ -416,7 +416,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_rae_disable*
 
@@ -447,7 +447,7 @@ Remote events are enabled. While this could be intentional we strongly recommend
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 4**
 
 It seems your computer hard disk has been encrypted by your employer. It means that they could potentially decrypt it if you give the computer back to them. You should suppress that possibility.
 ## Implementation
@@ -470,7 +470,7 @@ https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-
 ## Threat
 
 
-**Dimension : system services**
+**Dimension : system services / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_filevault_enforce*
 
@@ -495,7 +495,7 @@ https://www.youtube.com/watch?v=ETgLlx3Npqg
 ## Threat
 
 
-**Dimension : applications**
+**Dimension : applications / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/os_gatekeeper_enable*
 
@@ -526,7 +526,7 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_install_macos_updates_enforce, macos_security/sysprefs_software_update_download_enforce*
 
@@ -557,7 +557,7 @@ System updates are manual. Your really should turn on automatic system updates t
 ## Threat
 
 
-**Dimension : network**
+**Dimension : network / Severity : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
 
@@ -588,7 +588,7 @@ Your computer will respond if anything on the network is trying to check its pre
 ## Threat
 
 
-**Dimension : credentials**
+**Dimension : credentials / Severity : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_screensaver_ask_for_password_delay_enforce*
 
@@ -613,7 +613,7 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 ## Threat
 
 
-**Dimension : applications**
+**Dimension : applications / Severity : 4**
 
 You don't have any antivirus installed. We recommend you to install one.
 ## Implementation
@@ -636,7 +636,7 @@ https://support.malwarebytes.com/hc/en-us/articles/360039023473-Uninstall-and-re
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 5**
 
 *Tags : CIS Benchmark Level 1, macos_security/os_sip_enable*
 
@@ -661,7 +661,7 @@ https://www.youtube.com/watch?v=StAn0ZHiXTc
 ## Threat
 
 
-**Dimension : system services**
+**Dimension : system services / Severity : 2**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_guest_account_disable*
 
@@ -692,7 +692,7 @@ Guest account is enabled. This is usually fine but it's not that easy to limit a
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 3**
 
 A special system user has been configured on your computer. This is unusual and should be disabled immediately.
 ## Implementation
@@ -715,7 +715,7 @@ https://www.youtube.com/watch?v=Sx8o8C1oqyc
 ## Threat
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Severity : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_system_wide_preferences_configure*
 

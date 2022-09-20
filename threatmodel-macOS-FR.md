@@ -121,7 +121,7 @@ Contents
 ## Menace
 
 
-**Dimension : system services**
+**Dimension : system services / Sévérité : 5**
 
 Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d'être mis à jour. Il est requis pour une analyse complète du score de sécurité.
 ## Implémentation
@@ -150,7 +150,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 5**
 
 Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre ordinateur. Cela signifie que votre ordinateur est, ou peut être, administré à distance par un tiers. S'il s'agit de votre ordinateur personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
 ## Implémentation
@@ -176,7 +176,7 @@ https://fr.wikipedia.org/wiki/Mobile_device_management
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 5**
 
 Votre ordinateur est, ou peut être, administré à distance par un tiers à l'aide du framework JAMF MDM. S'il s'agit de votre ordinateur personnel, il s'agit d'une grave menace et JAMF doit être supprimé.
 ## Implémentation
@@ -202,7 +202,7 @@ https://www.jamf.com/fr
 ## Menace
 
 
-**Dimension : network**
+**Dimension : network / Sévérité : 1**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_wake_network_access_disable*
 
@@ -233,7 +233,7 @@ Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre or
 ## Menace
 
 
-**Dimension : applications**
+**Dimension : applications / Sévérité : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_software_update_app_update_enforce*
 
@@ -264,7 +264,7 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 ## Menace
 
 
-**Dimension : network**
+**Dimension : network / Sévérité : 2**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_enable*
 
@@ -295,7 +295,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 ## Menace
 
 
-**Dimension : credentials**
+**Dimension : credentials / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_automatic_login_disable*
 
@@ -321,7 +321,7 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_ssh_disable*
 
@@ -352,7 +352,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_remote_management_disable*
 
@@ -383,7 +383,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 ## Menace
 
 
-**Dimension : system services**
+**Dimension : system services / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_smbd_disable*
 
@@ -414,7 +414,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_rae_disable*
 
@@ -445,7 +445,7 @@ Les événements à distance sont activés. Bien que cela puisse être intention
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 4**
 
 Il semble que le disque dur de votre ordinateur ait été crypté par votre employeur. Cela signifie qu'ils pourraient potentiellement le déchiffrer si vous leur rendez l'ordinateur. Vous devriez supprimer cette possibilité.
 ## Implémentation
@@ -468,7 +468,7 @@ https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojav
 ## Menace
 
 
-**Dimension : system services**
+**Dimension : system services / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_filevault_enforce*
 
@@ -493,7 +493,7 @@ https://www.youtube.com/watch?v=Ovr9nyIagTY
 ## Menace
 
 
-**Dimension : applications**
+**Dimension : applications / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/os_gatekeeper_enable*
 
@@ -524,7 +524,7 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 4**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_install_macos_updates_enforce, macos_security/sysprefs_software_update_download_enforce*
 
@@ -555,7 +555,7 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 ## Menace
 
 
-**Dimension : network**
+**Dimension : network / Sévérité : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
 
@@ -586,7 +586,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 ## Menace
 
 
-**Dimension : credentials**
+**Dimension : credentials / Sévérité : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_screensaver_ask_for_password_delay_enforce*
 
@@ -611,7 +611,7 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 ## Menace
 
 
-**Dimension : applications**
+**Dimension : applications / Sévérité : 4**
 
 Vous n'avez pas d'antivirus installé. Nous vous recommandons d'en installer un.
 ## Implémentation
@@ -634,7 +634,7 @@ https://support.malwarebytes.com/hc/en-us/articles/360039023473-Uninstall-and-re
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 5**
 
 *Tags : CIS Benchmark Level 1, macos_security/os_sip_enable*
 
@@ -657,7 +657,7 @@ https://www.remosoftware.com/info/fr/comment-activer-ou-desactiver-la-protection
 ## Menace
 
 
-**Dimension : system services**
+**Dimension : system services / Sévérité : 2**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_guest_account_disable*
 
@@ -688,7 +688,7 @@ Le compte invité est activé. C'est généralement bien, mais il n'est pas si f
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 3**
 
 Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci est inhabituel et doit être désactivé immédiatement.
 ## Implémentation
@@ -711,7 +711,7 @@ https://www.youtube.com/watch?v=Bw05ksrrD4g
 ## Menace
 
 
-**Dimension : system integrity**
+**Dimension : system integrity / Sévérité : 3**
 
 *Tags : CIS Benchmark Level 1, macos_security/sysprefs_system_wide_preferences_configure*
 
