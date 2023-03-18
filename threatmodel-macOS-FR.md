@@ -115,6 +115,16 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Apple ID compromise](#apple-id-compromise)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
+* [Votre OS n'est pas à jour](#votre-os-nest-pas--jour)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 
 # Edamame Helper inactif
 
@@ -136,7 +146,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|https://edamametechnologies.sharepoint.com/:u:/s/Edamame/EeIiEYDymUtGty6lzLalsq0Bjq2Xkf0SFA5peD7ijrSfww?e=L2hn5R|
+|macOS 12|Ligne de commande|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EW70U3YGjwdFryyIzVo3maMBNE6XAb0ZabQ0Bi0uAw5vsQ?e=7kVnf4|
 
 ## Remédiation
   
@@ -736,3 +746,50 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
+
+# Apple ID compromise
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 1**
+
+Votre e-mail Apple ID est apparue récemment dans une fuite de données, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|pwned -i 7|
+
+## Retour en arrière
+
+
+https://haveibeenpwned.com/
+## Remédiation
+
+
+https://haveibeenpwned.com/
+# Votre OS n'est pas à jour
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 2**
+
+Votre système d'exploitation n'est pas à jour, veuillez procéder à la mise à niveau de votre système d'exploitation pour obtenir les derniers correctifs de sécurité.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
+
+## Retour en arrière
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+## Remédiation
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
