@@ -115,6 +115,16 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Compromised Apple ID](#compromised-apple-id)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
+* [Your OS is not up to date](#your-os-is-not-up-to-date)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 
 # Edamame helper inactive
 
@@ -136,7 +146,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|https://edamametechnologies.sharepoint.com/:u:/s/Edamame/EeIiEYDymUtGty6lzLalsq0Bjq2Xkf0SFA5peD7ijrSfww?e=L2hn5R|
+|macOS 12|Command line|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EW70U3YGjwdFryyIzVo3maMBNE6XAb0ZabQ0Bi0uAw5vsQ?e=7kVnf4|
 
 ## Remediation
   
@@ -740,3 +750,50 @@ Your computer system settings can be modified by any users. You should restrict 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
+
+# Compromised Apple ID
+
+## Threat
+
+
+**Dimension : credentials / Severity : 1**
+
+Your Apple ID email has recently appeared in a data breach, please review the breach and change your passwords accordingly.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|admin|pwned -i 7|
+
+## Rollback
+
+
+https://haveibeenpwned.com/
+## Remediation
+
+
+https://haveibeenpwned.com/
+# Your OS is not up to date
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 2**
+
+Your operating system is not up to date, please proceed to upgrade of your operating system to get the latest security patches.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
+
+## Rollback
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+## Remediation
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
