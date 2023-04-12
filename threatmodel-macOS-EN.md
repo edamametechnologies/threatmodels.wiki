@@ -756,7 +756,7 @@ Your computer system settings can be modified by any users. You should restrict 
 ## Threat
 
 
-**Dimension : credentials / Severity : 1**
+**Dimension : credentials / Severity : 4**
 
 Your Apple ID email has recently appeared in a data breach, please review the breach and change your passwords accordingly.
 ## Implementation
@@ -764,12 +764,15 @@ Your Apple ID email has recently appeared in a data breach, please review the br
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|pwned -i 7|
+|macOS 12|Command line|user|pwned -i 365|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||digitalidentity_manager|
 
-https://haveibeenpwned.com/
 ## Remediation
 
 
@@ -779,9 +782,9 @@ https://haveibeenpwned.com/
 ## Threat
 
 
-**Dimension : system integrity / Severity : 2**
+**Dimension : system integrity / Severity : 3**
 
-Your operating system is not up to date, please proceed to upgrade of your operating system to get the latest security patches.
+Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
 ## Implementation
   
 
