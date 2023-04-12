@@ -752,7 +752,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 ## Menace
 
 
-**Dimension : credentials / Sévérité : 1**
+**Dimension : credentials / Sévérité : 4**
 
 Votre e-mail Apple ID est apparue récemment dans une fuite de données, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
 ## Implémentation
@@ -760,12 +760,15 @@ Votre e-mail Apple ID est apparue récemment dans une fuite de données, veuille
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|pwned -i 7|
+|macOS 12|Ligne de commande|user|pwned -i 365|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||digitalidentity_manager|
 
-https://haveibeenpwned.com/
 ## Remédiation
 
 
@@ -775,9 +778,9 @@ https://haveibeenpwned.com/
 ## Menace
 
 
-**Dimension : system integrity / Sévérité : 2**
+**Dimension : system integrity / Sévérité : 3**
 
-Votre système d'exploitation n'est pas à jour, veuillez procéder à la mise à niveau de votre système d'exploitation pour obtenir les derniers correctifs de sécurité.
+Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
   
 
