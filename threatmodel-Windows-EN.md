@@ -109,11 +109,22 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Command line|admin|echo nohelper|
+|Windows 12|Command line|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { "" } else { "no helper" }; $result
+|
 
 ## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Command line|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EY31rA1xkKpIpnvVrz95Zv4BGesgmjBSl9xuzCZx6hDk8w?e=rlaNKz|
 
 ## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Command line|user|h|
 
 # Cached logon credentials enabled
 
@@ -128,21 +139,21 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -eq 1) { 'Password caching is disabled' } else { '' }|
+|Windows 10|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -eq 1) { 'Password caching is disabled' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
 # Windows Defender Disabled
 
@@ -159,7 +170,7 @@ Windows Defender is a built-in antivirus and antimalware software that comes wit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true) { 'Real-time monitoring is disabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true) { 'Real-time monitoring is disabled' } else { '' }|
 
 ## Rollback
   
@@ -190,21 +201,21 @@ Automatic updates of App store apps is disabled which may result in outdated app
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore' -ErrorAction SilentlyContinue).AutoDownload -ne 4) { 'Automatic updates of App store apps disabled' } else { '' }|
+|windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore' -ErrorAction SilentlyContinue).AutoDownload -ne 4) { 'Automatic updates of App store apps disabled' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore" /v AutoDownload /t REG_DWORD /d 4 /f|
+|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore" /v AutoDownload /t REG_DWORD /d 2 /f|
+|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # User Account Control disabled
 
@@ -221,21 +232,21 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue).EnableLUA -eq 0) { 'UAC disabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue).EnableLUA -eq 0) { 'UAC disabled' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System -Name EnableLUA -Value 1 -Type DWord|
+|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System -Name EnableLUA -Value 0 -Type DWord|
+|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
 
 # SMBv1 Protocol Enabled
 
@@ -252,14 +263,14 @@ The SMBv1 protocol is enabled on your system. This protocol is outdated and has 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Command line|admin|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
 
 ## Remediation
   
@@ -281,7 +292,7 @@ Automatic logon allows the system to automatically log on a user after booting u
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).AutoAdminLogon -eq '1') { 'Automatic logon enabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).AutoAdminLogon -eq '1') { 'Automatic logon enabled' } else { '' }|
 
 ## Rollback
   
@@ -312,7 +323,7 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { 'Windows Script Host enabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { 'Windows Script Host enabled' } else { '' }|
 
 ## Rollback
   
@@ -343,7 +354,7 @@ RDP allows users to remotely access and control a Windows computer from another 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue) -eq 0) { 'Terminal Services connections allowed' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue) -eq 0) { 'Terminal Services connections allowed' } else { '' }|
 
 ## Rollback
   
@@ -374,7 +385,7 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name NoAutoUpdate -ErrorAction SilentlyContinue) -ne $null) { 'NoAutoUpdate is set' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name NoAutoUpdate -ErrorAction SilentlyContinue) -ne $null) { 'NoAutoUpdate is set' } else { '' }|
 
 ## Rollback
   
@@ -405,7 +416,7 @@ The Guest account is a default account in Windows, which allows users to access 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-WmiObject -Class Win32_UserAccount \| Where-Object {$_.Name -eq 'Guest'} \| Select-Object -Property Name).Name -eq 'Guest') { 'Guest account exists' } else { '' }|
+|Windows 10|Command line|user|if((Get-WmiObject -Class Win32_UserAccount \| Where-Object {$_.Name -eq 'Guest'} \| Select-Object -Property Name).Name -eq 'Guest') { 'Guest account exists' } else { '' }|
 
 ## Rollback
   
@@ -436,7 +447,7 @@ Autoplay is a feature in Windows that can automatically launch an application wh
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue).NoDriveTypeAutoRun -ne 0xFF) { 'Autoplay enabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue).NoDriveTypeAutoRun -ne 0xFF) { 'Autoplay enabled' } else { '' }|
 
 ## Rollback
   
@@ -467,7 +478,7 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((net user Administrator \| findstr /C:"Account active") -match 'Yes') { 'Administrator account is active' } else { '' }|
+|Windows 10|Command line|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
 
 ## Rollback
   
@@ -498,21 +509,21 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-NetFirewallProfile -All \| Where-Object { $_.Enabled -eq 'False' })) { 'One or more firewall profiles are disabled' } else { '' }|
+|Windows 10|Command line|user|if((Get-NetFirewallProfile -All \| Where-Object { $_.Enabled -eq 'False' })) { 'One or more firewall profiles are disabled' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|powershell -Command Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
+|Windows 10|Command line|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|powershell -Command Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
+|Windows 10|Command line|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
 
 # Remote Registry Service enabled
 
@@ -529,7 +540,7 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-Service -Name RemoteRegistry).Status -eq 'Running') { 'RemoteRegistry service is running' } else { '' }|
+|Windows 10|Command line|user|if((Get-Service -Name RemoteRegistry).Status -eq 'Running') { 'RemoteRegistry service is running' } else { '' }|
 
 ## Rollback
   
@@ -560,7 +571,7 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 0|Command line|admin|if(((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -ErrorAction SilentlyContinue).LmCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { 'Weak NTLM settings' } else { '' }|
+|Windows 0|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -ErrorAction SilentlyContinue).LmCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { 'Weak NTLM settings' } else { '' }|
 
 ## Rollback
   
@@ -591,21 +602,21 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
+|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v "RunAsPPL" /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|user|reg admin 'HKLM\SYSTEM\CurrentControlSet\Control\Lsa' /v 'RunAsPPL' /t REG_DWORD /d 1 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v "RunAsPPL" /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|admin|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
 
 # PowerShell execution policy not set to RemoteSigned
 
@@ -622,7 +633,7 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|if((Get-ExecutionPolicy) -ne 'RemoteSigned') { 'Execution Policy not RemoteSigned' } else { '' }|
+|Windows 10|Command line|user|if((Get-ExecutionPolicy) -ne 'RemoteSigned') { 'Execution Policy not RemoteSigned' } else { '' }|
 
 ## Rollback
   

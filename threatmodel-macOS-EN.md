@@ -756,7 +756,7 @@ Your computer system settings can be modified by any users. You should restrict 
 ## Threat
 
 
-**Dimension : credentials / Severity : 4**
+**Dimension : credentials / Severity : 1**
 
 Your Apple ID email has recently appeared in a data breach, please review the breach and change your passwords accordingly.
 ## Implementation
@@ -782,7 +782,7 @@ https://haveibeenpwned.com/
 ## Threat
 
 
-**Dimension : system integrity / Severity : 3**
+**Dimension : system integrity / Severity : 2**
 
 Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
 ## Implementation
