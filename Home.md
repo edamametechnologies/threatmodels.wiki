@@ -12,3 +12,14 @@ English: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Wi
 
 French: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Windows-FR
 
+## iOS
+ 
+English: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-iOS-EN
+
+French: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-iOS-FR
+
+## Linux
+ 
+English: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-EN
+
+French: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-FR
