@@ -146,7 +146,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EW70U3YGjwdFryyIzVo3maMBNE6XAb0ZabQ0Bi0uAw5vsQ?e=7kVnf4|
+|macOS 12|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/macos/|
 
 ## Remédiation
   

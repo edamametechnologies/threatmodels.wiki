@@ -113,7 +113,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Ligne de commande|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EY31rA1xkKpIpnvVrz95Zv4BGesgmjBSl9xuzCZx6hDk8w?e=rlaNKz|
+|Windows 12|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/windows/|
 
 ## Remédiation
   
