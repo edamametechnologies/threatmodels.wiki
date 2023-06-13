@@ -1,5 +1,7 @@
 # Edamame Threat Models Wiki
 
+The threat models are update with the most recent version available at https://github.com/edamametechnologies/threatmodels
+
 ## macOS
  
 English: https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-macOS-EN
