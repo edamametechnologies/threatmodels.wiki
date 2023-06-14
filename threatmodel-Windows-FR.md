@@ -78,6 +78,8 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Protocoles LM et NTLMv1 activés](#protocoles-lm-et-ntlmv1-activs)
+	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
@@ -544,6 +546,16 @@ Le Service Registre distant permet l'accès distant au Registre de Windows. Cela
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|admin|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
 
+# Protocoles LM et NTLMv1 activés
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 5**
+
+*Tags : CIS Benchmark Level 1, windows_security/cred_lm_ntlmv1*
+
+Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et peu sûrs. Ils doivent être désactivés pour prévenir les menaces potentielles à la sécurité. Le fait de laisser ces protocoles activés peut permettre à des attaquants de déchiffrer des mots de passe et d'obtenir un accès non autorisé à des informations sensibles.
 ## Implémentation
   
 
