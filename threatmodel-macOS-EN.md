@@ -490,7 +490,7 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|fdesetup isactive \| grep false|
+|macOS 12|Command line|admin|fdesetup isactive \| grep false|
 
 ## Rollback
 

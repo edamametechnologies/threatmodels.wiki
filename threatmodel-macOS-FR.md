@@ -488,7 +488,7 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|fdesetup isactive \| grep false|
+|macOS 12|Ligne de commande|admin|fdesetup isactive \| grep false|
 
 ## Retour en arrière
 
