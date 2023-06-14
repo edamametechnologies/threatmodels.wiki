@@ -146,7 +146,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EW70U3YGjwdFryyIzVo3maMBNE6XAb0ZabQ0Bi0uAw5vsQ?e=7kVnf4|
+|macOS 12|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/macos/|
 
 ## Remédiation
   
@@ -168,14 +168,14 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|profiles list \| grep profileIdentifier|
+|macOS 12|Ligne de commande|system|profiles -P \| grep profileIdentifier|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|profiles remove -all|
+|macOS 12|Ligne de commande|system|profiles remove -all -forced|
 
 ## Remédiation
 
@@ -341,7 +341,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|systemsetup -getremotelogin \| grep On|
+|macOS 12|Ligne de commande|user|systemsetup -getremotelogin \| grep On|
 
 ## Retour en arrière
   
@@ -434,7 +434,7 @@ Les événements à distance sont activés. Bien que cela puisse être intention
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|launchctl print-disabled system \| grep com.apple.AEServer \| grep false|
+|macOS 12|Ligne de commande|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep false|
 
 ## Retour en arrière
   
@@ -463,7 +463,7 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|fdesetup hasinstitutionalrecoverykey \| grep true|
+|macOS 12|Ligne de commande|admin|fdesetup hasinstitutionalrecoverykey \| grep true|
 
 ## Retour en arrière
 
@@ -513,7 +513,7 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|spctl --status \| grep disabled|
+|macOS 12|Ligne de commande|user|spctl --status \| grep disabled|
 
 ## Retour en arrière
   

@@ -146,7 +146,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EW70U3YGjwdFryyIzVo3maMBNE6XAb0ZabQ0Bi0uAw5vsQ?e=7kVnf4|
+|macOS 12|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/macos/|
 
 ## Remediation
   
@@ -168,14 +168,14 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|profiles list \| grep profileIdentifier|
+|macOS 12|Command line|system|profiles -P \| grep profileIdentifier|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|profiles remove -all|
+|macOS 12|Command line|system|profiles remove -all -forced|
 
 ## Remediation
 
@@ -343,7 +343,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|systemsetup -getremotelogin \| grep On|
+|macOS 12|Command line|user|systemsetup -getremotelogin \| grep On|
 
 ## Rollback
   
@@ -436,7 +436,7 @@ Remote events are enabled. While this could be intentional we strongly recommend
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|launchctl print-disabled system \| grep com.apple.AEServer \| grep false|
+|macOS 12|Command line|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep false|
 
 ## Rollback
   
@@ -465,7 +465,7 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|fdesetup hasinstitutionalrecoverykey \| grep true|
+|macOS 12|Command line|admin|fdesetup hasinstitutionalrecoverykey \| grep true|
 
 ## Rollback
 
@@ -515,7 +515,7 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|spctl --status \| grep disabled|
+|macOS 12|Command line|user|spctl --status \| grep disabled|
 
 ## Rollback
   
