@@ -117,7 +117,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/windows/|
+|Windows 12|Command line|user|https://edamamecompany.sharepoint.com/:u:/s/Anyone/EY31rA1xkKpIpnvVrz95Zv4BGesgmjBSl9xuzCZx6hDk8w?e=rlaNKz|
 
 ## Remediation
   
