@@ -120,12 +120,9 @@ Edamame's Helper software is not running or requires an update. It's required fo
 |Windows 12|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/windows/|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 12|Command line|user|h|
 
+https://www.youtube.com/watch?v=xORy1bFBKCI
 # Cached logon credentials enabled
 
 ## Threat
