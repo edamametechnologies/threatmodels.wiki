@@ -143,14 +143,14 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
 # Windows Defender Disabled
 
@@ -174,14 +174,14 @@ Windows Defender is a built-in antivirus and antimalware software that comes wit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-MpPreference -DisableRealtimeMonitoring $false|
+|Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $false|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-MpPreference -DisableRealtimeMonitoring $true|
+|Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
 # Automatic updates of App store apps disabled
 
@@ -205,14 +205,14 @@ Automatic updates of App store apps is disabled which may result in outdated app
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
+|windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
+|windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # User Account Control disabled
 
@@ -236,14 +236,14 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
 
 # SMBv1 Protocol Enabled
 
@@ -267,14 +267,14 @@ The SMBv1 protocol is enabled on your system. This protocol is outdated and has 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Command line|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Command line|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
 
 # Automatic logon enabled
 
@@ -296,14 +296,14 @@ Automatic logon allows the system to automatically log on a user after booting u
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
 # Windows Script Host enabled
 
@@ -327,14 +327,14 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 0 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 1 /f|
 
 # Remote Desktop Protocol (RDP) enabled
 
@@ -358,14 +358,14 @@ RDP allows users to remotely access and control a Windows computer from another 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0|
 
 # Windows Update disabled
 
@@ -389,14 +389,14 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 0 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 1 /f|
 
 # Guest account enabled
 
@@ -420,14 +420,14 @@ The Guest account is a default account in Windows, which allows users to access 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Disable-LocalUser -Name Guest|
+|Windows 10|Command line|system|Disable-LocalUser -Name Guest|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Enable-LocalUser -Name Guest|
+|Windows 10|Command line|system|Enable-LocalUser -Name Guest|
 
 # Autoplay enabled
 
@@ -451,14 +451,14 @@ Autoplay is a feature in Windows that can automatically launch an application wh
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
+|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
 
 # Built-in Administrator account enabled
 
@@ -482,14 +482,14 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|net user Administrator /active:no|
+|Windows 10|Command line|system|net user Administrator /active:no|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|net user Administrator /active:yes|
+|Windows 10|Command line|system|net user Administrator /active:yes|
 
 # Windows Firewall disabled
 
@@ -513,14 +513,14 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
+|Windows 10|Command line|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
+|Windows 10|Command line|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
 
 # Remote Registry Service enabled
 
@@ -544,14 +544,14 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
+|Windows 10|Command line|system|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
+|Windows 10|Command line|system|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
 
 # LM and NTLMv1 protocols enabled
 
@@ -575,14 +575,14 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 0|Command line|admin|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
+|Windows 0|Command line|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 0|Command line|admin|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '1' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '262144' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
+|Windows 0|Command line|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '1' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '262144' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
 # Lsass.exe process protection not enabled
 
@@ -613,7 +613,7 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
 
 # PowerShell execution policy not set to RemoteSigned
 
@@ -637,11 +637,11 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|

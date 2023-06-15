@@ -133,14 +133,14 @@ https://www.youtube.com/watch?v=cOmJt_U8WMs
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
 # Windows Defender désactivé
 
@@ -164,14 +164,14 @@ Windows Defender est un logiciel antivirus et antimalware intégré à Windows. 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-MpPreference -DisableRealtimeMonitoring $false|
+|Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $false|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-MpPreference -DisableRealtimeMonitoring $true|
+|Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
 # Mises à jour automatiques des applications du Windows Store désactivées
 
@@ -195,14 +195,14 @@ Les mises à jour automatiques des applications du Windows Store sont désactiv�
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
+|windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
+|windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # Contrôle de compte d'utilisateur désactivé
 
@@ -226,14 +226,14 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
 
 # Protocole SMBv1 activé
 
@@ -257,14 +257,14 @@ Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Ligne de commande|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Ligne de commande|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
 
 # Connexion automatique activée
 
@@ -286,14 +286,14 @@ La connexion automatique permet au système de connecter automatiquement un util
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
 # Windows Script Host activé
 
@@ -317,14 +317,14 @@ Windows Script Host est un environnement de script Windows intégré qui permet 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 0 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 1 /f|
 
 # Protocole de Bureau à distance (RDP) activé
 
@@ -348,14 +348,14 @@ RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateu
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0|
 
 # Mise à jour Windows désactivée
 
@@ -379,14 +379,14 @@ La désactivation de la mise à jour de Windows empêche l'installation des corr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 0 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 1 /f|
 
 # Compte Invité activé
 
@@ -410,14 +410,14 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Disable-LocalUser -Name Guest|
+|Windows 10|Ligne de commande|system|Disable-LocalUser -Name Guest|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Enable-LocalUser -Name Guest|
+|Windows 10|Ligne de commande|system|Enable-LocalUser -Name Guest|
 
 # Lecture automatique activée
 
@@ -441,14 +441,14 @@ La lecture automatique est une fonctionnalité de Windows qui peut lancer automa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
+|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
 
 # Compte administrateur intégré activé
 
@@ -472,14 +472,14 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|net user Administrator /active:no|
+|Windows 10|Ligne de commande|system|net user Administrator /active:no|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|net user Administrator /active:yes|
+|Windows 10|Ligne de commande|system|net user Administrator /active:yes|
 
 # Pare-feu Windows désactivé
 
@@ -503,14 +503,14 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
+|Windows 10|Ligne de commande|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
+|Windows 10|Ligne de commande|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
 
 # Service Registre distant activé
 
@@ -534,14 +534,14 @@ Le Service Registre distant permet l'accès distant au Registre de Windows. Cela
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
+|Windows 10|Ligne de commande|system|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
+|Windows 10|Ligne de commande|system|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
 
 # Protocoles LM et NTLMv1 activés
 
@@ -565,14 +565,14 @@ Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 0|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
+|Windows 0|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 0|Ligne de commande|admin|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '1' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '262144' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
+|Windows 0|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\LmCompatibilityLevel' -Value '1' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinClientSec' -Value '262144' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
 # Protection du processus Lsass.exe désactivée
 
@@ -603,7 +603,7 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
 
 # La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
 
@@ -627,11 +627,11 @@ PowerShell est un outil en ligne de commande puissant intégré à Windows, souv
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|admin|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|
