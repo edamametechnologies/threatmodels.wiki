@@ -77,6 +77,11 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 |Linux 6|Ligne de commande|admin|ps -ef \| grep edamame_helper \| grep -v grep > /dev/null \|\| echo nohelper|
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/linux|
 
 ## Remédiation
 

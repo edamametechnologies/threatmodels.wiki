@@ -77,6 +77,11 @@ Edamame's Helper software is not running or requires an update. It's required fo
 |Linux 6|Command line|admin|ps -ef \| grep edamame_helper \| grep -v grep > /dev/null \|\| echo nohelper|
 
 ## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/linux|
 
 ## Remediation
 

@@ -10,6 +10,8 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Activation de la mise en cache des identifiants de connexion](#activation-de-la-mise-en-cache-des-identifiants-de-connexion)
+	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
@@ -115,12 +117,20 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/windows/|
+|Windows 12|Ligne de commande|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/windows|
 
 ## Remédiation
 
 
 https://www.youtube.com/watch?v=cOmJt_U8WMs
+# Activation de la mise en cache des identifiants de connexion
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+Les identifiants de connexion mis en cache représentent un risque pour la sécurité car ils peuvent être utilisés par des pirates pour accéder à votre système. Ils sont stockés sur votre système et peuvent être récupérés par des pirates qui accèdent à votre ordinateur ou à votre réseau. Nous vous recommandons de désactiver les identifiants de connexion mis en cache afin de renforcer la sécurité de votre système.
 ## Implémentation
   
 
