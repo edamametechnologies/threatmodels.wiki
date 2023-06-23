@@ -136,7 +136,7 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -eq 1) { 'Password caching is disabled' } else { '' }|
+|Windows 10|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -ne 1) { 'Password caching is not disabled' } else { '' }|
 
 ## Rollback
   
