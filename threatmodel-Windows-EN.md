@@ -143,14 +143,14 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
 # Windows Defender Disabled
 
@@ -205,14 +205,14 @@ Automatic updates of App store apps is disabled which may result in outdated app
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 4 /f|
+|windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 4 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore' /v AutoDownload /t REG_DWORD /d 2 /f|
+|windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # User Account Control disabled
 
@@ -327,14 +327,14 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 0 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings' /v Enabled /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 1 /f|
 
 # Remote Desktop Protocol (RDP) enabled
 
@@ -389,14 +389,14 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 0 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' /v NoAutoUpdate /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 1 /f|
 
 # Guest account enabled
 
@@ -606,7 +606,7 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|reg add 'HKLM\SYSTEM\CurrentControlSet\Control\Lsa' /v 'RunAsPPL' /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|user|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa' /v 'RunAsPPL /t REG_DWORD /d 1 /f|
 
 ## Remediation
   
