@@ -606,14 +606,14 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa' /v 'RunAsPPL /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|user|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 1 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|reg add 'HKLM\SYSTEM\CurrentControlSet\Control\Lsa' /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
 
 # La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
 
