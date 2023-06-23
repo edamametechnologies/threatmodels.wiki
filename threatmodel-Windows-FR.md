@@ -544,14 +544,14 @@ Le Service Registre distant permet l'accès distant au Registre de Windows. Cela
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
+|Windows 10|Ligne de commande|system|(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
+|Windows 10|Ligne de commande|system|(sc.exe config RemoteRegistry start= auto) -and (sc.exe start RemoteRegistry)|
 
 # Protocoles LM et NTLMv1 activés
 

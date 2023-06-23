@@ -544,14 +544,14 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|sc config RemoteRegistry start= disabled && sc stop RemoteRegistry|
+|Windows 10|Command line|system|(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|sc config RemoteRegistry start= auto && sc start RemoteRegistry|
+|Windows 10|Command line|system|(sc.exe config RemoteRegistry start= auto) -and (sc.exe start RemoteRegistry)|
 
 # LM and NTLMv1 protocols enabled
 
