@@ -413,7 +413,7 @@ The Guest account is a default account in Windows, which allows users to access 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((Get-WmiObject -Class Win32_UserAccount \| Where-Object {$_.Name -eq 'Guest'} \| Select-Object -Property Name).Name -eq 'Guest') { 'Guest account exists' } else { '' }|
+|Windows 10|Command line|user|if(net user guest \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
 
 ## Rollback
   
