@@ -109,7 +109,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Ligne de commande|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { "" } else { "no helper" }; $result
+|Windows 12|Ligne de commande|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { '' } else { 'no helper' }; $result
 |
 
 ## Retour en arrière
@@ -327,14 +327,14 @@ Windows Script Host est un environnement de script Windows intégré qui permet 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 0 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 1 /f|
 
 # Protocole de Bureau à distance (RDP) activé
 

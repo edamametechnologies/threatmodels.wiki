@@ -109,7 +109,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Command line|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { "" } else { "no helper" }; $result
+|Windows 12|Command line|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { '' } else { 'no helper' }; $result
 |
 
 ## Rollback
@@ -327,14 +327,14 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 0 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 0 /f|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|reg add "HKLM\SOFTWARE\Microsoft\Windows Script Host\Settings" /v Enabled /t REG_DWORD /d 1 /f|
+|Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 1 /f|
 
 # Remote Desktop Protocol (RDP) enabled
 
