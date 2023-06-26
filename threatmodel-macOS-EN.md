@@ -436,7 +436,7 @@ Remote events are enabled. While this could be intentional we strongly recommend
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'disabled\|false'|
+|macOS 12|Command line|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'|
 
 ## Rollback
   

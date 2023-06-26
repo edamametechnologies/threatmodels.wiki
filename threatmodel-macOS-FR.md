@@ -434,7 +434,7 @@ Les événements à distance sont activés. Bien que cela puisse être intention
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'disabled\|false'|
+|macOS 12|Ligne de commande|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'|
 
 ## Retour en arrière
   
