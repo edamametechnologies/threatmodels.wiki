@@ -10,6 +10,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Response to ping enabled](#response-to-ping-enabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [MDM profiles installed](#mdm-profiles-installed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -76,11 +81,6 @@ Contents
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
 * [Manual system updates](#manual-system-updates)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Rollback](#rollback)
-	* [Remediation](#remediation)
-* [Response to ping enabled](#response-to-ping-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -154,6 +154,37 @@ Edamame's Helper software is not running or requires an update. It's required fo
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh|
+
+# Response to ping enabled
+
+## Threat
+
+
+**Dimension : network / Severity : 3**
+
+*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
+
+Your computer will respond if anything on the network is trying to check its presence. This can be very bad and allow anyone to check your presence and possibly attack your computer.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
 
 # MDM profiles installed
 
@@ -561,37 +592,6 @@ System updates are manual. Your really should turn on automatic system updates t
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off|
-
-# Response to ping enabled
-
-## Threat
-
-
-**Dimension : network / Severity : 3**
-
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
-
-Your computer will respond if anything on the network is trying to check its presence. This can be very bad and allow anyone to check your presence and possibly attack your computer.
-## Implementation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
-
-## Remediation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
 
 # Screen lock disabled
 

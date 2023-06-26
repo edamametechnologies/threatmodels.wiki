@@ -10,6 +10,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Réponse au ping activée](#rponse-au-ping-active)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Profils MDM installés](#profils-mdm-installs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -76,11 +81,6 @@ Contents
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
 * [Mises à jour système manuelles](#mises--jour-systme-manuelles)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
-	* [Remédiation](#remdiation)
-* [Réponse au ping activée](#rponse-au-ping-active)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -154,6 +154,37 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh|
+
+# Réponse au ping activée
+
+## Menace
+
+
+**Dimension : network / Sévérité : 3**
+
+*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
+
+Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Cela peut être très mauvais et permettre à quiconque de vérifier votre présence sur un réseau et éventuellement d'attaquer votre ordinateur....
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
 
 # Profils MDM installés
 
@@ -559,37 +590,6 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off|
-
-# Réponse au ping activée
-
-## Menace
-
-
-**Dimension : network / Sévérité : 3**
-
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
-
-Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Cela peut être très mauvais et permettre à quiconque de vérifier votre présence sur un réseau et éventuellement d'attaquer votre ordinateur....
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
 
 # Ecran protégé désactivé
 
