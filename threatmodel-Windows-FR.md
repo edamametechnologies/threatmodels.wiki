@@ -30,11 +30,6 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Protocole SMBv1 activé](#protocole-smbv1-activ)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
-	* [Remédiation](#remdiation)
 * [Connexion automatique activée](#connexion-automatique-active)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -244,37 +239,6 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord|
-
-# Protocole SMBv1 activé
-
-## Menace
-
-
-**Dimension : network / Sévérité : 5**
-
-*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
-
-Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et présente des vulnérabilités connues qui peuvent permettre aux attaquants de prendre le contrôle de votre système. Il devrait être désactivé pour améliorer la sécurité de votre système.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
 
 # Connexion automatique activée
 
