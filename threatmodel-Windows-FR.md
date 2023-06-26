@@ -482,14 +482,14 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator /active:no|
+|Windows 10|Ligne de commande|system|if (net user Administrator 2>&1) { net user Administrator /active:no } # deactivate only if the user exists|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator /active:yes|
+|Windows 10|Ligne de commande|system|if (net user Administrator 2>&1) { net user Administrator /active:yes } # activate only if the user exists|
 
 # Pare-feu Windows désactivé
 
