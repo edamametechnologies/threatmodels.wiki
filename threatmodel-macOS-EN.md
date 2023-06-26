@@ -515,7 +515,7 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|spctl --status \| grep disabled|
+|macOS 12|Command line|admin|spctl --status \| grep disabled|
 
 ## Rollback
   

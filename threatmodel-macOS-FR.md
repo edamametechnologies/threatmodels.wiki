@@ -513,7 +513,7 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|spctl --status \| grep disabled|
+|macOS 12|Ligne de commande|admin|spctl --status \| grep disabled|
 
 ## Retour en arrière
   
