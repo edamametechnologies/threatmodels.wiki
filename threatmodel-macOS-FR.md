@@ -379,14 +379,14 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -configure -access -off|
+|macOS 12|Ligne de commande|system|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -restart -agent|
+|macOS 12|Ligne de commande|system|sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate|
 
 # Partage de fichiers activé
 
