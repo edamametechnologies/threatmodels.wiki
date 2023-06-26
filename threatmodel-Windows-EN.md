@@ -439,7 +439,7 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
+|Windows 10|Command line|user|net user Administrator *>$null; if($?) { if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' } } else { '' }|
 
 ## Rollback
   

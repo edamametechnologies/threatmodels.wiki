@@ -439,7 +439,7 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
+|Windows 10|Ligne de commande|user|net user Administrator *>$null; if($?) { if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' } } else { '' }|
 
 ## Retour en arrière
   
