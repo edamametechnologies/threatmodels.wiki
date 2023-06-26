@@ -446,14 +446,14 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|if (net user Administrator 2>&1) { net user Administrator /active:no } # deactivate only if the user exists|
+|Windows 10|Command line|system|net user Administrator *>$null; if($?) { net user Administrator /active:no } # deactivate only if the user exists|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|if (net user Administrator 2>&1) { net user Administrator /active:yes } # activate only if the user exists|
+|Windows 10|Command line|system|net user Administrator *>$null; if($?) { net user Administrator /active:yes } # activate only if the user exists|
 
 # Windows Firewall disabled
 
