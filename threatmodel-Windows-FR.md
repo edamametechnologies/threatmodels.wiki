@@ -431,7 +431,7 @@ La lecture automatique est une fonctionnalité de Windows qui peut lancer automa
 
 **Dimension : credentials / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin*
+*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin, test_bypass*
 
 Le compte administrateur intégré est un compte puissant qui a un accès complet au système. Avoir ce compte activé représente un risque de sécurité car c'est une cible courante pour les attaquants. Il devrait être désactivé sauf s'il est absolument nécessaire de l'activer.
 ## Implémentation
@@ -439,21 +439,21 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|net user Administrator *>$null; if($?) { if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' } } else { 'built-in administrator does not exists, this should only be triggered on Windows Server' }|
+|Windows 10|Ligne de commande|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator *>$null; if($?) { net user Administrator /active:no } # deactivate only if the user exists|
+|Windows 10|Ligne de commande|system|net user Administrator /active:no|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator *>$null; if($?) { net user Administrator /active:yes } # activate only if the user exists|
+|Windows 10|Ligne de commande|system|net user Administrator /active:yes|
 
 # Pare-feu Windows désactivé
 

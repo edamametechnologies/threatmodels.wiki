@@ -431,7 +431,7 @@ Autoplay is a feature in Windows that can automatically launch an application wh
 
 **Dimension : credentials / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin*
+*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin, test_bypass*
 
 The Built-in Administrator account is a powerful account that has full access to the system. Having this account enabled is a security risk as it is a common target for attackers. It should be disabled unless it is absolutely necessary to enable it.
 ## Implementation
@@ -439,21 +439,21 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|net user Administrator *>$null; if($?) { if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' } } else { 'built-in administrator does not exists, this should only be triggered on Windows Server' }|
+|Windows 10|Command line|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|net user Administrator *>$null; if($?) { net user Administrator /active:no } # deactivate only if the user exists|
+|Windows 10|Command line|system|net user Administrator /active:no|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|net user Administrator *>$null; if($?) { net user Administrator /active:yes } # activate only if the user exists|
+|Windows 10|Command line|system|net user Administrator /active:yes|
 
 # Windows Firewall disabled
 
