@@ -252,7 +252,7 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 
 **Dimension : network / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled*
+*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
 
 Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et présente des vulnérabilités connues qui peuvent permettre aux attaquants de prendre le contrôle de votre système. Il devrait être désactivé pour améliorer la sécurité de votre système.
 ## Implémentation
@@ -267,14 +267,14 @@ Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Ligne de commande|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Ligne de commande|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
 
 # Connexion automatique activée
 

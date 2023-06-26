@@ -252,7 +252,7 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 
 **Dimension : network / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled*
+*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
 
 The SMBv1 protocol is enabled on your system. This protocol is outdated and has known vulnerabilities that can allow attackers to take over your system. It should be disabled to improve your system's security.
 ## Implementation
@@ -267,14 +267,14 @@ The SMBv1 protocol is enabled on your system. This protocol is outdated and has 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Command line|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol|
+|Windows 10|Command line|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
 
 # Automatic logon enabled
 
