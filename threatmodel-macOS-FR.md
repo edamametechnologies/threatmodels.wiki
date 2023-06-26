@@ -403,7 +403,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|pgrep smbd|
+|macOS 12|Ligne de commande|admin|launchctl list \| grep smbd|
 
 ## Retour en arrière
   
@@ -417,7 +417,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist; defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk|
+|macOS 12|Ligne de commande|system|launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist|
 
 # Événements à distance activés
 

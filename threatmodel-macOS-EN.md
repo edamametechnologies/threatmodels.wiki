@@ -405,7 +405,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|pgrep smbd|
+|macOS 12|Command line|admin|launchctl list \| grep smbd|
 
 ## Rollback
   
@@ -419,7 +419,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist; defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk|
+|macOS 12|Command line|system|launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist|
 
 # Remote events enabled
 
