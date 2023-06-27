@@ -104,8 +104,7 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 12|Ligne de commande|user|$result = if ((Get-Service -Name edamame_helper -ErrorAction SilentlyContinue).Status -eq 'Running') { '' } else { 'no helper' }; $result
-|
+|Windows 12|Ligne de commande|user|helper_check|
 
 ## Retour en arrière
   
