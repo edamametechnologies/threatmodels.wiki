@@ -374,7 +374,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|systemsetup -getremotelogin \| grep On|
+|macOS 12|Command line|admin|systemsetup -getremotelogin \| grep On|
 
 ## Rollback
   

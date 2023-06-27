@@ -372,7 +372,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|systemsetup -getremotelogin \| grep On|
+|macOS 12|Ligne de commande|admin|systemsetup -getremotelogin \| grep On|
 
 ## Retour en arrière
   
