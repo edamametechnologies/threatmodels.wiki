@@ -562,21 +562,21 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
+|Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RunAsPPL' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 1 /f|
+|Windows 10|Ligne de commande|user|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 1 /f|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v 'RunAsPPL' /t REG_DWORD /d 0 /f|
+|Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f|
 
 # La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
 
