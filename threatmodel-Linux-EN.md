@@ -81,7 +81,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com/linux|
+|Linux 6|Command line|user|https://edamame-helper.s3.eu-west-1.amazonaws.com|
 
 ## Remediation
 
