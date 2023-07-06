@@ -20,11 +20,6 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Mises à jour automatiques des applications du Windows Store désactivées](#mises--jour-automatiques-des-applications-du-windows-store-dsactives)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
-	* [Remédiation](#remdiation)
 * [Contrôle de compte d'utilisateur désactivé](#contrle-de-compte-dutilisateur-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -51,11 +46,6 @@ Contents
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
 * [Compte Invité activé](#compte-invit-activ)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
-	* [Remédiation](#remdiation)
-* [Lecture automatique activée](#lecture-automatique-active)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -176,37 +166,6 @@ Windows Defender est un logiciel antivirus et antimalware intégré à Windows. 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $true|
-
-# Mises à jour automatiques des applications du Windows Store désactivées
-
-## Menace
-
-
-**Dimension : system services / Sévérité : 3**
-
-*Tags : CIS Benchmark Level 1, windows_10_1709*
-
-Les mises à jour automatiques des applications du Windows Store sont désactivées, ce qui peut entraîner des applications obsolètes et représenter un risque pour la sécurité. Il est recommandé d'activer les mises à jour automatiques des applications du Windows Store.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore' -ErrorAction SilentlyContinue).AutoDownload -ne 4) { 'Automatic updates of App store apps disabled' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 4 /f|
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # Contrôle de compte d'utilisateur désactivé
 
@@ -391,37 +350,6 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Enable-LocalUser -Name Guest|
-
-# Lecture automatique activée
-
-## Menace
-
-
-**Dimension : system services / Sévérité : 3**
-
-*Tags : CIS Benchmark Level 1, windows_security/windows_autoplay_disable*
-
-La lecture automatique est une fonctionnalité de Windows qui peut lancer automatiquement une application lorsque vous branchez une clé USB, un CD ou un DVD. Cela peut être utilisé par des attaquants pour exécuter un code malveillant sans votre consentement ni votre connaissance.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue).NoDriveTypeAutoRun -ne 0xFF) { 'Autoplay enabled' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
 
 # Compte administrateur intégré activé
 

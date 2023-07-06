@@ -20,11 +20,6 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Automatic updates of App store apps disabled](#automatic-updates-of-app-store-apps-disabled)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Rollback](#rollback)
-	* [Remediation](#remediation)
 * [User Account Control disabled](#user-account-control-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -51,11 +46,6 @@ Contents
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
 * [Guest account enabled](#guest-account-enabled)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Rollback](#rollback)
-	* [Remediation](#remediation)
-* [Autoplay enabled](#autoplay-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -176,37 +166,6 @@ Windows Defender is a built-in antivirus and antimalware software that comes wit
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $true|
-
-# Automatic updates of App store apps disabled
-
-## Threat
-
-
-**Dimension : system services / Severity : 3**
-
-*Tags : CIS Benchmark Level 1, windows_10_1709*
-
-Automatic updates of App store apps is disabled which may result in outdated apps and pose a risk to security. It is recommended to enable automatic updates of App store apps.
-## Implementation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore' -ErrorAction SilentlyContinue).AutoDownload -ne 4) { 'Automatic updates of App store apps disabled' } else { '' }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 4 /f|
-
-## Remediation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\WindowsStore /v AutoDownload /t REG_DWORD /d 2 /f|
 
 # User Account Control disabled
 
@@ -391,37 +350,6 @@ The Guest account is a default account in Windows, which allows users to access 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Enable-LocalUser -Name Guest|
-
-# Autoplay enabled
-
-## Threat
-
-
-**Dimension : system services / Severity : 3**
-
-*Tags : CIS Benchmark Level 1, windows_security/windows_autoplay_disable*
-
-Autoplay is a feature in Windows that can automatically launch an application when you plug in a USB drive, CD or DVD. This can be used by attackers to run malicious code without your consent or knowledge.
-## Implementation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue).NoDriveTypeAutoRun -ne 0xFF) { 'Autoplay enabled' } else { '' }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0xFF -Force|
-
-## Remediation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Type DWord -Value 0x91 -Force|
 
 # Built-in Administrator account enabled
 
