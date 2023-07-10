@@ -296,7 +296,7 @@ Keeping a Linux system (or any operating system) up-to-date is crucial for sever
 ## Threat
 
 
-**Dimension : Credentials / Severity : 3**
+**Dimension : credentials / Severity : 3**
 
 
 ## Implementation

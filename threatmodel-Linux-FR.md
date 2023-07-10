@@ -296,7 +296,7 @@ Garder un système Linux (ou tout autre système d'exploitation) à jour est cru
 ## Menace
 
 
-**Dimension : Credentials / Sévérité : 3**
+**Dimension : credentials / Sévérité : 3**
 
 
 ## Implémentation
