@@ -329,7 +329,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && killall socketfilterfw|
+|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && killall socketfilterfw \|\| true|
 
 # Login automatique activé
 
