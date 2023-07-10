@@ -256,7 +256,7 @@ Cron est un planificateur de tâches basé sur le temps dans les systèmes d'exp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
+|Linux 6|Ligne de commande|admin|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
 
 ## Retour en arrière
   

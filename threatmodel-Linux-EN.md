@@ -256,7 +256,7 @@ Cron is a time-based job scheduler in Unix-like operating systems. Users can sch
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Command line|system|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
+|Linux 6|Command line|admin|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
 
 ## Rollback
   
