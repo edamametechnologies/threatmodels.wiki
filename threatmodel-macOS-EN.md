@@ -329,7 +329,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && killall socketfilterfw \|\| true|
+|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && launchctl unload /System/Library/LaunchDaemons/com.apple.alf.agent.plist && launchctl load /System/Library/LaunchDaemons/com.apple.alf.agent.plist&& killall socketfilterfw \|\| true|
 
 # Automatic login enabled
 
