@@ -30,12 +30,12 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [](#)
+* [Group Ownership of /etc/group](#group-ownership-of-etcgroup)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Permissions checks](#permissions-checks)
+* [Group Ownership of /etc/shadow](#group-ownership-of-etcshadow)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -50,12 +50,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Permissions checks](#permissions-checks)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Rollback](#rollback)
-	* [Remediation](#remediation)
-* [Uncomplicated firewall not installed](#uncomplicated-firewall-not-installed)
+* [Uncomplicated firewall (ufw) not installed](#uncomplicated-firewall-ufw-not-installed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -92,6 +87,8 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+
 The /etc/passwd file in Unix and Linux systems contains user account information. The recommended permissions for this file are 644. This means:
 The owner (usually root) has read and write permissions (6).
 The group and other users have read-only permissions (4).
@@ -119,6 +116,8 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+
 The /etc/shadow file in Unix and Linux systems stores encrypted password data for each user and has stricter permissions than /etc/passwd. This is because /etc/shadow contains sensitive data.
 The recommended permissions for the /etc/shadow file are 600:
 6 (read and write) for the owner, who should be the root or superuser. This allows the system to modify the file when passwords are changed.
@@ -145,6 +144,8 @@ The recommended permissions for the /etc/shadow file are 600:
 
 
 **Dimension : system integrity / Severity : 5**
+
+*Tags : CIS Benchmark Level 1,Filesystem Configuration, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-2, SOC 2,CC-Configuration Management*
 
 The `/etc/fstab` file in Unix and Linux systems provides a table of filesystems that should be mounted automatically at system startup. This file contains important information like what filesystems to mount, where to mount them, and what options to use.
 Given its significance, the recommended permissions for the `/etc/fstab` file are `644`:
@@ -174,6 +175,8 @@ This setup ensures only the root user can modify the file, protecting the system
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,User and Group Settings, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-Access Control*
+
 The `/etc/group` file in Unix and Linux systems stores group information or data. It contains a list of all the groups on the system, along with each group's associated users.
 Given its importance, the recommended permissions for the `/etc/group` file are `644`:
 - `6` (read and write) for the owner, which should be the root or superuser. This allows the system to add or remove groups or modify group membership.
@@ -195,14 +198,16 @@ This setup ensures only the root user can modify the file, protecting the system
 
 ## Remediation
 
-# 
+# Group Ownership of /etc/group
 
 ## Threat
 
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-2, SOC 2,CC-System Operations*
 
+The `/etc/group` file should be owned by the root group to maintain the integrity and confidentiality of group information stored within. Incorrect group ownership could lead to unauthorized access or modification of this sensitive file, compromising system security.
 ## Implementation
   
 
@@ -219,14 +224,16 @@ This setup ensures only the root user can modify the file, protecting the system
 
 ## Remediation
 
-# Permissions checks
+# Group Ownership of /etc/shadow
 
 ## Threat
 
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
 
+The `/etc/shadow` file should be owned by the root group or a specific security or system group. This file contains sensitive user information such as encrypted passwords. Incorrect group ownership could lead to unauthorized access or potential manipulation of this critical file, compromising system security and user confidentiality.
 ## Implementation
   
 
@@ -249,6 +256,8 @@ This setup ensures only the root user can modify the file, protecting the system
 
 
 **Dimension : system integrity / Severity : 5**
+
+*Tags : CIS Benchmark Level 1,Job Scheduling, ISO 27001/2,Operations Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
 
 Cron is a time-based job scheduler in Unix-like operating systems. Users can schedule jobs (commands or scripts) to run periodically at fixed times, dates, or intervals. It's a powerful tool, but can also pose security risks if not managed properly. Restricting cron jobs to the root user is generally considered good practice.
 ## Implementation
@@ -274,6 +283,8 @@ Cron is a time-based job scheduler in Unix-like operating systems. Users can sch
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1,System Patching, ISO 27001/2,Information Systems Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
 Keeping a Linux system (or any operating system) up-to-date is crucial for several reasons, particularly when it comes to security: developers regularly find and fix security vulnerabilities in software. These fixes, known as patches, are distributed via updates. By regularly updating your system, you ensure these patches are applied promptly, reducing the chance of a successful attack.
 ## Implementation
   
@@ -291,31 +302,14 @@ Keeping a Linux system (or any operating system) up-to-date is crucial for sever
 
 ## Remediation
 
-# Permissions checks
-
-## Threat
-
-
-**Dimension : credentials / Severity : 3**
-
-
-## Implementation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 6|Command line|system|[ $(grep '^PASS_MAX_DAYS' /etc/login.defs \| awk '{print $NF}') -lt 90 ] \|\| echo pass_max_days_too_long|
-
-## Rollback
-
-## Remediation
-
-# Uncomplicated firewall not installed
+# Uncomplicated firewall (ufw) not installed
 
 ## Threat
 
 
 **Dimension : network / Severity : 3**
+
+*Tags : CIS Benchmark Level 1,Firewall Configuration, ISO 27001/2,Network Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Security*
 
 A firewall is a crucial part of any network security framework. Firewalls control the incoming and outgoing network traffic based on predetermined security rules. They establish a barrier between trusted internal networks and untrusted external networks. It can also block unauthorized access to or from private networks, preventing intruders from accessing sensitive information. Uncomplicated firewall provides a command line interface and aims to be uncomplicated and easy to use.
 ## Implementation

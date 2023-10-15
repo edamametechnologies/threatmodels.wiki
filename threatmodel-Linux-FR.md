@@ -30,12 +30,12 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [](#)
+* [Appartenance au groupe de /etc/group](#appartenance-au-groupe-de-etcgroup)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [](#)
+* [Appartenance au groupe de /etc/shadow](#appartenance-au-groupe-de-etcshadow)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -50,12 +50,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [](#)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
-	* [Remédiation](#remdiation)
-* [Uncomplicated firewall non installé](#uncomplicated-firewall-non-install)
+* [Uncomplicated firewall (ufw) non installé](#uncomplicated-firewall-ufw-non-install)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -92,6 +87,8 @@ Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+
 Le fichier `/etc/passwd` dans les systèmes Unix et Linux contient des informations sur les comptes utilisateurs. Les permissions recommandées pour ce fichier sont `644`. Cela signifie que :
 - Le propriétaire (généralement `root`) a les permissions de lecture et d'écriture (6).
 - Le groupe et les autres utilisateurs ont les permissions de lecture seule (4).
@@ -119,6 +116,8 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+
 Le fichier `/etc/shadow` dans les systèmes Unix et Linux stocke les données de mot de passe cryptées pour chaque utilisateur et a des permissions plus strictes que `/etc/passwd`. Cela est dû au fait que `/etc/shadow` contient des données sensibles.
 Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 - `6` (lecture et écriture) pour le propriétaire, qui devrait être l'utilisateur root ou superutilisateur. Cela permet au système de modifier le fichier lorsque les mots de passe sont changés.
@@ -145,6 +144,8 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 
 **Dimension : system integrity / Sévérité : 5**
+
+*Tags : CIS Benchmark Level 1,Filesystem Configuration, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-2, SOC 2,CC-Configuration Management*
 
 Le fichier `/etc/fstab` dans les systèmes Unix et Linux fournit une table des systèmes de fichiers qui doivent être montés automatiquement au démarrage du système. Ce fichier contient des informations importantes telles que les systèmes de fichiers à monter, où les monter et quelles options utiliser.
 Compte tenu de son importance, les permissions recommandées pour le fichier `/etc/fstab` sont `644` :
@@ -174,6 +175,8 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,User and Group Settings, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-Access Control*
+
 Le fichier `/etc/group` dans les systèmes Unix et Linux stocke les informations ou les données des groupes. Il contient une liste de tous les groupes sur le système, ainsi que les utilisateurs associés à chaque groupe.
 Compte tenu de son importance, les permissions recommandées pour le fichier `/etc/group` sont `644` :
 - `6` (lecture et écriture) pour le propriétaire, qui devrait être l'utilisateur root ou superutilisateur. Cela permet au système d'ajouter ou de supprimer des groupes ou de modifier l'appartenance à un groupe.
@@ -195,14 +198,16 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 ## Remédiation
 
-# 
+# Appartenance au groupe de /etc/group
 
 ## Menace
 
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-2, SOC 2,CC-System Operations*
 
+Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l'intégrité et la confidentialité des informations du groupe stockées à l'intérieur. Une appartenance au groupe incorrecte pourrait conduire à un accès ou une modification non autorisés de ce fichier sensible, compromettant la sécurité du système.
 ## Implémentation
   
 
@@ -219,14 +224,16 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 ## Remédiation
 
-# 
+# Appartenance au groupe de /etc/shadow
 
 ## Menace
 
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
 
+Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe spécifique de sécurité ou système. Ce fichier contient des informations sensibles sur l'utilisateur, telles que des mots de passe cryptés. Une appartenance au groupe incorrecte pourrait conduire à un accès non autorisé ou une manipulation potentielle de ce fichier critique, compromettant la sécurité du système et la confidentialité de l'utilisateur.
 ## Implémentation
   
 
@@ -249,6 +256,8 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 
 **Dimension : system integrity / Sévérité : 5**
+
+*Tags : CIS Benchmark Level 1,Job Scheduling, ISO 27001/2,Operations Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
 
 Cron est un planificateur de tâches basé sur le temps dans les systèmes d'exploitation de type Unix. Les utilisateurs peuvent programmer des tâches (commandes ou scripts) pour qu'elles s'exécutent périodiquement à des heures, des dates ou des intervalles fixes. C'est un outil puissant, mais qui peut également poser des risques de sécurité s'il n'est pas géré correctement. Restreindre les tâches cron à l'utilisateur root est généralement considéré comme une bonne pratique.
 ## Implémentation
@@ -274,6 +283,8 @@ Cron est un planificateur de tâches basé sur le temps dans les systèmes d'exp
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1,System Patching, ISO 27001/2,Information Systems Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
 Garder un système Linux (ou tout autre système d'exploitation) à jour est crucial pour plusieurs raisons, en particulier en ce qui concerne la sécurité : les développeurs trouvent et corrigent régulièrement des vulnérabilités de sécurité dans les logiciels. Ces correctifs, appelés patches, sont distribués via des mises à jour. En mettant régulièrement à jour votre système, vous assurez l'application rapide de ces patches, réduisant ainsi les chances d'une attaque réussie.
 ## Implémentation
   
@@ -291,31 +302,14 @@ Garder un système Linux (ou tout autre système d'exploitation) à jour est cru
 
 ## Remédiation
 
-# 
-
-## Menace
-
-
-**Dimension : credentials / Sévérité : 3**
-
-
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|[ $(grep '^PASS_MAX_DAYS' /etc/login.defs \| awk '{print $NF}') -lt 90 ] \|\| echo pass_max_days_too_long|
-
-## Retour en arrière
-
-## Remédiation
-
-# Uncomplicated firewall non installé
+# Uncomplicated firewall (ufw) non installé
 
 ## Menace
 
 
 **Dimension : network / Sévérité : 3**
+
+*Tags : CIS Benchmark Level 1,Firewall Configuration, ISO 27001/2,Network Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Security*
 
 Un pare-feu est un élément crucial de tout cadre de sécurité réseau. Les pare-feu contrôlent le trafic réseau entrant et sortant en fonction de règles de sécurité prédéterminées. Ils établissent une barrière entre les réseaux internes de confiance et les réseaux externes non fiables. Il peut également bloquer l'accès non autorisé vers ou depuis des réseaux privés, empêchant les intrus d'accéder à des informations sensibles. Uncomplicated firewall fournit une interface en ligne de commande et vise à être simple d'utilisation.
 ## Implémentation

@@ -30,6 +30,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Compromised email address](#compromised-email-address)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [Windows Script Host enabled](#windows-script-host-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -114,6 +119,8 @@ https://www.youtube.com/watch?v=xORy1bFBKCI
 
 **Dimension : credentials / Severity : 4**
 
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Logical Access Controls*
+
 Cached logon credentials are a security risk as they can be used by attackers to gain access to your system. They are stored on your system and can be retrieved by attackers who gain access to your computer or network. We recommend disabling cached logon credentials to increase the security of your system.
 ## Implementation
   
@@ -143,7 +150,7 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 **Dimension : applications / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wd_disabled*
+*Tags : CIS Benchmark,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
 Windows Defender is a built-in antivirus and antimalware software that comes with Windows. Disabling it can leave your system vulnerable to various threats, such as viruses, Trojans, and spyware.
 ## Implementation
@@ -174,7 +181,7 @@ Windows Defender is a built-in antivirus and antimalware software that comes wit
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 2, windows_security/uac_enable*
+*Tags : CIS Benchmark Level 2,Section: 1.1.1, ISO 27001/2,Control: A.9.4.4, PCI-DSS,Requirement-7.1, SOC 2,CC-User Access*
 
 User Account Control (UAC) is a security feature in Windows that helps prevent unauthorized changes to your computer. If UAC is disabled, it's easier for malware to make changes to your system without your knowledge. You should enable UAC to protect your system from such attacks.
 ## Implementation
@@ -205,6 +212,8 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 
 **Dimension : credentials / Severity : 4**
 
+*Tags : CIS Benchmark Level 2,Section: 2.3.1.1, ISO 27001/2,Control: A.9.3.1, PCI-DSS,Requirement-8.1.5, SOC 2,CC-User Authentication*
+
 Automatic logon allows the system to automatically log on a user after booting up. This can be a security risk if the system is not physically secured as anyone can access the system without providing any credentials. It is recommended to disable automatic logon.
 ## Implementation
   
@@ -227,6 +236,34 @@ Automatic logon allows the system to automatically log on a user after booting u
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
+# Compromised email address
+
+## Threat
+
+
+**Dimension : credentials / Severity : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+Your email address has recently appeared in a data breach, please review the breach and change your passwords accordingly.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Command line|user|pwned -i 365|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Command line||digitalidentity_manager|
+
+## Remediation
+
+
+https://haveibeenpwned.com/
 # Windows Script Host enabled
 
 ## Threat
@@ -234,7 +271,7 @@ Automatic logon allows the system to automatically log on a user after booting u
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/disable_wscript_host*
+*Tags : CIS Benchmark Level 1,Section: 9.1.2, ISO 27001/2,Control: A.12.2.1, PCI-DSS,Requirement-2.2.2, SOC 2,CC-Malicious Code Prevention*
 
 Windows Script Host is a built-in Windows scripting environment that allows running of VBScript, JScript, and other scripting languages. Disabling it can help mitigate some types of malware attacks.
 ## Implementation
@@ -265,7 +302,7 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 **Dimension : network / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/rdp_enable*
+*Tags : CIS Benchmark Level 1,Section: 8.1.1, ISO 27001/2,Control: A.13.7.1, PCI-DSS,Requirement-2.3, SOC 2,CC-Network Security*
 
 RDP allows users to remotely access and control a Windows computer from another location. While this can be convenient, it also presents a significant security risk if left enabled and unprotected. An attacker could potentially gain access to your computer and compromise your sensitive data or even take control of your system.
 ## Implementation
@@ -296,7 +333,7 @@ RDP allows users to remotely access and control a Windows computer from another 
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/update_automatic_updates*
+*Tags : CIS Benchmark Level 1,Section: 2.3.1, ISO 27001/2,Control: A.12.6.1, PCI-DSS,Requirement-6.1, SOC 2,CC-System Monitoring*
 
 Disabling Windows Update prevents critical security patches and updates from being installed on your system, leaving your system vulnerable to known exploits and threats. It is highly recommended that you enable Windows Update to ensure your system is up to date with the latest security patches.
 ## Implementation
@@ -327,7 +364,7 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/accounts_guest_account*
+*Tags : CIS Benchmark Level 1,Section: 1.1.2, ISO 27001/2,Control: A.9.2.1, PCI-DSS,Requirement-8.1.6, SOC 2,CC-User Access*
 
 The Guest account is a default account in Windows, which allows users to access the system with limited privileges. It's recommended to disable this account to prevent unauthorized access to your system and data.
 ## Implementation
@@ -358,7 +395,7 @@ The Guest account is a default account in Windows, which allows users to access 
 
 **Dimension : credentials / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin, test_bypass*
+*Tags : CIS Benchmark Level 1,Section: 1.1.1, ISO 27001/2,Control: A.9.4.2, PCI-DSS,Requirement-2.3, SOC 2,CC-User Access*
 
 The Built-in Administrator account is a powerful account that has full access to the system. Having this account enabled is a security risk as it is a common target for attackers. It should be disabled unless it is absolutely necessary to enable it.
 ## Implementation
@@ -389,7 +426,7 @@ The Built-in Administrator account is a powerful account that has full access to
 
 **Dimension : network / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/win_fw_enable*
+*Tags : CIS Benchmark Level 1,Section: 9.3.1, ISO 27001/2,Control: A.13.1.1, PCI-DSS,Requirement-1.4, SOC 2,CC-Network Security*
 
 Windows Firewall is a built-in feature of Windows that helps to protect your computer from unauthorized access. When it's disabled, your computer is vulnerable to attacks from the network. We recommend that you enable it.
 ## Implementation
@@ -420,7 +457,7 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 
 **Dimension : system services / Severity : 3**
 
-*Tags : CIS Benchmark Level 1, windows_security/registry_remote_access*
+*Tags : CIS Benchmark Level 1,Section: 2.2.4, ISO 27001/2,Control: A.9.4.1, PCI-DSS,Requirement-2.2, SOC 2,CC-System Configuration and Maintenance*
 
 The Remote Registry Service allows remote access to the Windows Registry. This can be a security risk if not properly secured.
 ## Implementation
@@ -451,7 +488,7 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 
 **Dimension : credentials / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/cred_lm_ntlmv1*
+*Tags : CIS Benchmark Level 1,Section: 2.3.11.9, ISO 27001/2,Control: A.9.2.3, PCI-DSS,Requirement-8.2.1, SOC 2,CC-User Authentication*
 
 The LM and NTLMv1 protocols are outdated and insecure authentication protocols. They should be disabled to prevent potential security threats. Leaving these protocols enabled can allow attackers to potentially crack passwords and gain unauthorized access to sensitive information.
 ## Implementation
@@ -482,7 +519,7 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/os_lsass_protection*
+*Tags : CIS Benchmark Level 1,Section: 2.2.39, ISO 27001/2,Control: A.12.1.2, PCI-DSS,Requirement-6.2, SOC 2,CC-System Integrity*
 
 Lsass.exe is a critical system process that handles user authentication. It contains sensitive information such as passwords and security tokens. If this process is compromised, it could lead to a security breach. Enabling Lsass.exe process protection helps prevent attacks against this process. This content will show you how to enable Lsass.exe process protection.
 ## Implementation
@@ -513,7 +550,7 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/powershell/executionpolicy*
+*Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
 
 PowerShell is a powerful command-line tool that is built into Windows, and is often used by attackers to carry out malicious activities. The execution policy determines which scripts are allowed to run on a Windows system. If the execution policy is not set to RemoteSigned, it could allow an attacker to run malicious scripts on your system.
 ## Implementation

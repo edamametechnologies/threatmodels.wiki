@@ -30,6 +30,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Windows Script Host activé](#windows-script-host-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -114,6 +119,8 @@ https://www.youtube.com/watch?v=cOmJt_U8WMs
 
 **Dimension : credentials / Sévérité : 4**
 
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Logical Access Controls*
+
 Les identifiants de connexion mis en cache représentent un risque pour la sécurité car ils peuvent être utilisés par des pirates pour accéder à votre système. Ils sont stockés sur votre système et peuvent être récupérés par des pirates qui accèdent à votre ordinateur ou à votre réseau. Nous vous recommandons de désactiver les identifiants de connexion mis en cache afin de renforcer la sécurité de votre système.
 ## Implémentation
   
@@ -143,7 +150,7 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 
 **Dimension : applications / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wd_disabled*
+*Tags : CIS Benchmark,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
 Windows Defender est un logiciel antivirus et antimalware intégré à Windows. Le désactiver peut laisser votre système vulnérable à diverses menaces, telles que des virus, des chevaux de Troie et des logiciels espions.
 ## Implémentation
@@ -174,7 +181,7 @@ Windows Defender est un logiciel antivirus et antimalware intégré à Windows. 
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 2, windows_security/uac_enable*
+*Tags : CIS Benchmark Level 2,Section: 1.1.1, ISO 27001/2,Control: A.9.4.4, PCI-DSS,Requirement-7.1, SOC 2,CC-User Access*
 
 Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité dans Windows qui aide à prévenir les modifications non autorisées sur votre ordinateur. Si UAC est désactivé, il est plus facile pour les logiciels malveillants de faire des changements sur votre système sans votre connaissance. Vous devez activer UAC pour protéger votre système contre de telles attaques.
 ## Implémentation
@@ -205,6 +212,8 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 
 **Dimension : credentials / Sévérité : 4**
 
+*Tags : CIS Benchmark Level 2,Section: 2.3.1.1, ISO 27001/2,Control: A.9.3.1, PCI-DSS,Requirement-8.1.5, SOC 2,CC-User Authentication*
+
 La connexion automatique permet au système de connecter automatiquement un utilisateur après le démarrage. Cela peut être un risque pour la sécurité si le système n'est pas physiquement sécurisé car n'importe qui peut accéder au système sans fournir de credentials. Il est recommandé de désactiver la connexion automatique.
 ## Implémentation
   
@@ -227,6 +236,34 @@ La connexion automatique permet au système de connecter automatiquement un util
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
+# Adresse e-mail compromise
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+Votre adresse e-mail est apparue récemment dans une fuite de données, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Ligne de commande|user|pwned -i 365|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 12|Ligne de commande||digitalidentity_manager|
+
+## Remédiation
+
+
+https://haveibeenpwned.com/
 # Windows Script Host activé
 
 ## Menace
@@ -234,7 +271,7 @@ La connexion automatique permet au système de connecter automatiquement un util
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/disable_wscript_host*
+*Tags : CIS Benchmark Level 1,Section: 9.1.2, ISO 27001/2,Control: A.12.2.1, PCI-DSS,Requirement-2.2.2, SOC 2,CC-Malicious Code Prevention*
 
 Windows Script Host est un environnement de script Windows intégré qui permet l'exécution de VBScript, JScript et d'autres langages de script. Le désactiver peut aider à atténuer certains types d'attaques de logiciels malveillants.
 ## Implémentation
@@ -265,7 +302,7 @@ Windows Script Host est un environnement de script Windows intégré qui permet 
 
 **Dimension : network / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/rdp_enable*
+*Tags : CIS Benchmark Level 1,Section: 8.1.1, ISO 27001/2,Control: A.13.7.1, PCI-DSS,Requirement-2.3, SOC 2,CC-Network Security*
 
 RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateur Windows à partir d'un autre emplacement. Bien que cela puisse être pratique, cela présente également un risque de sécurité important s'il est laissé activé et non protégé. Un attaquant pourrait potentiellement accéder à votre ordinateur et compromettre vos données sensibles ou même prendre le contrôle de votre système.
 ## Implémentation
@@ -296,7 +333,7 @@ RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateu
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/update_automatic_updates*
+*Tags : CIS Benchmark Level 1,Section: 2.3.1, ISO 27001/2,Control: A.12.6.1, PCI-DSS,Requirement-6.1, SOC 2,CC-System Monitoring*
 
 La désactivation de la mise à jour de Windows empêche l'installation des correctifs et des mises à jour de sécurité critiques sur votre système, laissant votre système vulnérable aux exploits et menaces connus. Il est fortement recommandé d'activer la mise à jour de Windows pour garantir que votre système est à jour avec les derniers correctifs de sécurité.
 ## Implémentation
@@ -327,7 +364,7 @@ La désactivation de la mise à jour de Windows empêche l'installation des corr
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/accounts_guest_account*
+*Tags : CIS Benchmark Level 1,Section: 1.1.2, ISO 27001/2,Control: A.9.2.1, PCI-DSS,Requirement-8.1.6, SOC 2,CC-User Access*
 
 Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisateurs d'accéder au système avec des privilèges limités. Il est recommandé de désactiver ce compte pour empêcher tout accès non autorisé à votre système et à vos données.
 ## Implémentation
@@ -358,7 +395,7 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 
 **Dimension : credentials / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/wi_accounts_enableadmin, test_bypass*
+*Tags : CIS Benchmark Level 1,Section: 1.1.1, ISO 27001/2,Control: A.9.4.2, PCI-DSS,Requirement-2.3, SOC 2,CC-User Access*
 
 Le compte administrateur intégré est un compte puissant qui a un accès complet au système. Avoir ce compte activé représente un risque de sécurité car c'est une cible courante pour les attaquants. Il devrait être désactivé sauf s'il est absolument nécessaire de l'activer.
 ## Implémentation
@@ -389,7 +426,7 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 **Dimension : network / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/win_fw_enable*
+*Tags : CIS Benchmark Level 1,Section: 9.3.1, ISO 27001/2,Control: A.13.1.1, PCI-DSS,Requirement-1.4, SOC 2,CC-Network Security*
 
 Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à protéger votre ordinateur contre les accès non autorisés. Lorsqu'il est désactivé, votre ordinateur est vulnérable aux attaques en provenance du réseau. Nous vous recommandons de l'activer.
 ## Implémentation
@@ -420,7 +457,7 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 
 **Dimension : system services / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1, windows_security/registry_remote_access*
+*Tags : CIS Benchmark Level 1,Section: 2.2.4, ISO 27001/2,Control: A.9.4.1, PCI-DSS,Requirement-2.2, SOC 2,CC-System Configuration and Maintenance*
 
 Le Service Registre distant permet l'accès distant au Registre de Windows. Cela peut être un risque de sécurité si cela n'est pas correctement sécurisé.
 ## Implémentation
@@ -451,7 +488,7 @@ Le Service Registre distant permet l'accès distant au Registre de Windows. Cela
 
 **Dimension : credentials / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/cred_lm_ntlmv1*
+*Tags : CIS Benchmark Level 1,Section: 2.3.11.9, ISO 27001/2,Control: A.9.2.3, PCI-DSS,Requirement-8.2.1, SOC 2,CC-User Authentication*
 
 Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et peu sûrs. Ils doivent être désactivés pour prévenir les menaces potentielles à la sécurité. Le fait de laisser ces protocoles activés peut permettre à des attaquants de déchiffrer des mots de passe et d'obtenir un accès non autorisé à des informations sensibles.
 ## Implémentation
@@ -482,7 +519,7 @@ Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/os_lsass_protection*
+*Tags : CIS Benchmark Level 1,Section: 2.2.39, ISO 27001/2,Control: A.12.1.2, PCI-DSS,Requirement-6.2, SOC 2,CC-System Integrity*
 
 Lsass.exe est un processus système essentiel qui gère l'authentification de l'utilisateur. Il contient des informations sensibles telles que des mots de passe et des jetons de sécurité. Si ce processus est compromis, cela peut entraîner une violation de sécurité. L'activation de la protection du processus Lsass.exe aide à prévenir les attaques contre ce processus. Ce contenu vous montrera comment activer la protection du processus Lsass.exe.
 ## Implémentation
@@ -513,7 +550,7 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1, windows_security/powershell/executionpolicy*
+*Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
 
 PowerShell est un outil en ligne de commande puissant intégré à Windows, souvent utilisé par des attaquants pour effectuer des activités malveillantes. La stratégie d'exécution détermine les scripts autorisés à s'exécuter sur un système Windows. Si la stratégie d'exécution n'est pas définie sur RemoteSigned, cela pourrait permettre à un attaquant d'exécuter des scripts malveillants sur votre système.
 ## Implémentation

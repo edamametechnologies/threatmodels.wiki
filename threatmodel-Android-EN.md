@@ -43,6 +43,8 @@ Contents
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : Personal Posture*
+
 You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your device is or can be remotely administered by a 3rd party. If this is your personal device, this is a grave threat and the profiles should be removed.
 ## Implementation
   
@@ -65,6 +67,8 @@ https://en.wikipedia.org/wiki/Mobile_device_managements
 
 
 **Dimension : credentials / Severity : 3**
+
+*Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
 Your device doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
 ## Implementation
@@ -89,6 +93,8 @@ https://www.youtube.com/watch?v=2t0NrqIwI2s
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : CIS Benchmark Level 1, ISO 27001/2,Mobile Device Policy, PCI-DSS,Requirement-5.1, SOC 2,CC-Mobile Device Management*
+
 Your device is jailbroken. Either you did it yourself or a bad actor did it to access your personal data. This is very dangerous! You need to restore your device to factory settings.
 ## Implementation
   
@@ -111,6 +117,8 @@ https://www.youtube.com/watch?v=_VNsH_OWmRw
 
 
 **Dimension : credentials / Severity : 4**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
 Your Google ID email has recently appeared in a data breach referenced on haveibeenpwned.com, please review the breach and change your passwords accordingly.
 ## Implementation
@@ -160,6 +168,8 @@ https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 
 
 **Dimension : system integrity / Severity : 3**
+
+*Tags : CIS Benchmark Level 1, ISO 27001/2,System Update Policy, PCI-DSS,Requirement-6.2, SOC 2,CC-System Updates*
 
 Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
 ## Implementation

@@ -43,6 +43,8 @@ Contents
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : Personal Posture*
+
 Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre ordinateur. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre appareil personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
 ## Implémentation
   
@@ -65,6 +67,8 @@ https://fr.wikipedia.org/wiki/Mobile_device_management
 
 
 **Dimension : credentials / Sévérité : 3**
+
+*Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
 Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il le laisse ouvert à l'accès physique par n'importe qui. C'est très dangereux !
 ## Implémentation
@@ -89,6 +93,8 @@ https://www.youtube.com/watch?v=55lKpx3SCK0
 
 **Dimension : system integrity / Sévérité : 5**
 
+*Tags : CIS Benchmark Level 1, ISO 27001/2,Mobile Device Policy, PCI-DSS,Requirement-5.1, SOC 2,CC-Mobile Device Management*
+
 Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur malveillant l'a fait pour accéder à vos données personnel. C'est très dangereux ! Vous devez restaurer votre appareil aux paramètres d'usine.
 ## Implémentation
   
@@ -111,6 +117,8 @@ https://www.youtube.com/watch?v=jdIrJ2ex0gE
 
 
 **Dimension : credentials / Sévérité : 4**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
 Votre e-mail Apple ID est apparue récemment dans une fuite de données référencée sur haveibeenpwned.com, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
 ## Implémentation
@@ -160,6 +168,8 @@ https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 
 
 **Dimension : system integrity / Sévérité : 3**
+
+*Tags : CIS Benchmark Level 1, ISO 27001/2,System Update Policy, PCI-DSS,Requirement-6.2, SOC 2,CC-System Updates*
 
 Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation

@@ -162,7 +162,7 @@ Edamame's Helper software is not running or requires an update. It's required fo
 
 **Dimension : network / Severity : 3**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_stealth_mode_enable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_stealth_mode_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
 
 Your computer will respond if anything on the network is trying to check its presence. This can be very bad and allow anyone to check your presence and possibly attack your computer.
 ## Implementation
@@ -193,6 +193,8 @@ Your computer will respond if anything on the network is trying to check its pre
 
 **Dimension : system integrity / Severity : 5**
 
+*Tags : Personal Posture*
+
 You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your computer is or can be remotely administered by a 3rd party. If this is your personal computer, this is a grave threat and the profiles should be removed.
 ## Implementation
   
@@ -218,6 +220,8 @@ https://en.wikipedia.org/wiki/Mobile_device_management
 
 
 **Dimension : system integrity / Severity : 5**
+
+*Tags : Personal Posture*
 
 Your computer is or can be remotely administered by a 3rd party using the JAMF MDM framework. If this is your personal computer, this is a grave threat and JAMF should be removed.
 ## Implementation
@@ -245,7 +249,7 @@ https://www.jamf.com/en
 
 **Dimension : network / Severity : 1**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_wake_network_access_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_wake_network_access_disable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
 
 Wake on LAN is a feature that can wake up your computer automatically when something is attempting to connect to it. This is not something you need in most cases and it can allow an attacker to connect to your computer at any time.
 ## Implementation
@@ -276,7 +280,7 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 
 **Dimension : applications / Severity : 3**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_software_update_app_update_enforce*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_software_update_app_update_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Development and Maintenance*
 
 Applications are constantly updated to fix potential security issues. It's your best interest to get updates as soon as you can through automatic updates.
 ## Implementation
@@ -307,7 +311,7 @@ Applications are constantly updated to fix potential security issues. It's your 
 
 **Dimension : network / Severity : 2**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_firewall_enable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Protection*
 
 Your local firewall is disabled. This is fine in a trusted environment but dangerous if you happened to connect to public networks. You should turn it on by default.
 ## Implementation
@@ -338,7 +342,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_automatic_login_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_automatic_login_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Logical Access*
 
 Automatic login could appear as very handy but in fact it's a major security threat: it allows anyone to access your data without knowing your password.
 ## Implementation
@@ -366,7 +370,7 @@ https://www.youtube.com/watch?v=G89On8uvQuQ
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_ssh_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
 
 Remote login is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
@@ -397,7 +401,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_remote_management_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
 
 Remote desktop is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
@@ -428,7 +432,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_smbd_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
 
 File sharing is enabled. While this could be intentional we strongly recommend to turn it off. It's not that easy to configure and can expose your data to unwanted people.
 ## Implementation
@@ -459,7 +463,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_rae_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_rae_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-6.5, SOC 2,CC-System Integrity*
 
 Remote events are enabled. While this could be intentional we strongly recommend to turn it off. It's unnecessary for most users and has been a target for exploit in the recent past.
 ## Implementation
@@ -490,6 +494,8 @@ Remote events are enabled. While this could be intentional we strongly recommend
 
 **Dimension : system integrity / Severity : 4**
 
+*Tags : Personal Posture*
+
 It seems your computer hard disk has been encrypted by your employer. It means that they could potentially decrypt it if you give the computer back to them. You should suppress that possibility.
 ## Implementation
   
@@ -513,7 +519,7 @@ https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_filevault_enforce*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_filevault_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
 
 Your main storage is not encrypted. While there is a little performance impact by enabling it, we really urge you to set it up. Without that anyone physically accessing your computer can access your data.
 ## Implementation
@@ -538,7 +544,7 @@ https://www.youtube.com/watch?v=ETgLlx3Npqg
 
 **Dimension : applications / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/os_gatekeeper_enable*
+*Tags : CIS Benchmark Level 1,macos_security/os_gatekeeper_enable, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.6, SOC 2,CC-Application Security*
 
 Your computer has been setup to allow unsigned applications to run. This is unusual and dangerous. You should turn this off.
 ## Implementation
@@ -569,7 +575,7 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_install_macos_updates_enforce, macos_security/sysprefs_software_update_download_enforce*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_install_macos_updates_enforce, CIS Benchmark Level 1,macos_security/sysprefs_software_update_download_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Maintenance*
 
 System updates are manual. Your really should turn on automatic system updates to get the latest security fixes for your computer.
 ## Implementation
@@ -600,7 +606,7 @@ System updates are manual. Your really should turn on automatic system updates t
 
 **Dimension : credentials / Severity : 3**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_screensaver_ask_for_password_delay_enforce*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_screensaver_ask_for_password_delay_enforce, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.8, SOC 2,CC-Access Control*
 
 Your computer doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
 ## Implementation
@@ -625,6 +631,8 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 
 **Dimension : applications / Severity : 4**
 
+*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+
 You don't have any antivirus installed. We recommend you to install one.
 ## Implementation
   
@@ -648,7 +656,7 @@ https://support.malwarebytes.com/hc/en-us/articles/360039023473-Uninstall-and-re
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, macos_security/os_sip_enable*
+*Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
 
 System Integrity Protection is a great ability of macOS that prevents any software to change system files and components. To some extent it's a "good enough" antivirus for your Mac. Having it disabled is... unusual and dangerous. It should be enabled by default on your Mac. This content will explain a way to enable it again. Bear with me .. it's somewhat hard to achieve!
 ## Implementation
@@ -673,7 +681,7 @@ https://www.youtube.com/watch?v=StAn0ZHiXTc
 
 **Dimension : system services / Severity : 2**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_guest_account_disable*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_guest_account_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.6, SOC 2,CC-Access Control*
 
 Guest account is enabled. This is usually fine but it's not that easy to limit access to your data. You should disable it.
 ## Implementation
@@ -704,6 +712,8 @@ Guest account is enabled. This is usually fine but it's not that easy to limit a
 
 **Dimension : system integrity / Severity : 3**
 
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-2.3, SOC 2,CC-Access Control*
+
 A special system user has been configured on your computer. This is unusual and should be disabled immediately.
 ## Implementation
   
@@ -727,7 +737,7 @@ https://www.youtube.com/watch?v=Sx8o8C1oqyc
 
 **Dimension : system integrity / Severity : 3**
 
-*Tags : CIS Benchmark Level 1, macos_security/sysprefs_system_wide_preferences_configure*
+*Tags : CIS Benchmark Level 1,macos_security/sysprefs_system_wide_preferences_configure, ISO 27001/2,Access Control, PCI-DSS,Requirement-2.2, SOC 2,CC-Access Control*
 
 Your computer system settings can be modified by any users. You should restrict it.
 ## Implementation
@@ -758,6 +768,8 @@ Your computer system settings can be modified by any users. You should restrict 
 
 **Dimension : credentials / Severity : 1**
 
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
 Your Apple ID email has recently appeared in a data breach, please review the breach and change your passwords accordingly.
 ## Implementation
   
@@ -783,6 +795,8 @@ https://haveibeenpwned.com/
 
 
 **Dimension : system integrity / Severity : 2**
+
+*Tags : ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.2, SOC 2,CC-System Maintenance*
 
 Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
 ## Implementation
