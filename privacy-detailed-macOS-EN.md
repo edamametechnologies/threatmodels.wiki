@@ -11,8 +11,8 @@ By reporting a detailed score, you agree to share the following information with
 * Your username
 * Your geo location
 * Your score as a detailed vector of boolean values resulting on the following security checks:
-**Edamame helper inactive**
-**Response to ping enabled**
+** Edamame helper inactive
+** Response to ping enabled**
 **MDM profiles installed**
 **JAMF remote administration enabled**
 **Wake On LAN enabled**
