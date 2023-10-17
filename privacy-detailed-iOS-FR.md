@@ -17,5 +17,6 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Apple ID compromise
   * Application pas à jour
   * Votre OS n'est pas à jour
+
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 Si vous n'êtes pas d'accord avec cette politique, veuillez ne pas rapporter votre score détaillé.

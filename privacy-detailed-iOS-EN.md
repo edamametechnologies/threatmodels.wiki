@@ -17,5 +17,6 @@ By reporting a detailed score, you agree to share the following information with
   * Compromised Apple ID
   * App is not up to date
   * Your OS is not up to date
+
 This information is used solely by EDAMAME and is not shared with any third party.
 If you do not agree with this policy, please do not report your detailed score.

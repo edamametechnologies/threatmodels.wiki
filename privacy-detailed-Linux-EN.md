@@ -21,5 +21,6 @@ By reporting a detailed score, you agree to share the following information with
   * Cron is not restricted to root only
   * Missing system updates
   * Uncomplicated firewall (ufw) not installed
+
 This information is used solely by EDAMAME and is not shared with any third party.
 If you do not agree with this policy, please do not report your detailed score.

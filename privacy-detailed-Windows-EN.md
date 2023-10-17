@@ -27,5 +27,6 @@ By reporting a detailed score, you agree to share the following information with
   * LM and NTLMv1 protocols enabled
   * Lsass.exe process protection not enabled
   * PowerShell execution policy not set to RemoteSigned
+
 This information is used solely by EDAMAME and is not shared with any third party.
 If you do not agree with this policy, please do not report your detailed score.

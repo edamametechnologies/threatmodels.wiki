@@ -27,5 +27,6 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Protocoles LM et NTLMv1 activés
   * Protection du processus Lsass.exe désactivée
   * La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
+
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 Si vous n'êtes pas d'accord avec cette politique, veuillez ne pas rapporter votre score détaillé.
