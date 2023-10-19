@@ -22,6 +22,6 @@ Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagée
 
 Ces informations sont collectées à l'aide d'un "modèle de menace" public qui garantit de ne pas violer votre vie privée.
 
-Le modèle de menace peut être consulté à l'adresse [Link text Here](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json).
+Le modèle de menace peut être consulté à l'adresse [https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json).
 
 Si vous n'êtes pas d'accord avec cette politique, veuillez ne pas rapporter votre score.

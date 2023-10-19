@@ -22,6 +22,6 @@ This information is used solely by EDAMAME and is not shared with any third part
 
 This information is gathered using a public "threat model" that is guaranteed not to violate your privacy.
 
-The threat model can be seen at [Link text Here](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json).
+The threat model can be seen at [https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Android.json).
 
 If you do not agree with this policy, please do not report your score.
