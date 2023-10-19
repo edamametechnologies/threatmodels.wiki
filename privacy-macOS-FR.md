@@ -17,4 +17,6 @@ Ces informations sont collectées à l'aide d'un "modèle de menace" public qui 
 
 Le modèle de menace peut être consulté à l'adresse [https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-macOS.json](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-macOS.json).
 
+Le wiki du modèle de menace peut être consulté à l'adresse [https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-macOS-FR](https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-macOS-FR).
+
 Si vous n'êtes pas d'accord avec cette politique, veuillez ne pas rapporter votre score.

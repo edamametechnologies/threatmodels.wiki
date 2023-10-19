@@ -28,4 +28,6 @@ Ces informations sont collectées à l'aide d'un "modèle de menace" public qui 
 
 Le modèle de menace peut être consulté à l'adresse [https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Linux.json](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Linux.json).
 
+Le wiki du modèle de menace peut être consulté à l'adresse [https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-FR](https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-FR).
+
 Si vous n'êtes pas d'accord avec cette politique, veuillez ne pas rapporter votre score.

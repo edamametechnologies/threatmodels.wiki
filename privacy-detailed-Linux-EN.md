@@ -28,4 +28,6 @@ This information is gathered using a public "threat model" that is guaranteed no
 
 The threat model can be seen at [https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Linux.json](https://github.com/edamametechnologies/threatmodels/blob/main/threatmodel-Linux.json).
 
+The threat model wiki can be seen at [https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-EN](https://github.com/edamametechnologies/threatmodels/wiki/threatmodel-Linux-EN).
+
 If you do not agree with this policy, please do not report your score.
