@@ -5,7 +5,7 @@ Windows Threat Model (FR)
 Contents
 ========
 
-* [Edamame Helper inactif](#edamame-helper-inactif)
+* [EDAMAME Helper inactif](#edamame-helper-inactif)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -86,14 +86,14 @@ Contents
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
 
-# Edamame Helper inactif
+# EDAMAME Helper inactif
 
 ## Menace
 
 
 **Dimension : system services / Sévérité : 5**
 
-Le logiciel d'assistance d'Edamame n'est pas en cours d'exécution ou a besoin d'être mis à jour. Il est requis pour une analyse complète du score de sécurité.
+Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d'être mis à jour. Il est requis pour une analyse complète du score de sécurité.
 ## Implémentation
   
 

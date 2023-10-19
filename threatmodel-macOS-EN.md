@@ -5,7 +5,7 @@ macOS Threat Model (EN)
 Contents
 ========
 
-* [Edamame helper inactive](#edamame-helper-inactive)
+* [EDAMAME helper inactive](#edamame-helper-inactive)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -126,14 +126,14 @@ Contents
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
 
-# Edamame helper inactive
+# EDAMAME helper inactive
 
 ## Threat
 
 
 **Dimension : system services / Severity : 5**
 
-Edamame's Helper software is not running or requires an update. It's required for maximum Security Score analysis.
+EDAMAME's Helper software is not running or requires an update. It's required for maximum Security Score analysis.
 ## Implementation
   
 
