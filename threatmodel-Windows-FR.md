@@ -150,7 +150,7 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 
 **Dimension : applications / Sévérité : 5**
 
-*Tags : CIS Benchmark,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : CIS Benchmark Level 1,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
 Windows Defender est un logiciel antivirus et antimalware intégré à Windows. Le désactiver peut laisser votre système vulnérable à diverses menaces, telles que des virus, des chevaux de Troie et des logiciels espions.
 ## Implémentation
