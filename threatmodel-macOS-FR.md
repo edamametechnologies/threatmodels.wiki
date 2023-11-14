@@ -637,7 +637,7 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One...). Nous vous
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q 'Agent version'; }; then echo noepp; fi|
+|macOS 12|Ligne de commande|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
 
 ## Retour en arrière
 

@@ -100,7 +100,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo noepp|
+|Linux 6|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q "Agent version" \|\| echo noepp|
 
 ## Retour en arrière
 

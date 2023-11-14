@@ -100,7 +100,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Command line|admin|sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo noepp|
+|Linux 6|Command line|admin|sentinelctl version 2>/dev/null \| grep -q "Agent version" \|\| echo noepp|
 
 ## Rollback
 

@@ -639,7 +639,7 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One...). We recom
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q 'Agent version'; }; then echo noepp; fi|
+|macOS 12|Command line|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
 
 ## Rollback
 
