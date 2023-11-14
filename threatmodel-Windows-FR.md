@@ -158,7 +158,7 @@ Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version") -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
+|Windows 10|Ligne de commande|user|if ((-not (Get-Command SentinelCtl.exe -ErrorAction SilentlyContinue)) -or (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version")) -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
 
 ## Retour en arrière
   
