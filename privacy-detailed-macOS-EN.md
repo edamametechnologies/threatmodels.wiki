@@ -28,7 +28,7 @@ By reporting a detailed score, you agree to share the following information with
   * Unsigned applications allowed
   * Manual system updates
   * Screen lock disabled
-  * No antivirus installed
+  * No antivirus enabled
   * System Integrity Protection disabled
   * Guest account enabled
   * Root user enabled

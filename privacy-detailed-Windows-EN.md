@@ -13,7 +13,7 @@ By reporting a detailed score, you agree to share the following information with
 * Your score as a detailed vector of boolean values resulting on the following security checks:
   * EDAMAME helper inactive
   * Cached logon credentials enabled
-  * Windows Defender Disabled
+  * No antivirus enabled
   * User Account Control disabled
   * Automatic logon enabled
   * Compromised email address

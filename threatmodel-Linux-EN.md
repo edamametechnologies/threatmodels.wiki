@@ -10,6 +10,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [No antivirus enabled](#no-antivirus-enabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [File permissions /etc/passwd](#file-permissions-etcpasswd)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -80,6 +85,31 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 ## Remediation
 
+# No antivirus enabled
+
+## Threat
+
+
+**Dimension : applications / Severity : 4**
+
+*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+
+You don't have any antivirus enabled (Sentinel One...). We recommend you to enable one.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Command line|admin|sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo noepp|
+
+## Rollback
+
+
+https://help.ubuntu.com/community/Antivirus
+## Remediation
+
+
+https://help.ubuntu.com/community/Antivirus
 # File permissions /etc/passwd
 
 ## Threat

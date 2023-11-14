@@ -12,6 +12,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
 * Votre score sous forme d'une valeur numérique
 * Votre score sous forme d'un vecteur de valeurs booléennes résultant des tests de sécurité suivants :
   * EDAMAME Helper inactif
+  * Pas d'antivirus activé
   * Permissions du fichier /etc/passwd
   * Permissions du fichier /etc/shadow
   * Permissions du fichier /etc/fstab

@@ -13,7 +13,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
 * Votre score sous forme d'un vecteur de valeurs booléennes résultant des tests de sécurité suivants :
   * EDAMAME Helper inactif
   * Activation de la mise en cache des identifiants de connexion
-  * Windows Defender désactivé
+  * Pas d'antivirus activé
   * Contrôle de compte d'utilisateur désactivé
   * Connexion automatique activée
   * Adresse e-mail compromise

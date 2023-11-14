@@ -28,7 +28,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Applications non signées autorisées
   * Mises à jour système manuelles
   * Ecran protégé désactivé
-  * Pas d'antivirus installé
+  * Pas d'antivirus activé
   * Protection d'intégrité système désactivée
   * Compte invité activé
   * Utilisateur root activé

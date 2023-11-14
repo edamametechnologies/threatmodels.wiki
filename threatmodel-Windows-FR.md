@@ -15,7 +15,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Windows Defender désactivé](#windows-defender-dsactiv)
+* [Pas d'antivirus activé](#pas-dantivirus-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -143,7 +143,7 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
-# Windows Defender désactivé
+# Pas d'antivirus activé
 
 ## Menace
 
@@ -152,13 +152,13 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 
 *Tags : CIS Benchmark Level 1,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
-Windows Defender est un logiciel antivirus et antimalware intégré à Windows. Le désactiver peut laisser votre système vulnérable à diverses menaces, telles que des virus, des chevaux de Troie et des logiciels espions.
+Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous vous recommandons d'en activer un.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true) { 'Real-time monitoring is disabled' } else { '' }|
+|Windows 10|Ligne de commande|user|if (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version") -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
 
 ## Retour en arrière
   

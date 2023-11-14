@@ -15,7 +15,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Windows Defender Disabled](#windows-defender-disabled)
+* [No antivirus enabled](#no-antivirus-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -143,7 +143,7 @@ Cached logon credentials are a security risk as they can be used by attackers to
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f|
 
-# Windows Defender Disabled
+# No antivirus enabled
 
 ## Threat
 
@@ -152,13 +152,13 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 *Tags : CIS Benchmark Level 1,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
-Windows Defender is a built-in antivirus and antimalware software that comes with Windows. Disabling it can leave your system vulnerable to various threats, such as viruses, Trojans, and spyware.
+You don't have any antivirus installed (Windows Defender, Sentinel One...). We recommend you to enable one.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true) { 'Real-time monitoring is disabled' } else { '' }|
+|Windows 10|Command line|user|if (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version") -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
 
 ## Rollback
   

@@ -10,6 +10,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Pas d'antivirus activé](#pas-dantivirus-activ)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Permissions du fichier /etc/passwd](#permissions-du-fichier-etcpasswd)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -80,6 +85,31 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 ## Remédiation
 
+# Pas d'antivirus activé
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 4**
+
+*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+
+Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'en activer un.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo noepp|
+
+## Retour en arrière
+
+
+https://doc.ubuntu-fr.org/antivirus
+## Remédiation
+
+
+https://doc.ubuntu-fr.org/antivirus
 # Permissions du fichier /etc/passwd
 
 ## Menace

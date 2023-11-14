@@ -90,7 +90,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [No antivirus installed](#no-antivirus-installed)
+* [No antivirus enabled](#no-antivirus-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -624,7 +624,7 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 
 
 https://www.youtube.com/watch?v=C6of13nZTpM
-# No antivirus installed
+# No antivirus enabled
 
 ## Threat
 
@@ -633,13 +633,13 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 
 *Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
-You don't have any antivirus installed. We recommend you to install one.
+You don't have any antivirus installed (MalwareBytes, Sentinel One...). We recommend you to enable one.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|pgrep RTProtectionDaemon >/dev/null \|\| echo noepp|
+|macOS 12|Command line|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q 'Agent version'; }; then echo noepp; fi|
 
 ## Rollback
 
