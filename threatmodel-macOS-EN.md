@@ -788,7 +788,7 @@ Your Apple ID email has recently appeared in a data breach, please review the br
 ## Remediation
 
 
-https://haveibeenpwned.com/
+https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 # Your OS is not up to date
 
 ## Threat

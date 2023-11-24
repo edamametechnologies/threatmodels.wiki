@@ -263,7 +263,7 @@ Your email address has recently appeared in a data breach, please review the bre
 ## Remediation
 
 
-https://haveibeenpwned.com/
+https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 # Windows Script Host enabled
 
 ## Threat

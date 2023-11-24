@@ -15,6 +15,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Compromised email address](#compromised-email-address)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [File permissions /etc/passwd](#file-permissions-etcpasswd)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -110,6 +115,34 @@ https://help.ubuntu.com/community/Antivirus
 
 
 https://help.ubuntu.com/community/Antivirus
+# Compromised email address
+
+## Threat
+
+
+**Dimension : credentials / Severity : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+Your email address has recently appeared in a data breach, please review the breach and change your passwords accordingly.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Command line|user|pwned -i 365|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Command line||digitalidentity_manager|
+
+## Remediation
+
+
+https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 # File permissions /etc/passwd
 
 ## Threat

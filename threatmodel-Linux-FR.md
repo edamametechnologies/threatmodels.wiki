@@ -15,6 +15,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Permissions du fichier /etc/passwd](#permissions-du-fichier-etcpasswd)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -110,6 +115,34 @@ https://doc.ubuntu-fr.org/antivirus
 
 
 https://doc.ubuntu-fr.org/antivirus
+# Adresse e-mail compromise
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+Votre adresse e-mail est apparue récemment dans une fuite de données, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Ligne de commande|user|pwned -i 365|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 6|Ligne de commande||digitalidentity_manager|
+
+## Remédiation
+
+
+https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
 # Permissions du fichier /etc/passwd
 
 ## Menace
