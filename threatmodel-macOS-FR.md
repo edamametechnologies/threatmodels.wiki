@@ -115,7 +115,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Apple ID compromise](#apple-id-compromise)
+* [Adresse e-mail compromise](#adresse-e-mail-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -757,7 +757,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-# Apple ID compromise
+# Adresse e-mail compromise
 
 ## Menace
 
@@ -766,7 +766,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre e-mail Apple ID est apparue récemment dans une fuite de données, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
+Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
 ## Implémentation
   
 

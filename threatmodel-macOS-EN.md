@@ -115,7 +115,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised Apple ID](#compromised-apple-id)
+* [Compromised email address](#compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -761,7 +761,7 @@ Your computer system settings can be modified by any users. You should restrict 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-# Compromised Apple ID
+# Compromised email address
 
 ## Threat
 
@@ -770,7 +770,7 @@ Your computer system settings can be modified by any users. You should restrict 
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your Apple ID email has recently appeared in a data breach, please review the breach and change your passwords accordingly.
+Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
 ## Implementation
   
 

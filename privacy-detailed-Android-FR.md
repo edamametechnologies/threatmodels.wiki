@@ -14,7 +14,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Profils MDM installés
   * Ecran protégé désactivé
   * Votre appareil est jailbreaké
-  * Google ID compromise
+  * Adresse e-mail compromise
   * Application pas à jour
   * Votre OS n'est pas à jour
 

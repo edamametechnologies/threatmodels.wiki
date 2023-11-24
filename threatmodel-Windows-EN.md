@@ -245,7 +245,7 @@ Automatic logon allows the system to automatically log on a user after booting u
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your email address has recently appeared in a data breach, please review the breach and change your passwords accordingly.
+Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
 ## Implementation
   
 

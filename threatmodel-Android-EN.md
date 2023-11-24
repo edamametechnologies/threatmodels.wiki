@@ -20,7 +20,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised Google ID](#compromised-google-id)
+* [Compromised email address](#compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -111,7 +111,7 @@ https://www.youtube.com/watch?v=_VNsH_OWmRw
 
 
 https://www.youtube.com/watch?v=_VNsH_OWmRw
-# Compromised Google ID
+# Compromised email address
 
 ## Threat
 
@@ -120,7 +120,7 @@ https://www.youtube.com/watch?v=_VNsH_OWmRw
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your Google ID email has recently appeared in a data breach referenced on haveibeenpwned.com, please review the breach and change your passwords accordingly.
+Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
 ## Implementation
   
 

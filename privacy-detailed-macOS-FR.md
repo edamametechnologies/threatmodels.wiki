@@ -33,7 +33,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Compte invité activé
   * Utilisateur root activé
   * Changement de paramètres système non protégés
-  * Apple ID compromise
+  * Adresse e-mail compromise
   * Votre OS n'est pas à jour
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.

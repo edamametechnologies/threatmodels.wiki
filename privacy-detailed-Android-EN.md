@@ -14,7 +14,7 @@ By reporting a detailed score, you agree to share the following information with
   * MDM profiles installed
   * Screen lock disabled
   * Your device is jailbroken
-  * Compromised Google ID
+  * Compromised email address
   * App is not up to date
   * Your OS is not up to date
 

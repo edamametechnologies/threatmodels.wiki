@@ -20,7 +20,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Apple ID compromise](#apple-id-compromise)
+* [Adresse e-mail compromise](#adresse-e-mail-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -111,7 +111,7 @@ https://www.youtube.com/watch?v=jdIrJ2ex0gE
 
 
 https://www.youtube.com/watch?v=jdIrJ2ex0gE
-# Apple ID compromise
+# Adresse e-mail compromise
 
 ## Menace
 
@@ -120,7 +120,7 @@ https://www.youtube.com/watch?v=jdIrJ2ex0gE
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre e-mail Apple ID est apparue récemment dans une fuite de données référencée sur haveibeenpwned.com, veuillez examiner la fuite et modifier vos mots de passe en conséquence.
+Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
 ## Implémentation
   
 
