@@ -34,6 +34,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Utilisateur root activé
   * Changement de paramètres système non protégés
   * Adresse e-mail compromise
+  * Environement réseau non vérifié
   * Votre OS n'est pas à jour
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.

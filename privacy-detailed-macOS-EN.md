@@ -34,6 +34,7 @@ By reporting a detailed score, you agree to share the following information with
   * Root user enabled
   * Unprotected system changes
   * Compromised email address
+  * Unverified network environment
   * Your OS is not up to date
 
 This information is used solely by EDAMAME and is not shared with any third party.
