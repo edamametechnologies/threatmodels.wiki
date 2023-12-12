@@ -795,7 +795,7 @@ https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-don
 ## Menace
 
 
-**Dimension : credentials / Sévérité : 1**
+**Dimension : network / Sévérité : 1**
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 

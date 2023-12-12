@@ -799,7 +799,7 @@ https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 ## Threat
 
 
-**Dimension : credentials / Severity : 1**
+**Dimension : network / Severity : 1**
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
