@@ -17,6 +17,7 @@ By reporting a detailed score, you agree to share the following information with
   * User Account Control disabled
   * Automatic logon enabled
   * Compromised email address
+  * Unverified network environment
   * Windows Script Host enabled
   * Remote Desktop Protocol (RDP) enabled
   * Windows Update disabled

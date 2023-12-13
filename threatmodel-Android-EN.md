@@ -25,6 +25,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Unverified network environment](#unverified-network-environment)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [App is not up to date](#app-is-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -139,6 +144,34 @@ Your email address might have recently appeared in a data breach. Please set you
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
+# Unverified network environment
+
+## Threat
+
+
+**Dimension : network / Severity : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+The network you are connected to is not a known one. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 13|Command line|user|lanscan|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 13|Command line||network_manager|
+
+## Remediation
+
+
+https://en.wikipedia.org/wiki/Port_scanner
 # App is not up to date
 
 ## Threat

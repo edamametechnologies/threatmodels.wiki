@@ -15,6 +15,7 @@ By reporting a detailed score, you agree to share the following information with
   * Screen lock disabled
   * Your device is jailbroken
   * Compromised email address
+  * Unverified network environment
   * App is not up to date
   * Your OS is not up to date
 

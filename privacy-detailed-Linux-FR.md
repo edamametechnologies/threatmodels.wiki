@@ -14,6 +14,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * EDAMAME Helper inactif
   * Pas d'antivirus activé
   * Adresse e-mail compromise
+  * Environement réseau non vérifié
   * Permissions du fichier /etc/passwd
   * Permissions du fichier /etc/shadow
   * Permissions du fichier /etc/fstab

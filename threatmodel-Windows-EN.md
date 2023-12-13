@@ -35,6 +35,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Unverified network environment](#unverified-network-environment)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [Windows Script Host enabled](#windows-script-host-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -264,6 +269,34 @@ Your email address might have recently appeared in a data breach. Please set you
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
+# Unverified network environment
+
+## Threat
+
+
+**Dimension : network / Severity : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+The network you are connected to is not a known one. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|user|lanscan|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line||network_manager|
+
+## Remediation
+
+
+https://en.wikipedia.org/wiki/Port_scanner
 # Windows Script Host enabled
 
 ## Threat

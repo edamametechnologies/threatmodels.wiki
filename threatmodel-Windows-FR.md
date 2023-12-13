@@ -35,6 +35,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Environement réseau non vérifié](#environement-rseau-non-vrifi)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Windows Script Host activé](#windows-script-host-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -264,6 +269,34 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
+# Environement réseau non vérifié
+
+## Menace
+
+
+**Dimension : network / Sévérité : 1**
+
+*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+
+Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|user|lanscan|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande||network_manager|
+
+## Remédiation
+
+
+https://fr.wikipedia.org/wiki/Balayage_de_ports
 # Windows Script Host activé
 
 ## Menace

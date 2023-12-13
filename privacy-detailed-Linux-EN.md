@@ -14,6 +14,7 @@ By reporting a detailed score, you agree to share the following information with
   * EDAMAME helper inactive
   * No antivirus enabled
   * Compromised email address
+  * Unverified network environment
   * File permissions /etc/passwd
   * File permissions /etc/shadow
   * File permissions /etc/fstab
