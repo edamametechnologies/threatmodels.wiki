@@ -7,6 +7,7 @@ En rapportant un score, vous acceptez de partager les informations suivantes ave
 * L'identifiant unique de votre machine
 * Le nom et la version de votre système d'exploitation
 * Votre adresse IPv4 et/ou IPv6 publique
+* Votre adresse MAC si disponible
 * Le domaine auquel vous êtes connecté
 * Votre nom d'utilisateur dans ce domaine
 * Votre score sous forme d'une valeur numérique

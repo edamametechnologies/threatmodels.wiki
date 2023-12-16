@@ -7,6 +7,7 @@ By reporting a detailed score, you agree to share the following information with
 * Your machine unique identifier
 * Your operating system name and version
 * Your public IPv4 address and/or IPv6 address
+* Your MAC address if available
 * The domain you are connected to
 * Your username in that domain
 * Your score as a single numerical value
