@@ -1,6 +1,6 @@
 
-Linux Threat Model (EN)
-=======================
+LinuxLinux Threat Model (EN)
+============================
 
 Contents
 ========

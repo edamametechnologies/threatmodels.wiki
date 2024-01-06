@@ -1,6 +1,6 @@
 
-Linux Threat Model (FR)
-=======================
+LinuxLinux Modèle de Menace (FR)
+================================
 
 Contents
 ========

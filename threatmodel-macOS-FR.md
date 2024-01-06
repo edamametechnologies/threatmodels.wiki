@@ -1,6 +1,6 @@
 
-macOS Threat Model (FR)
-=======================
+macOSmacOS Modèle de Menace (FR)
+================================
 
 Contents
 ========

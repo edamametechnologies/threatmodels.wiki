@@ -1,6 +1,6 @@
 
-iOS Score Privacy Policy (FR)
-=============================
+iOSiOS Politique de Confidentialité du Score (FR)
+=================================================
 
 
 En rapportant un score, vous acceptez de partager les informations suivantes avec EDAMAME :

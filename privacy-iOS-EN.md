@@ -1,6 +1,6 @@
 
-iOS Score Privacy Policy (EN)
-=============================
+iOSiOS Score Privacy Policy (EN)
+================================
 
 
 By reporting a score, you agree to share the following information with EDAMAME:
