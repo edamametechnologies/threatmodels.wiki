@@ -20,6 +20,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+* [Disk encryption disabled](#disk-encryption-disabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Rollback](#rollback)
+	* [Remediation](#remediation)
 * [User Account Control disabled](#user-account-control-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -179,6 +184,31 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
+# Disk encryption disabled
+
+## Threat
+
+
+**Dimension : system services / Severity : 4**
+
+*Tags : CIS Benchmark Level 1,windows_security/bitlocker_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+
+Your main storage is not encrypted. While there is a little performance impact by enabling it, we really urge you to set it up. Without that anyone physically accessing your computer can access your data.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|admin|manage-bde -status \| findstr 'Protection Off'|
+
+## Rollback
+
+
+https://www.youtube.com/watch?v=PtMyu9xrJ_E
+## Remediation
+
+
+https://www.youtube.com/watch?v=lY0Iz0NpAoU
 # User Account Control disabled
 
 ## Threat

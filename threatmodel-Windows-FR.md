@@ -20,6 +20,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+* [Encryption du disque désactivée](#encryption-du-disque-dsactive)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Retour en arrière](#retour-en-arrire)
+	* [Remédiation](#remdiation)
 * [Contrôle de compte d'utilisateur désactivé](#contrle-de-compte-dutilisateur-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -179,6 +184,31 @@ Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous 
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
+# Encryption du disque désactivée
+
+## Menace
+
+
+**Dimension : system services / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,windows_security/bitlocker_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+
+Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur les performances en l'activant, nous vous invitons vraiment à le configurer. Sans cela, toute personne accédant physiquement à votre ordinateur peut accéder à vos données.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|admin|manage-bde -status \| findstr 'Protection Off'|
+
+## Retour en arrière
+
+
+https://www.youtube.com/watch?v=RqWzTzUVYaM
+## Remédiation
+
+
+https://www.youtube.com/watch?v=Cj4UUMxm6D8
 # Contrôle de compte d'utilisateur désactivé
 
 ## Menace

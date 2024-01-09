@@ -15,6 +15,7 @@ By reporting a detailed score, you agree to share the following information with
   * EDAMAME helper inactive
   * Cached logon credentials enabled
   * No antivirus enabled
+  * Disk encryption disabled
   * User Account Control disabled
   * Automatic logon enabled
   * Compromised email address

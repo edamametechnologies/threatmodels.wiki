@@ -651,7 +651,7 @@ https://www.malwarebytes.com/
 ## Remédiation
 
 
-https://support.malwarebytes.com/hc/en-us/articles/360039023473-Uninstall-and-reinstall-Malwarebytes-using-the-Malwarebytes-Support-Tool
+https://www.youtube.com/watch?v=1vIf7ujOYdY
 # Protection d'intégrité système désactivée
 
 ## Menace

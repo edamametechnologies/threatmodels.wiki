@@ -15,6 +15,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * EDAMAME Helper inactif
   * Activation de la mise en cache des identifiants de connexion
   * Pas d'antivirus activé
+  * Encryption du disque désactivée
   * Contrôle de compte d'utilisateur désactivé
   * Connexion automatique activée
   * Adresse e-mail compromise

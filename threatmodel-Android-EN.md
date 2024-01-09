@@ -61,11 +61,11 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Mobile_device_managements
+https://en.wikipedia.org/wiki/Mobile_device_management
 ## Remediation
 
 
-https://en.wikipedia.org/wiki/Mobile_device_managements
+https://en.wikipedia.org/wiki/Mobile_device_management
 # Screen lock disabled
 
 ## Threat
