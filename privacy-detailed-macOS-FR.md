@@ -34,7 +34,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Compte invité activé
   * Utilisateur root activé
   * Changement de paramètres système non protégés
-  * Adresse e-mail compromise
+  * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié
   * Votre OS n'est pas à jour
 

@@ -35,7 +35,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+* [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -271,7 +271,7 @@ La connexion automatique permet au système de connecter automatiquement un util
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
-# Adresse e-mail compromise
+# Adresse e-mail potentiellement compromise
 
 ## Menace
 

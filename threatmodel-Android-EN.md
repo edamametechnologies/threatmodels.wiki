@@ -20,7 +20,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised email address](#compromised-email-address)
+* [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -116,7 +116,7 @@ https://www.youtube.com/watch?v=_VNsH_OWmRw
 
 
 https://www.youtube.com/watch?v=_VNsH_OWmRw
-# Compromised email address
+# Potentially compromised email address
 
 ## Threat
 

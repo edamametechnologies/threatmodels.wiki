@@ -15,7 +15,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised email address](#compromised-email-address)
+* [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -120,7 +120,7 @@ https://help.ubuntu.com/community/Antivirus
 
 
 https://help.ubuntu.com/community/Antivirus
-# Compromised email address
+# Potentially compromised email address
 
 ## Threat
 

@@ -35,7 +35,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised email address](#compromised-email-address)
+* [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -271,7 +271,7 @@ Automatic logon allows the system to automatically log on a user after booting u
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1|
 
-# Compromised email address
+# Potentially compromised email address
 
 ## Threat
 

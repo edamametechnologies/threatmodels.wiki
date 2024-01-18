@@ -15,7 +15,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Profils MDM installés
   * Ecran protégé désactivé
   * Votre appareil est jailbreaké
-  * Adresse e-mail compromise
+  * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié
   * Application pas à jour
   * Votre OS n'est pas à jour

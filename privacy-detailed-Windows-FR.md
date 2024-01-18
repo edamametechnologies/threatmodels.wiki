@@ -18,7 +18,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Encryption du disque désactivée
   * Contrôle de compte d'utilisateur désactivé
   * Connexion automatique activée
-  * Adresse e-mail compromise
+  * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié
   * Windows Script Host activé
   * Protocole de Bureau à distance (RDP) activé

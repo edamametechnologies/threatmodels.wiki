@@ -34,7 +34,7 @@ By reporting a detailed score, you agree to share the following information with
   * Guest account enabled
   * Root user enabled
   * Unprotected system changes
-  * Compromised email address
+  * Potentially compromised email address
   * Unverified network environment
   * Your OS is not up to date
 

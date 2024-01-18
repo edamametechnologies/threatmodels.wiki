@@ -20,7 +20,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+* [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -116,7 +116,7 @@ https://www.youtube.com/watch?v=jdIrJ2ex0gE
 
 
 https://www.youtube.com/watch?v=jdIrJ2ex0gE
-# Adresse e-mail compromise
+# Adresse e-mail potentiellement compromise
 
 ## Menace
 

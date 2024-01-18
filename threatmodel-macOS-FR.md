@@ -115,7 +115,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+* [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -762,7 +762,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-# Adresse e-mail compromise
+# Adresse e-mail potentiellement compromise
 
 ## Menace
 

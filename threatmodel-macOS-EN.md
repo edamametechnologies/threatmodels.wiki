@@ -115,7 +115,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [Compromised email address](#compromised-email-address)
+* [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Rollback](#rollback)
@@ -766,7 +766,7 @@ Your computer system settings can be modified by any users. You should restrict 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-# Compromised email address
+# Potentially compromised email address
 
 ## Threat
 

@@ -15,7 +15,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Adresse e-mail compromise](#adresse-e-mail-compromise)
+* [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -120,7 +120,7 @@ https://doc.ubuntu-fr.org/antivirus
 
 
 https://doc.ubuntu-fr.org/antivirus
-# Adresse e-mail compromise
+# Adresse e-mail potentiellement compromise
 
 ## Menace
 

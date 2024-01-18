@@ -14,7 +14,7 @@ By reporting a detailed score, you agree to share the following information with
 * Your score as a detailed vector of boolean values resulting on the following security checks:
   * EDAMAME helper inactive
   * No antivirus enabled
-  * Compromised email address
+  * Potentially compromised email address
   * Unverified network environment
   * File permissions /etc/passwd
   * File permissions /etc/shadow
