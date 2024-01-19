@@ -636,13 +636,13 @@ https://www.youtube.com/watch?v=C6of13nZTpM
 
 *Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
 
-Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One...). Nous vous recommandons d'en activer un.
+Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender...). Nous vous recommandons d'en activer un.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|if ! { pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
+|macOS 12|Ligne de commande|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
 
 ## Retour en arrière
 
