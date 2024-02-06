@@ -75,7 +75,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [Service Registre distant activé](#service-registre-distant-activ)
+* [Service Registre Distant activé](#service-registre-distant-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Retour en arrière](#retour-en-arrire)
@@ -513,7 +513,7 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False|
 
-# Service Registre distant activé
+# Service Registre Distant activé
 
 ## Menace
 
@@ -522,7 +522,7 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 
 *Tags : CIS Benchmark Level 1,Section: 2.2.4, ISO 27001/2,Control: A.9.4.1, PCI-DSS,Requirement-2.2, SOC 2,CC-System Configuration and Maintenance*
 
-Le Service Registre distant permet l'accès distant au Registre de Windows. Cela peut être un risque de sécurité si cela n'est pas correctement sécurisé.
+Le Service Registre Distant permet l'accès distant au Registre de Windows. Cela peut être un risque de sécurité si cela n'est pas correctement sécurisé.
 ## Implémentation
   
 

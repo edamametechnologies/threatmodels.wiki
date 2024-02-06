@@ -26,7 +26,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Compte Invité activé
   * Compte administrateur intégré activé
   * Pare-feu Windows désactivé
-  * Service Registre distant activé
+  * Service Registre Distant activé
   * Protocoles LM et NTLMv1 activés
   * Protection du processus Lsass.exe désactivée
   * La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
