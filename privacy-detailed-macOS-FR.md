@@ -1,6 +1,6 @@
 
-macOSmacOS Politique de Confidentialité du Score Détaillé (FR)
-==============================================================
+macOS Politique de Confidentialité du Score Détaillé (FR)
+=========================================================
 
 
 En rapportant un score détaillé, vous acceptez de partager les informations suivantes avec EDAMAME :

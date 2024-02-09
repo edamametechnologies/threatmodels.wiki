@@ -1,6 +1,6 @@
 
-WindowsWindows Politique de Confidentialité du Score (FR)
-=========================================================
+Windows Politique de Confidentialité du Score (FR)
+==================================================
 
 
 En rapportant un score, vous acceptez de partager les informations suivantes avec EDAMAME :

@@ -1,6 +1,6 @@
 
-AndroidAndroid Politique de Confidentialité du Score Détaillé (FR)
-==================================================================
+Android Politique de Confidentialité du Score Détaillé (FR)
+===========================================================
 
 
 En rapportant un score détaillé, vous acceptez de partager les informations suivantes avec EDAMAME :

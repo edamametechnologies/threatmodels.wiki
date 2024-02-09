@@ -1,6 +1,6 @@
 
-WindowsWindows Modèle de Menace (FR)
-====================================
+Windows Modèle de Menace (FR)
+=============================
 
 Contents
 ========

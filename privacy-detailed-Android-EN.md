@@ -1,6 +1,6 @@
 
-AndroidAndroid Detailed Score Privacy Policy (EN)
-=================================================
+Android Detailed Score Privacy Policy (EN)
+==========================================
 
 
 By reporting a detailed score, you agree to share the following information with EDAMAME:

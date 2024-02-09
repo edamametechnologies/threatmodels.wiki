@@ -1,6 +1,6 @@
 
-WindowsWindows Detailed Score Privacy Policy (EN)
-=================================================
+Windows Detailed Score Privacy Policy (EN)
+==========================================
 
 
 By reporting a detailed score, you agree to share the following information with EDAMAME:

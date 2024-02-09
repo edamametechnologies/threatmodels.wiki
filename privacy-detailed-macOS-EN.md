@@ -1,6 +1,6 @@
 
-macOSmacOS Detailed Score Privacy Policy (EN)
-=============================================
+macOS Detailed Score Privacy Policy (EN)
+========================================
 
 
 By reporting a detailed score, you agree to share the following information with EDAMAME:
