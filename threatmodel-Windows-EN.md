@@ -8,93 +8,103 @@ Contents
 * [EDAMAME helper inactive](#edamame-helper-inactive)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Cached logon credentials enabled](#cached-logon-credentials-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [No antivirus enabled](#no-antivirus-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Disk encryption disabled](#disk-encryption-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [User Account Control disabled](#user-account-control-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Automatic logon enabled](#automatic-logon-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unverified network environment](#unverified-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Windows Script Host enabled](#windows-script-host-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Remote Desktop Protocol (RDP) enabled](#remote-desktop-protocol-rdp-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Windows Update disabled](#windows-update-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Guest account enabled](#guest-account-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Built-in Administrator account enabled](#built-in-administrator-account-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Windows Firewall disabled](#windows-firewall-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Remote Registry Service enabled](#remote-registry-service-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [LM and NTLMv1 protocols enabled](#lm-and-ntlmv1-protocols-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Lsass.exe process protection not enabled](#lsassexe-process-protection-not-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
-* [PowerShell execution policy not set to RemoteSigned](#powershell-execution-policy-not-set-to-remotesigned)
+	* [Rollback](#rollback)
+* [PowerShell execution policy not securely configured](#powershell-execution-policy-not-securely-configured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Chrome Browser Not Up to Date](#chrome-browser-not-up-to-date)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [SMBv1 Protocol Enabled](#smbv1-protocol-enabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -111,14 +121,14 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 | :--- | :--- | :--- | :--- |
 |Windows 12|Command line|user|helper_check|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 12|Command line|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=xORy1bFBKCI
@@ -139,14 +149,14 @@ Cached logon credentials are a security risk as they can be used by attackers to
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -ne 1) { 'Password caching is not disabled' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -168,22 +178,16 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if ((-not (Get-Command SentinelCtl.exe -ErrorAction SilentlyContinue)) -or (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version")) -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $false|
+|Windows 10|Command line|user|Function Get-AVStatus { [cmdletbinding()] Param() Process { $AV = Get-CimInstance -Namespace 'root/SecurityCenter2' -ClassName 'AntivirusProduct'; $enabledAVs = $AV \| Where-Object { $productState = '0x{0:x}' -f $_.ProductState; $enabled = $productState.Substring(3, 2) -match '10\|11'; return $enabled }; if (-not $enabledAVs) { Write-Output 'no epp' } } }; Get-AVStatus|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
+https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-2ae0363d-0ada-c064-8b56-6a39afb6a963
+## Rollback
+
+
+https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-2ae0363d-0ada-c064-8b56-6a39afb6a963
 # Disk encryption disabled
 
 ## Threat
@@ -201,11 +205,11 @@ Your main storage is not encrypted. While there is a little performance impact b
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|admin|manage-bde -status \| findstr 'Protection Off'|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=PtMyu9xrJ_E
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=lY0Iz0NpAoU
@@ -226,14 +230,14 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue).EnableLUA -eq 0) { 'UAC disabled' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -257,14 +261,14 @@ Automatic logon allows the system to automatically log on a user after booting u
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).AutoAdminLogon -eq '1') { 'Automatic logon enabled' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -288,14 +292,14 @@ Your email address might have recently appeared in a data breach. Please set you
 | :--- | :--- | :--- | :--- |
 |Windows 12|Command line|user|pwned -i 365|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 12|Command line||digitalidentity_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
@@ -316,14 +320,14 @@ The network you are connected to is not a known one. If you are allowed to scan 
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|lanscan|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line||network_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Port_scanner
@@ -344,14 +348,14 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { 'Windows Script Host enabled' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 0 /f|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -375,14 +379,14 @@ RDP allows users to remotely access and control a Windows computer from another 
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue).fDenyTSConnections -eq 0) { 'Terminal Services connections allowed' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -406,14 +410,14 @@ Disabling Windows Update prevents critical security patches and updates from bei
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate -ne 0) { 'NoAutoUpdate is set' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 0 /f|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -435,21 +439,21 @@ The Guest account is a default account in Windows, which allows users to access 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if(net user guest \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Disable-LocalUser -Name Guest|
+|Windows 10|Command line|user|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); if(net user $guestName \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Enable-LocalUser -Name Guest|
+|Windows 10|Command line|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Disable-LocalUser -Name $guestName|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Enable-LocalUser -Name $guestName|
 
 # Built-in Administrator account enabled
 
@@ -466,21 +470,21 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|net user Administrator /active:no|
+|Windows 10|Command line|user|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); if(((net user $adminName) \| findstr /C:'Account active') -match 'Yes') { Write-Output 'Built-in Administrator account enabled' } else { Write-Output '' }|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|net user Administrator /active:yes|
+|Windows 10|Command line|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:no|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:yes|
 
 # Windows Firewall disabled
 
@@ -499,14 +503,14 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-NetFirewallProfile -All \| Where-Object { $_.Enabled -eq 'False' })) { 'One or more firewall profiles are disabled' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -530,14 +534,14 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-Service -Name RemoteRegistry).Status -eq 'Running') { 'RemoteRegistry service is running' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -561,14 +565,14 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 | :--- | :--- | :--- | :--- |
 |Windows 0|Command line|user|if(((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -ErrorAction SilentlyContinue).LMCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { 'Weak NTLM settings' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 0|Command line|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -Name 'LMCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -592,21 +596,21 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RunAsPPL' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 1 /f|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f|
 
-# PowerShell execution policy not set to RemoteSigned
+# PowerShell execution policy not securely configured
 
 ## Threat
 
@@ -615,24 +619,80 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 *Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
 
-PowerShell is a powerful command-line tool that is built into Windows, and is often used by attackers to carry out malicious activities. The execution policy determines which scripts are allowed to run on a Windows system. If the execution policy is not set to RemoteSigned, it could allow an attacker to run malicious scripts on your system.
+PowerShell is a powerful command-line tool that is built into Windows, and is often used by attackers to carry out malicious activities. The execution policy determines which scripts are allowed to run on a Windows system. If the execution policy is set to Unrestricted, it could allow an attacker to run malicious scripts on your system.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((Get-ExecutionPolicy) -ne 'RemoteSigned') { 'Execution Policy not RemoteSigned' } else { '' }|
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
+|Windows 10|Command line|user|$currentUserPolicy= Get-ExecutionPolicy -Scope CurrentUser; if($currentUserPolicy -eq 'Unrestricted') { 'Execution Policy is unrestricted' } else { '' }|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser|
+
+# Chrome Browser Not Up to Date
+
+## Threat
+
+
+**Dimension : applications / Severity : 3**
+
+*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
+Your Google Chrome browser is not up to date. Running the latest version ensures you have the latest security features and performance improvements.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|user|$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'; $latest_version = ($web_content.Content \| ConvertFrom-Json)[0].version; if ($latest_version -eq $local_version) { Write-Output '' } else { Write-Output "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; }} else { Write-Output '' }|
+
+## Remediation
+
+
+https://support.google.com/chrome/answer/95414?hl=en
+## Rollback
+
+
+https://support.google.com/chrome/a/answer/6350036?hl=en
+# SMBv1 Protocol Enabled
+
+## Threat
+
+
+**Dimension : network / Severity : 5**
+
+*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
+
+The SMBv1 protocol is enabled on your system. This protocol is outdated and has known vulnerabilities that can allow attackers to take over your system. It should be disabled to improve your system's security.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|user|if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }|
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|

@@ -37,6 +37,7 @@ By reporting a detailed score, you agree to share the following information with
   * Potentially compromised email address
   * Unverified network environment
   * Your OS is not up to date
+  * Chrome Browser Not Up to Date
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

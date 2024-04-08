@@ -8,128 +8,133 @@ Contents
 * [EDAMAME Helper inactif](#edamame-helper-inactif)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Réponse au ping activée](#rponse-au-ping-active)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Profils MDM installés](#profils-mdm-installs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Administration à distance JAMF installée](#administration--distance-jamf-installe)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Wake On LAN activé](#wake-on-lan-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Mises à jour Appstore manuelles](#mises--jour-appstore-manuelles)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Pare-feu local désactivé](#pare-feu-local-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Login automatique activé](#login-automatique-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Accès à distance activé](#accs--distance-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Bureau à distance activé](#bureau--distance-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Partage de fichiers activé](#partage-de-fichiers-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Événements à distance activés](#vnements--distance-activs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Clé d'entreprise de récupération de disque](#cl-dentreprise-de-rcupration-de-disque)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Encryption du disque désactivée](#encryption-du-disque-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Applications non signées autorisées](#applications-non-signes-autorises)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Mises à jour système manuelles](#mises--jour-systme-manuelles)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Ecran protégé désactivé](#ecran-protg-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Pas d'antivirus activé](#pas-dantivirus-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Protection d'intégrité système désactivée](#protection-dintgrit-systme-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Compte invité activé](#compte-invit-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Utilisateur root activé](#utilisateur-root-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Changement de paramètres système non protégés](#changement-de-paramtres-systme-non-protgs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Environement réseau non vérifié](#environement-rseau-non-vrifi)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Votre OS n'est pas à jour](#votre-os-nest-pas--jour)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Navigateur Chrome non à jour](#navigateur-chrome-non--jour)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -146,14 +151,14 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|helper_check|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -177,14 +182,14 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -208,14 +213,14 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|profiles -P \| grep profileIdentifier|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|profiles remove -all -forced|
 
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Mobile_device_management
@@ -236,14 +241,14 @@ Votre ordinateur est, ou peut être, administré à distance par un tiers à l'a
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|pgrep jamf|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|jamf removeFramework|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.jamf.com/fr
@@ -264,14 +269,14 @@ Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre or
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|systemsetup getwakeonnetworkaccess \| grep -v Off|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|systemsetup -setwakeonnetworkaccess off|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -295,14 +300,14 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -326,14 +331,14 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 2|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -357,14 +362,14 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser|
 
-## Remédiation
+## Retour en arrière
 
 # Accès à distance activé
 
@@ -383,14 +388,14 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|systemsetup -getremotelogin \| grep On|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|fulldisk|echo yes \| systemsetup -setremotelogin off|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -414,14 +419,14 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|pgrep ARDAgent|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|fulldisk|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -445,14 +450,14 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|launchctl list \| grep smbd|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -476,14 +481,14 @@ Les événements à distance sont activés. Bien que cela puisse être intention
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|fulldisk|systemsetup -setremoteappleevents off|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -507,11 +512,11 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|fdesetup hasinstitutionalrecoverykey \| grep true|
 
-## Retour en arrière
+## Remédiation
 
 
 https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp
-## Remédiation
+## Retour en arrière
 
 
 https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp
@@ -532,11 +537,11 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|fdesetup isactive \| grep false|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=Ovr9nyIagTY
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=Ovr9nyIagTY
@@ -557,14 +562,14 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|spctl --status \| grep disabled|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|spctl --global-enable|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -588,14 +593,14 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>&1 \| grep -v 1|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -619,11 +624,11 @@ Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. I
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|sysadminctl -screenLock status 2>&1 \| grep off|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=C6of13nZTpM
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=C6of13nZTpM
@@ -644,11 +649,11 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.malwarebytes.com/
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=1vIf7ujOYdY
@@ -669,11 +674,11 @@ La Protection de l'Intégrité du Système est une capacité clé de macOS qui e
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|csrutil status \| grep disabled|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.remosoftware.com/info/fr/comment-activer-ou-desactiver-la-protection-de-lintegrite-du-systeme-mac/
-## Remédiation
+## Retour en arrière
 
 # Compte invité activé
 
@@ -692,14 +697,14 @@ Le compte invité est activé. C'est généralement bien, mais il n'est pas si f
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|sysadminctl -guestAccount status 2>&1 \| grep enabled|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|sysadminctl -guestAccount off|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -723,11 +728,11 @@ Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci e
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|dscl . -read /Users/root Password \| grep "\*\*"|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=Bw05ksrrD4g
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=Bw05ksrrD4g
@@ -748,14 +753,14 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|security authorizationdb read system.preferences 2> /dev/null \| grep -A1 shared \| grep true|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -779,14 +784,14 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|pwned -i 365|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande||digitalidentity_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
@@ -807,14 +812,14 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|user|lanscan|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande||network_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Balayage_de_ports
@@ -835,11 +840,36 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 | :--- | :--- | :--- | :--- |
 |macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
 
-## Retour en arrière
-
-
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 ## Remédiation
 
 
 https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+## Retour en arrière
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+# Navigateur Chrome non à jour
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 3**
+
+*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
+Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version garantit que vous disposez des dernières fonctionnalités de sécurité et des améliorations de performance.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Mac&num=1" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo "Chrome is up to date."; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo "Chrome not installed or not found."; fi|
+
+## Remédiation
+
+
+https://support.google.com/chrome/answer/95414?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/chrome/a/answer/6350036?hl=fr

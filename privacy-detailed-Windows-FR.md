@@ -29,7 +29,9 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Service Registre Distant activé
   * Protocoles LM et NTLMv1 activés
   * Protection du processus Lsass.exe désactivée
-  * La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
+  * La stratégie d'exécution de PowerShell n'est pas sécurisée
+  * Navigateur Chrome non à jour
+  * Protocole SMBv1 activé
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

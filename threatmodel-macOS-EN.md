@@ -8,128 +8,133 @@ Contents
 * [EDAMAME helper inactive](#edamame-helper-inactive)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Response to ping enabled](#response-to-ping-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [MDM profiles installed](#mdm-profiles-installed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [JAMF remote administration enabled](#jamf-remote-administration-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Wake On LAN enabled](#wake-on-lan-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Manual Appstore updates](#manual-appstore-updates)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Local firewall disabled](#local-firewall-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Automatic login enabled](#automatic-login-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Remote login enabled](#remote-login-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Remote desktop enabled](#remote-desktop-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File sharing enabled](#file-sharing-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Remote events enabled](#remote-events-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Corporate disk recovery key](#corporate-disk-recovery-key)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Disk encryption disabled](#disk-encryption-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unsigned applications allowed](#unsigned-applications-allowed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Manual system updates](#manual-system-updates)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Screen lock disabled](#screen-lock-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [No antivirus enabled](#no-antivirus-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [System Integrity Protection disabled](#system-integrity-protection-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Guest account enabled](#guest-account-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Root user enabled](#root-user-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unprotected system changes](#unprotected-system-changes)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unverified network environment](#unverified-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Your OS is not up to date](#your-os-is-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Chrome Browser Not Up to Date](#chrome-browser-not-up-to-date)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -146,14 +151,14 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|helper_check|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -177,14 +182,14 @@ Your computer will respond if anything on the network is trying to check its pre
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -208,14 +213,14 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|profiles -P \| grep profileIdentifier|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|profiles remove -all -forced|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Mobile_device_management
@@ -236,14 +241,14 @@ Your computer is or can be remotely administered by a 3rd party using the JAMF M
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|pgrep jamf|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|jamf removeFramework|
 
-## Remediation
+## Rollback
 
 
 https://www.jamf.com/en
@@ -264,14 +269,14 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|systemsetup getwakeonnetworkaccess \| grep -v Off|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|systemsetup -setwakeonnetworkaccess off|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -295,14 +300,14 @@ Applications are constantly updated to fix potential security issues. It's your 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -326,14 +331,14 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 2|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -357,14 +362,14 @@ Automatic login could appear as very handy but in fact it's a major security thr
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser|
 
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=G89On8uvQuQ
@@ -385,14 +390,14 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|systemsetup -getremotelogin \| grep On|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|fulldisk|echo yes \| systemsetup -setremotelogin off|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -416,14 +421,14 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|pgrep ARDAgent|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|fulldisk|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -447,14 +452,14 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|launchctl list \| grep smbd|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -478,14 +483,14 @@ Remote events are enabled. While this could be intentional we strongly recommend
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|fulldisk|systemsetup -setremoteappleevents off|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -509,11 +514,11 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|fdesetup hasinstitutionalrecoverykey \| grep true|
 
-## Rollback
+## Remediation
 
 
 https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/
-## Remediation
+## Rollback
 
 
 https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/
@@ -534,11 +539,11 @@ Your main storage is not encrypted. While there is a little performance impact b
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|fdesetup isactive \| grep false|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=ETgLlx3Npqg
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=ETgLlx3Npqg
@@ -559,14 +564,14 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|spctl --status \| grep disabled|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|spctl --global-enable|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -590,14 +595,14 @@ System updates are manual. Your really should turn on automatic system updates t
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>&1 \| grep -v 1|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -621,11 +626,11 @@ Your computer doesn't have a screensaver enabled with a password. It leaves it o
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|sysadminctl -screenLock status 2>&1 \| grep off|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=C6of13nZTpM
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=C6of13nZTpM
@@ -646,11 +651,11 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
 
-## Rollback
+## Remediation
 
 
 https://www.malwarebytes.com/
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=1vIf7ujOYdY
@@ -671,11 +676,11 @@ System Integrity Protection is a great ability of macOS that prevents any softwa
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|csrutil status \| grep disabled|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=Fx_1OPFzu88
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=StAn0ZHiXTc
@@ -696,14 +701,14 @@ Guest account is enabled. This is usually fine but it's not that easy to limit a
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|sysadminctl -guestAccount status 2>&1 \| grep enabled|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|sysadminctl -guestAccount off|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -727,11 +732,11 @@ A special system user has been configured on your computer. This is unusual and 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|dscl . -read /Users/root Password \| grep "\*\*"|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=Sx8o8C1oqyc
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=Sx8o8C1oqyc
@@ -752,14 +757,14 @@ Your computer system settings can be modified by any users. You should restrict 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|security authorizationdb read system.preferences 2> /dev/null \| grep -A1 shared \| grep true|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|
@@ -783,14 +788,14 @@ Your email address might have recently appeared in a data breach. Please set you
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|pwned -i 365|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line||digitalidentity_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
@@ -811,14 +816,14 @@ The network you are connected to is not a known one. If you are allowed to scan 
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|user|lanscan|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line||network_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Port_scanner
@@ -839,11 +844,36 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
 
-## Rollback
-
-
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 ## Remediation
 
 
 https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+## Rollback
+
+
+https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+# Chrome Browser Not Up to Date
+
+## Threat
+
+
+**Dimension : applications / Severity : 3**
+
+*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
+Your Google Chrome browser is not up to date. Running the latest version ensures you have the latest security features and performance improvements.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Mac&num=1" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo "Chrome is up to date."; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo "Chrome not installed or not found."; fi|
+
+## Remediation
+
+
+https://support.google.com/chrome/answer/95414
+## Rollback
+
+
+https://support.google.com/chrome/a/answer/6350036

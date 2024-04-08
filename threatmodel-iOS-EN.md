@@ -8,38 +8,38 @@ Contents
 * [MDM profiles installed](#mdm-profiles-installed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Screen lock disabled](#screen-lock-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Your device is jailbroken](#your-device-is-jailbroken)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unverified network environment](#unverified-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [App is not up to date](#app-is-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Your OS is not up to date](#your-os-is-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # MDM profiles installed
 
@@ -58,11 +58,11 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|mdm_check|
 
-## Rollback
+## Remediation
 
 
 https://en.wikipedia.org/wiki/Mobile_device_management
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Mobile_device_management
@@ -83,11 +83,11 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|screenlock_check|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=2t0NrqIwI2s
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=2t0NrqIwI2s
@@ -108,11 +108,11 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|jailbreak_check|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=_VNsH_OWmRw
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=_VNsH_OWmRw
@@ -133,14 +133,14 @@ Your email address might have recently appeared in a data breach. Please set you
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|pwned -i 365|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line||digitalidentity_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
@@ -161,14 +161,14 @@ The network you are connected to is not a known one. If you are allowed to scan 
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|lanscan|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line||network_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Port_scanner
@@ -187,11 +187,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|latestapp_check|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=ebUrdg2vFNk
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
@@ -212,11 +212,11 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 | :--- | :--- | :--- | :--- |
 |iOS 15|Command line|user|latestos_check|
 
-## Rollback
+## Remediation
 
 
 https://www.youtube.com/watch?v=1FcE86kwODQ
-## Remediation
+## Rollback
 
 
 https://www.youtube.com/watch?v=1FcE86kwODQ

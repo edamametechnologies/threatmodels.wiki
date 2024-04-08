@@ -8,38 +8,38 @@ Contents
 * [Profils MDM installés](#profils-mdm-installs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Ecran protégé désactivé](#ecran-protg-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Votre appareil est jailbreaké](#votre-appareil-est-jailbreak)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Environement réseau non vérifié](#environement-rseau-non-vrifi)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Application pas à jour](#application-pas--jour)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Votre OS n'est pas à jour](#votre-os-nest-pas--jour)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # Profils MDM installés
 
@@ -58,11 +58,11 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|mdm_check|
 
-## Retour en arrière
+## Remédiation
 
 
 https://fr.wikipedia.org/wiki/Mobile_device_management
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Mobile_device_management
@@ -83,11 +83,11 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|screenlock_check|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=55lKpx3SCK0
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=55lKpx3SCK0
@@ -108,11 +108,11 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|jailbreak_check|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=jdIrJ2ex0gE
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=jdIrJ2ex0gE
@@ -133,14 +133,14 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|pwned -i 365|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande||digitalidentity_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
@@ -161,14 +161,14 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|lanscan|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande||network_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Balayage_de_ports
@@ -187,11 +187,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|latestapp_check|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/shorts/ALRMvPnUTt0
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
@@ -212,11 +212,11 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 | :--- | :--- | :--- | :--- |
 |iOS 15|Ligne de commande|user|latestos_check|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=02UHT0OBGlo
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=02UHT0OBGlo

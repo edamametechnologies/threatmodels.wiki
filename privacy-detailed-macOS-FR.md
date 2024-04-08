@@ -37,6 +37,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié
   * Votre OS n'est pas à jour
+  * Navigateur Chrome non à jour
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

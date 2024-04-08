@@ -8,68 +8,68 @@ Contents
 * [EDAMAME Helper inactif](#edamame-helper-inactif)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Pas d'antivirus activé](#pas-dantivirus-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Environement réseau non vérifié](#environement-rseau-non-vrifi)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Permissions du fichier /etc/passwd](#permissions-du-fichier-etcpasswd)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Permissions du fichier /etc/shadow](#permissions-du-fichier-etcshadow)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Permissions du fichier /etc/fstab](#permissions-du-fichier-etcfstab)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Permissions du fichier /etc/group](#permissions-du-fichier-etcgroup)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Appartenance au groupe de /etc/group](#appartenance-au-groupe-de-etcgroup)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Appartenance au groupe de /etc/shadow](#appartenance-au-groupe-de-etcshadow)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Cron n'est pas restreint à l'utilisateur root](#cron-nest-pas-restreint--lutilisateur-root)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Système non à jour](#systme-non--jour)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Uncomplicated firewall (ufw) non installé](#uncomplicated-firewall-ufw-non-install)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -86,14 +86,14 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|user|helper_check|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remédiation
+## Retour en arrière
 
 # Pas d'antivirus activé
 
@@ -112,11 +112,11 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q "Agent version" \|\| echo noepp|
 
-## Retour en arrière
+## Remédiation
 
 
 https://doc.ubuntu-fr.org/antivirus
-## Remédiation
+## Retour en arrière
 
 
 https://doc.ubuntu-fr.org/antivirus
@@ -137,14 +137,14 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|user|pwned -i 365|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande||digitalidentity_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
@@ -165,14 +165,14 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|user|lanscan|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande||network_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Balayage_de_ports
@@ -196,14 +196,14 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chmod 664 /etc/passwd|
 
-## Remédiation
+## Retour en arrière
 
 # Permissions du fichier /etc/shadow
 
@@ -225,14 +225,14 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chmod 600 /etc/shadow|
 
-## Remédiation
+## Retour en arrière
 
 # Permissions du fichier /etc/fstab
 
@@ -255,14 +255,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chmod 644 /etc/fstab|
 
-## Remédiation
+## Retour en arrière
 
 # Permissions du fichier /etc/group
 
@@ -285,14 +285,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chmod 644 /etc/group|
 
-## Remédiation
+## Retour en arrière
 
 # Appartenance au groupe de /etc/group
 
@@ -311,14 +311,14 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chown root /etc/group|
 
-## Remédiation
+## Retour en arrière
 
 # Appartenance au groupe de /etc/shadow
 
@@ -337,14 +337,14 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|ls -l /etc/shadow \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|chown root /etc/shadow|
 
-## Remédiation
+## Retour en arrière
 
 # Cron n'est pas restreint à l'utilisateur root
 
@@ -363,14 +363,14 @@ Cron est un planificateur de tâches basé sur le temps dans les systèmes d'exp
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|admin|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|cd /etc ; [ -f cron.deny ] && mv cron.deny cron.deny.edamame_save ; [ -f cron.allow ] && mv cron.allow cron.allow.edamame_save ; echo root > cron.allow ; chown root cron.allow ; chmod 400 cron.allow|
 
-## Remédiation
+## Retour en arrière
 
 # Système non à jour
 
@@ -389,14 +389,14 @@ Garder un système Linux (ou tout autre système d'exploitation) à jour est cru
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|checkupdates; [ $? -eq 0 ] && echo updates_required|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|pacman -Syu --noconfirm|
 
-## Remédiation
+## Retour en arrière
 
 # Uncomplicated firewall (ufw) non installé
 
@@ -415,14 +415,14 @@ Un pare-feu est un élément crucial de tout cadre de sécurité réseau. Les pa
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|pacman -Qi ufw > /dev/null \|\| echo not_found|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Ligne de commande|system|pacman -S ufw; ufw enable; ufw default deny; ufw allow from 192.168.0.0/24; ufw allow Deluge; ufw limit ssh|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|

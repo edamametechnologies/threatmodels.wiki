@@ -8,68 +8,68 @@ Contents
 * [EDAMAME helper inactive](#edamame-helper-inactive)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [No antivirus enabled](#no-antivirus-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Potentially compromised email address](#potentially-compromised-email-address)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unverified network environment](#unverified-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/passwd](#file-permissions-etcpasswd)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/shadow](#file-permissions-etcshadow)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/fstab](#file-permissions-etcfstab)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/group](#file-permissions-etcgroup)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Group Ownership of /etc/group](#group-ownership-of-etcgroup)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Group Ownership of /etc/shadow](#group-ownership-of-etcshadow)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Cron is not restricted to root only](#cron-is-not-restricted-to-root-only)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Missing system updates](#missing-system-updates)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Uncomplicated firewall (ufw) not installed](#uncomplicated-firewall-ufw-not-installed)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
-	* [Rollback](#rollback)
 	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -86,14 +86,14 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|user|helper_check|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remediation
+## Rollback
 
 # No antivirus enabled
 
@@ -112,11 +112,11 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|admin|sentinelctl version 2>/dev/null \| grep -q "Agent version" \|\| echo noepp|
 
-## Rollback
+## Remediation
 
 
 https://help.ubuntu.com/community/Antivirus
-## Remediation
+## Rollback
 
 
 https://help.ubuntu.com/community/Antivirus
@@ -137,14 +137,14 @@ Your email address might have recently appeared in a data breach. Please set you
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|user|pwned -i 365|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line||digitalidentity_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Have_I_Been_Pwned
@@ -165,14 +165,14 @@ The network you are connected to is not a known one. If you are allowed to scan 
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|user|lanscan|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line||network_manager|
 
-## Remediation
+## Rollback
 
 
 https://en.wikipedia.org/wiki/Port_scanner
@@ -196,14 +196,14 @@ This setup ensures that only the superuser can modify the file, preserving syste
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chmod 664 /etc/passwd|
 
-## Remediation
+## Rollback
 
 # File permissions /etc/shadow
 
@@ -225,14 +225,14 @@ The recommended permissions for the /etc/shadow file are 600:
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chmod 600 /etc/shadow|
 
-## Remediation
+## Rollback
 
 # File permissions /etc/fstab
 
@@ -255,14 +255,14 @@ This setup ensures only the root user can modify the file, protecting the system
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chmod 644 /etc/fstab|
 
-## Remediation
+## Rollback
 
 # File permissions /etc/group
 
@@ -285,14 +285,14 @@ This setup ensures only the root user can modify the file, protecting the system
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chmod 644 /etc/group|
 
-## Remediation
+## Rollback
 
 # Group Ownership of /etc/group
 
@@ -311,14 +311,14 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chown root /etc/group|
 
-## Remediation
+## Rollback
 
 # Group Ownership of /etc/shadow
 
@@ -337,14 +337,14 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|ls -l /etc/shadow \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|chown root /etc/shadow|
 
-## Remediation
+## Rollback
 
 # Cron is not restricted to root only
 
@@ -363,14 +363,14 @@ Cron is a time-based job scheduler in Unix-like operating systems. Users can sch
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|admin|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|cd /etc ; [ -f cron.deny ] && mv cron.deny cron.deny.edamame_save ; [ -f cron.allow ] && mv cron.allow cron.allow.edamame_save ; echo root > cron.allow ; chown root cron.allow ; chmod 400 cron.allow|
 
-## Remediation
+## Rollback
 
 # Missing system updates
 
@@ -389,14 +389,14 @@ Keeping a Linux system (or any operating system) up-to-date is crucial for sever
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|checkupdates; [ $? -eq 0 ] && echo updates_required|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|pacman -Syu --noconfirm|
 
-## Remediation
+## Rollback
 
 # Uncomplicated firewall (ufw) not installed
 
@@ -415,14 +415,14 @@ A firewall is a crucial part of any network security framework. Firewalls contro
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|pacman -Qi ufw > /dev/null \|\| echo not_found|
 
-## Rollback
+## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 6|Command line|system|pacman -S ufw; ufw enable; ufw default deny; ufw allow from 192.168.0.0/24; ufw allow Deluge; ufw limit ssh|
 
-## Remediation
+## Rollback
   
 
 |Tested for|Action|Elevation|Script|

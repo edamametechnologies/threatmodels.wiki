@@ -8,93 +8,103 @@ Contents
 * [EDAMAME Helper inactif](#edamame-helper-inactif)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Activation de la mise en cache des identifiants de connexion](#activation-de-la-mise-en-cache-des-identifiants-de-connexion)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Pas d'antivirus activé](#pas-dantivirus-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Encryption du disque désactivée](#encryption-du-disque-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Contrôle de compte d'utilisateur désactivé](#contrle-de-compte-dutilisateur-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Connexion automatique activée](#connexion-automatique-active)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Environement réseau non vérifié](#environement-rseau-non-vrifi)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Windows Script Host activé](#windows-script-host-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Protocole de Bureau à distance (RDP) activé](#protocole-de-bureau--distance-rdp-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Mise à jour Windows désactivée](#mise--jour-windows-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Compte Invité activé](#compte-invit-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Compte administrateur intégré activé](#compte-administrateur-intgr-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Pare-feu Windows désactivé](#pare-feu-windows-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Service Registre Distant activé](#service-registre-distant-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Protocoles LM et NTLMv1 activés](#protocoles-lm-et-ntlmv1-activs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Protection du processus Lsass.exe désactivée](#protection-du-processus-lsassexe-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
-* [La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned](#la-stratgie-dexcution-de-powershell-nest-pas-dfinie-sur-remotesigned)
+	* [Retour en arrière](#retour-en-arrire)
+* [La stratégie d'exécution de PowerShell n'est pas sécurisée](#la-stratgie-dexcution-de-powershell-nest-pas-scurise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
-	* [Retour en arrière](#retour-en-arrire)
 	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Navigateur Chrome non à jour](#navigateur-chrome-non--jour)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Protocole SMBv1 activé](#protocole-smbv1-activ)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -111,14 +121,14 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 | :--- | :--- | :--- | :--- |
 |Windows 12|Ligne de commande|user|helper_check|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 12|Ligne de commande|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=cOmJt_U8WMs
@@ -139,14 +149,14 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -ne 1) { 'Password caching is not disabled' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -168,22 +178,16 @@ Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if ((-not (Get-Command SentinelCtl.exe -ErrorAction SilentlyContinue)) -or (-not (SentinelCtl.exe version 2>&1 \| Select-String -Pattern "Agent version")) -and ((Get-MpPreference \| Select-Object -ExpandProperty DisableRealtimeMonitoring) -eq $true)) { Write-Output "noepp" }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $false|
+|Windows 10|Ligne de commande|user|Function Get-AVStatus { [cmdletbinding()] Param() Process { $AV = Get-CimInstance -Namespace 'root/SecurityCenter2' -ClassName 'AntivirusProduct'; $enabledAVs = $AV \| Where-Object { $productState = '0x{0:x}' -f $_.ProductState; $enabled = $productState.Substring(3, 2) -match '10\|11'; return $enabled }; if (-not $enabledAVs) { Write-Output 'no epp' } } }; Get-AVStatus|
 
 ## Remédiation
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-MpPreference -DisableRealtimeMonitoring $true|
 
+https://support.microsoft.com/fr-fr/windows/rester-prot%C3%A9g%C3%A9-avec-s%C3%A9curit%C3%A9-windows-2ae0363d-0ada-c064-8b56-6a39afb6a963
+## Retour en arrière
+
+
+https://support.microsoft.com/fr-fr/windows/rester-prot%C3%A9g%C3%A9-avec-s%C3%A9curit%C3%A9-windows-2ae0363d-0ada-c064-8b56-6a39afb6a963
 # Encryption du disque désactivée
 
 ## Menace
@@ -201,11 +205,11 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|admin|manage-bde -status \| findstr 'Protection Off'|
 
-## Retour en arrière
+## Remédiation
 
 
 https://www.youtube.com/watch?v=RqWzTzUVYaM
-## Remédiation
+## Retour en arrière
 
 
 https://www.youtube.com/watch?v=Cj4UUMxm6D8
@@ -226,14 +230,14 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue).EnableLUA -eq 0) { 'UAC disabled' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -257,14 +261,14 @@ La connexion automatique permet au système de connecter automatiquement un util
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).AutoAdminLogon -eq '1') { 'Automatic logon enabled' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -288,14 +292,14 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 | :--- | :--- | :--- | :--- |
 |Windows 12|Ligne de commande|user|pwned -i 365|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 12|Ligne de commande||digitalidentity_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
@@ -316,14 +320,14 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|lanscan|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande||network_manager|
 
-## Remédiation
+## Retour en arrière
 
 
 https://fr.wikipedia.org/wiki/Balayage_de_ports
@@ -344,14 +348,14 @@ Windows Script Host est un environnement de script Windows intégré qui permet 
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { 'Windows Script Host enabled' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 0 /f|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -375,14 +379,14 @@ RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateu
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue).fDenyTSConnections -eq 0) { 'Terminal Services connections allowed' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -406,14 +410,14 @@ La désactivation de la mise à jour de Windows empêche l'installation des corr
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate -ne 0) { 'NoAutoUpdate is set' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 0 /f|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -435,21 +439,21 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if(net user guest \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Disable-LocalUser -Name Guest|
+|Windows 10|Ligne de commande|user|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); if(net user $guestName \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Enable-LocalUser -Name Guest|
+|Windows 10|Ligne de commande|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Disable-LocalUser -Name $guestName|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Enable-LocalUser -Name $guestName|
 
 # Compte administrateur intégré activé
 
@@ -466,21 +470,21 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((net user Administrator \| findstr /C:'Account active') -match 'Yes') { 'Administrator account is active' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator /active:no|
+|Windows 10|Ligne de commande|user|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); if(((net user $adminName) \| findstr /C:'Account active') -match 'Yes') { Write-Output 'Built-in Administrator account enabled' } else { Write-Output '' }|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|net user Administrator /active:yes|
+|Windows 10|Ligne de commande|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:no|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:yes|
 
 # Pare-feu Windows désactivé
 
@@ -499,14 +503,14 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-NetFirewallProfile -All \| Where-Object { $_.Enabled -eq 'False' })) { 'One or more firewall profiles are disabled' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -530,14 +534,14 @@ Le Service Registre Distant permet l'accès distant au Registre de Windows. Cela
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-Service -Name RemoteRegistry).Status -eq 'Running') { 'RemoteRegistry service is running' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -561,14 +565,14 @@ Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et
 | :--- | :--- | :--- | :--- |
 |Windows 0|Ligne de commande|user|if(((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -ErrorAction SilentlyContinue).LMCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { 'Weak NTLM settings' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 0|Ligne de commande|system|Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -Name 'LMCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
@@ -592,21 +596,21 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|user|if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RunAsPPL' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }|
 
-## Retour en arrière
+## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 1 /f|
 
-## Remédiation
+## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande|system|reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f|
 
-# La stratégie d'exécution de PowerShell n'est pas définie sur RemoteSigned
+# La stratégie d'exécution de PowerShell n'est pas sécurisée
 
 ## Menace
 
@@ -615,24 +619,80 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 *Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
 
-PowerShell est un outil en ligne de commande puissant intégré à Windows, souvent utilisé par des attaquants pour effectuer des activités malveillantes. La stratégie d'exécution détermine les scripts autorisés à s'exécuter sur un système Windows. Si la stratégie d'exécution n'est pas définie sur RemoteSigned, cela pourrait permettre à un attaquant d'exécuter des scripts malveillants sur votre système.
+PowerShell est un outil en ligne de commande puissant intégré à Windows, souvent utilisé par des attaquants pour effectuer des activités malveillantes. La stratégie d'exécution détermine les scripts autorisés à s'exécuter sur un système Windows. Si la stratégie d'exécution est pas définie sur Unrestricted, cela pourrait permettre à un attaquant d'exécuter des scripts malveillants sur votre système.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|if((Get-ExecutionPolicy) -ne 'RemoteSigned') { 'Execution Policy not RemoteSigned' } else { '' }|
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force|
+|Windows 10|Ligne de commande|user|$currentUserPolicy= Get-ExecutionPolicy -Scope CurrentUser; if($currentUserPolicy -eq 'Unrestricted') { 'Execution Policy is unrestricted' } else { '' }|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force|
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser|
+
+# Navigateur Chrome non à jour
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 3**
+
+*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+
+Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version garantit que vous disposez des dernières fonctionnalités de sécurité et des améliorations de performance.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|user|$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'; $latest_version = ($web_content.Content \| ConvertFrom-Json)[0].version; if ($latest_version -eq $local_version) { Write-Output '' } else { Write-Output "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; }} else { Write-Output '' }|
+
+## Remédiation
+
+
+https://support.google.com/chrome/answer/95414?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/chrome/a/answer/6350036?hl=fr
+# Protocole SMBv1 activé
+
+## Menace
+
+
+**Dimension : network / Sévérité : 5**
+
+*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
+
+Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et présente des vulnérabilités connues qui peuvent permettre aux attaquants de prendre le contrôle de votre système. Il devrait être désactivé pour améliorer la sécurité de votre système.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|user|if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|system|Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|system|Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart|
