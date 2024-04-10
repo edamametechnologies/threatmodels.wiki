@@ -130,7 +130,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Chrome Browser Not Up to Date](#chrome-browser-not-up-to-date)
+* [Chrome browser not up to date](#chrome-browser-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -852,7 +852,7 @@ https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 
 
 https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
-# Chrome Browser Not Up to Date
+# Chrome browser not up to date
 
 ## Threat
 
@@ -867,7 +867,7 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Mac&num=1" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo "Chrome is up to date."; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo "Chrome not installed or not found."; fi|
+|macOS 12|Command line|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Mac&num=1" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
 
 ## Remediation
 

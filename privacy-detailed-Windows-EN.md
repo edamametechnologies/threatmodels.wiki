@@ -30,7 +30,7 @@ By reporting a detailed score, you agree to share the following information with
   * LM and NTLMv1 protocols enabled
   * Lsass.exe process protection not enabled
   * PowerShell execution policy not securely configured
-  * Chrome Browser Not Up to Date
+  * Chrome browser not up to date
   * SMBv1 Protocol Enabled
 
 This information is used solely by EDAMAME and is not shared with any third party.

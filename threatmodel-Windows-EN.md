@@ -95,7 +95,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Chrome Browser Not Up to Date](#chrome-browser-not-up-to-date)
+* [Chrome browser not up to date](#chrome-browser-not-up-to-date)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -641,7 +641,7 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser|
 
-# Chrome Browser Not Up to Date
+# Chrome browser not up to date
 
 ## Threat
 
