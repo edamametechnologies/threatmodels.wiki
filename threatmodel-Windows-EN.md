@@ -408,7 +408,7 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate -ne 0) { 'NoAutoUpdate is set' } else { '' }|
+|Windows 10|Command line|user|$registryPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; $noAutoUpdate = (Get-ItemProperty -Path $registryPath -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate; $useWUServer = (Get-ItemProperty -Path $registryPath -Name UseWUServer -ErrorAction SilentlyContinue).UseWUServer; Write-Output ($(if ($noAutoUpdate -eq 0 -or $useWUServer -ne 0) { '' } else { $messages = @(); if ($noAutoUpdate -ne 0) {$messages += 'NoAutoUpdate is set.'}; if ($useWUServer -eq 0) {$messages += 'Updates are not managed through GPO.'}; $messages -join ' ' }))|
 
 ## Remediation
   
@@ -656,7 +656,7 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'; $latest_version = ($web_content.Content \| ConvertFrom-Json)[0].version; if ($latest_version -eq $local_version) { Write-Output '' } else { Write-Output "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; }} else { Write-Output '' }|
+|Windows 10|Command line|user|$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'; $latest_version = ($web_content.Content \| ConvertFrom-Json)[0].version; if ([version]$latest_version -le [version]$local_version) { Write-Output '' } else { Write-Output "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; } } else { Write-Output '' }|
 
 ## Remediation
 
@@ -673,7 +673,7 @@ https://support.google.com/chrome/a/answer/6350036?hl=en
 
 **Dimension : network / Severity : 5**
 
-*Tags : CIS Benchmark Level 1, windows_security/smb1_protocol_disabled, need_restart*
+*Tags : CIS Benchmark Level 1,windows_security/smb1_protocol_disabled*
 
 The SMBv1 protocol is enabled on your system. This protocol is outdated and has known vulnerabilities that can allow attackers to take over your system. It should be disabled to improve your system's security.
 ## Implementation
