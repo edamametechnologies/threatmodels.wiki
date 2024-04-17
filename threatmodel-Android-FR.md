@@ -73,7 +73,7 @@ https://fr.wikipedia.org/wiki/Mobile_device_management
 
 **Dimension : credentials / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
 Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il le laisse ouvert à l'accès physique par n'importe qui. C'est très dangereux !
 ## Implémentation
@@ -86,11 +86,11 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=55lKpx3SCK0
+https://www.youtube.com/watch?v=k2RVUT7Yai0
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=55lKpx3SCK0
+https://www.youtube.com/watch?v=k2RVUT7Yai0
 # Votre appareil est jailbreaké
 
 ## Menace
@@ -111,11 +111,11 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=jdIrJ2ex0gE
+https://www.youtube.com/watch?v=-lRlQdBxmmM
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=jdIrJ2ex0gE
+https://www.youtube.com/watch?v=-lRlQdBxmmM
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -190,11 +190,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 ## Remédiation
 
 
-https://www.youtube.com/shorts/ALRMvPnUTt0
+https://www.youtube.com/watch?v=fVLLgBFgNMg
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=fVLLgBFgNMg
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -215,8 +215,8 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=02UHT0OBGlo
+https://www.youtube.com/watch?v=or1OJxptpqQ
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=02UHT0OBGlo
+https://www.youtube.com/watch?v=or1OJxptpqQ

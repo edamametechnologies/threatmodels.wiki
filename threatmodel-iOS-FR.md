@@ -190,11 +190,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 ## Remédiation
 
 
-https://www.youtube.com/shorts/ALRMvPnUTt0
+https://www.youtube.com/watch?v=n19GUSpycu8
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=FG2DXkPA93g
 # Votre OS n'est pas à jour
 
 ## Menace

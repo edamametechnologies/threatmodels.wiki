@@ -190,11 +190,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Remediation
 
 
-https://www.youtube.com/watch?v=ebUrdg2vFNk
+https://www.youtube.com/watch?v=ucf4ATXwfuw
 ## Rollback
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=FG2DXkPA93g
 # Your OS is not up to date
 
 ## Threat
@@ -215,8 +215,8 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 ## Remediation
 
 
-https://www.youtube.com/watch?v=1FcE86kwODQ
+https://www.youtube.com/watch?v=o4zUfDPwHnM
 ## Rollback
 
 
-https://www.youtube.com/watch?v=1FcE86kwODQ
+https://www.youtube.com/watch?v=o4zUfDPwHnM

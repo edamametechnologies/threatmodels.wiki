@@ -73,7 +73,7 @@ https://en.wikipedia.org/wiki/Mobile_device_management
 
 **Dimension : credentials / Severity : 3**
 
-*Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
 Your device doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
 ## Implementation
@@ -86,11 +86,11 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 ## Remediation
 
 
-https://www.youtube.com/watch?v=2t0NrqIwI2s
+https://www.youtube.com/watch?v=E5OPbL4YJUk
 ## Rollback
 
 
-https://www.youtube.com/watch?v=2t0NrqIwI2s
+https://www.youtube.com/watch?v=E5OPbL4YJUk
 # Your device is jailbroken
 
 ## Threat
@@ -111,11 +111,11 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 ## Remediation
 
 
-https://www.youtube.com/watch?v=_VNsH_OWmRw
+https://www.youtube.com/watch?v=UXyeb3n8Gc8
 ## Rollback
 
 
-https://www.youtube.com/watch?v=_VNsH_OWmRw
+https://www.youtube.com/watch?v=UXyeb3n8Gc8
 # Potentially compromised email address
 
 ## Threat
@@ -190,11 +190,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Remediation
 
 
-https://www.youtube.com/watch?v=ebUrdg2vFNk
+https://www.youtube.com/watch?v=v9H4pcZ1QFc
 ## Rollback
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=v9H4pcZ1QFc
 # Your OS is not up to date
 
 ## Threat
@@ -215,8 +215,8 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 ## Remediation
 
 
-https://www.youtube.com/watch?v=1FcE86kwODQ
+https://www.youtube.com/watch?v=wLWbhRZ7VXI
 ## Rollback
 
 
-https://www.youtube.com/watch?v=1FcE86kwODQ
+https://www.youtube.com/watch?v=wLWbhRZ7VXI
