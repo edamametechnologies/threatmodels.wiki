@@ -439,21 +439,21 @@ The Guest account is a default account in Windows, which allows users to access 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); if(net user $guestName \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
+|Windows 10|Command line|user|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {'Guest account is active'} else {''}|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Disable-LocalUser -Name $guestName|
+|Windows 10|Command line|system|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {Disable-LocalUser -Name $guestAccount.Name}|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Enable-LocalUser -Name $guestName|
+|Windows 10|Command line|system|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if (-not $guestAccount.Enabled) {Enable-LocalUser -Name $guestAccount.Name}|
 
 # Built-in Administrator account enabled
 
@@ -470,21 +470,21 @@ The Built-in Administrator account is a powerful account that has full access to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); if(((net user $adminName) \| findstr /C:'Account active') -match 'Yes') { Write-Output 'Built-in Administrator account enabled' } else { Write-Output '' }|
+|Windows 10|Command line|user|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {'Built-in Administrator account enabled'} else {''}|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:no|
+|Windows 10|Command line|system|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {Disable-LocalUser -Name $adminAccount.Name}|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:yes|
+|Windows 10|Command line|system|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if (-not $adminAccount.Enabled) {Enable-LocalUser -Name $adminAccount.Name}|
 
 # Windows Firewall disabled
 
@@ -632,14 +632,14 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser|
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser -Force|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser|
+|Windows 10|Command line|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser -Force|
 
 # Chrome browser not up to date
 

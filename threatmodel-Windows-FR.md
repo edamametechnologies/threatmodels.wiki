@@ -439,21 +439,21 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); if(net user $guestName \| findstr /c:'active' \| findstr /c:'Yes') { 'Guest account active' } else { '' }|
+|Windows 10|Ligne de commande|user|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {'Guest account is active'} else {''}|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Disable-LocalUser -Name $guestName|
+|Windows 10|Ligne de commande|system|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {Disable-LocalUser -Name $guestAccount.Name}|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|$guestName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-501'} \| Select-Object -ExpandProperty Name); Enable-LocalUser -Name $guestName|
+|Windows 10|Ligne de commande|system|$guestAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-501'}; if (-not $guestAccount.Enabled) {Enable-LocalUser -Name $guestAccount.Name}|
 
 # Compte administrateur intégré activé
 
@@ -470,21 +470,21 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|user|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); if(((net user $adminName) \| findstr /C:'Account active') -match 'Yes') { Write-Output 'Built-in Administrator account enabled' } else { Write-Output '' }|
+|Windows 10|Ligne de commande|user|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {'Built-in Administrator account enabled'} else {''}|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:no|
+|Windows 10|Ligne de commande|system|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {Disable-LocalUser -Name $adminAccount.Name}|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|$adminName = (Get-WmiObject Win32_UserAccount \| Where-Object {$_.SID -like '*-500'} \| Select-Object -ExpandProperty Name); net user $adminName /active:yes|
+|Windows 10|Ligne de commande|system|$adminAccount = Get-LocalUser \| Where-Object {$_.SID -like '*-500'}; if (-not $adminAccount.Enabled) {Enable-LocalUser -Name $adminAccount.Name}|
 
 # Pare-feu Windows désactivé
 
@@ -632,14 +632,14 @@ PowerShell est un outil en ligne de commande puissant intégré à Windows, souv
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser|
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser -Force|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser|
+|Windows 10|Ligne de commande|system|Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser -Force|
 
 # Navigateur Chrome non à jour
 
