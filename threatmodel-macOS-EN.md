@@ -194,7 +194,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
+|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1|
 
 # MDM profiles installed
 

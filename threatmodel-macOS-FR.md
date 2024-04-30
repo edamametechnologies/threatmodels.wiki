@@ -194,7 +194,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off|
+|macOS 12|Ligne de commande|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1|
 
 # Profils MDM installés
 
