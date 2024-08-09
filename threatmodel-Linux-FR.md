@@ -15,12 +15,22 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Dossier privé désactivé](#dossier-priv-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Cryptage du disque désactivé](#cryptage-du-disque-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Adresse e-mail potentiellement compromise](#adresse-e-mail-potentiellement-compromise)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Environement réseau non vérifié](#environement-rseau-non-vrifi)
+* [Environement réseau non vérifié ou non sécurisé](#environement-rseau-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -55,17 +65,42 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Cron n'est pas restreint à l'utilisateur root](#cron-nest-pas-restreint--lutilisateur-root)
+* [Votre OS n'est pas à jour](#votre-os-nest-pas--jour)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Système non à jour](#systme-non--jour)
+* [Pare-feu local désactivé](#pare-feu-local-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Uncomplicated firewall (ufw) non installé](#uncomplicated-firewall-ufw-non-install)
+* [Accès à distance activé](#accs--distance-activ)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Bureau à distance activé](#bureau--distance-activ)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Partage de fichiers activé](#partage-de-fichiers-activ)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Économiseur d'écran nécessite un mot de passe désactivé](#conomiseur-dcran-ncessite-un-mot-de-passe-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Secure Boot désactivé](#secure-boot-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Politique de mot de passe faible](#politique-de-mot-de-passe-faible)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -84,16 +119,21 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|user|helper_check|
+|Linux 5|Ligne de commande|user|helper_check|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
+|Linux 5|Ligne de commande|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|system|apt remove edamame_helper|
 
 # Pas d'antivirus activé
 
@@ -110,7 +150,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q "Agent version" \|\| echo noepp|
+|Linux 5|Ligne de commande|admin|sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled|
 
 ## Remédiation
 
@@ -120,6 +160,68 @@ https://doc.ubuntu-fr.org/antivirus
 
 
 https://doc.ubuntu-fr.org/antivirus
+# Dossier privé désactivé
+
+## Menace
+
+
+**Dimension : system services / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,ubuntu_security/home_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+
+Le dossier privé de votre dossier personnel n'est pas crypté. Activer le cryptage du dossier personnel aide à protéger vos données personnelles contre tout accès non autorisé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande|user|ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande||https://help.ubuntu.com/community/EncryptedHome|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande||https://help.ubuntu.com/community/EncryptedHome|
+
+# Cryptage du disque désactivé
+
+## Menace
+
+
+**Dimension : system services / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,ubuntu_security/disk_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+
+Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du disque aide à protéger vos données contre tout accès non autorisé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande|admin|sudo apt install virt-what -y > /dev/null 2>&1 && output=$(sudo virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande||https://help.ubuntu.com/community/FullDiskEncryptionHowto|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Ubuntu 20|Ligne de commande||https://help.ubuntu.com/community/FullDiskEncryptionHowto|
+
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -129,26 +231,26 @@ https://doc.ubuntu-fr.org/antivirus
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
+Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|user|pwned -i 365|
+|Linux 5|Ligne de commande|user|pwned -i 365|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande||digitalidentity_manager|
+|Linux 5|Ligne de commande||digitalidentity_manager|
 
 ## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
-# Environement réseau non vérifié
+# Environement réseau non vérifié ou non sécurisé
 
 ## Menace
 
@@ -157,25 +259,28 @@ https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-don
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
+Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|user|lanscan|
+|Linux 5|Ligne de commande|user|lanscan|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande||network_manager|
+|Linux 5|Ligne de commande||network_manager|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande||network_manager|
 
-https://fr.wikipedia.org/wiki/Balayage_de_ports
 # Permissions du fichier /etc/passwd
 
 ## Menace
@@ -194,14 +299,14 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
+|Linux 5|Ligne de commande|user|stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chmod 664 /etc/passwd|
+|Linux 5|Ligne de commande|admin|sudo chmod 644 /etc/passwd|
 
 ## Retour en arrière
 
@@ -223,14 +328,14 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
+|Linux 5|Ligne de commande|user|stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chmod 600 /etc/shadow|
+|Linux 5|Ligne de commande|admin|sudo chmod 600 /etc/shadow|
 
 ## Retour en arrière
 
@@ -253,14 +358,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
+|Linux 5|Ligne de commande|user|stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chmod 644 /etc/fstab|
+|Linux 5|Ligne de commande|admin|sudo chmod 644 /etc/fstab|
 
 ## Retour en arrière
 
@@ -283,14 +388,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
+|Linux 5|Ligne de commande|user|stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chmod 644 /etc/group|
+|Linux 5|Ligne de commande|admin|sudo chmod 644 /etc/group|
 
 ## Retour en arrière
 
@@ -309,14 +414,14 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
+|Linux 5|Ligne de commande|user|ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chown root /etc/group|
+|Linux 5|Ligne de commande|admin|sudo chown root:root /etc/group|
 
 ## Retour en arrière
 
@@ -335,70 +440,44 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|ls -l /etc/shadow \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group|
+|Linux 5|Ligne de commande|user|ls -l /etc/shadow \| grep 'root shadow' \| grep -v grep > /dev/null \|\| echo bad_group|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|chown root /etc/shadow|
+|Linux 5|Ligne de commande|admin|sudo chown root:shadow /etc/shadow|
 
 ## Retour en arrière
 
-# Cron n'est pas restreint à l'utilisateur root
+# Votre OS n'est pas à jour
 
 ## Menace
 
 
-**Dimension : system integrity / Sévérité : 5**
+**Dimension : system integrity / Sévérité : 2**
 
-*Tags : CIS Benchmark Level 1,Job Scheduling, ISO 27001/2,Operations Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
+*Tags : ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.2, SOC 2,CC-System Maintenance*
 
-Cron est un planificateur de tâches basé sur le temps dans les systèmes d'exploitation de type Unix. Les utilisateurs peuvent programmer des tâches (commandes ou scripts) pour qu'elles s'exécutent périodiquement à des heures, des dates ou des intervalles fixes. C'est un outil puissant, mais qui peut également poser des risques de sécurité s'il n'est pas géré correctement. Restreindre les tâches cron à l'utilisateur root est généralement considéré comme une bonne pratique.
+Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|admin|cd /etc ; [ -f cron.deny ] && echo bad_config ; grep -v root cron.allow|
+|Linux 5|Ligne de commande|system|apt list --upgradeable 2>/dev/null \| grep 'upgradable'|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|cd /etc ; [ -f cron.deny ] && mv cron.deny cron.deny.edamame_save ; [ -f cron.allow ] && mv cron.allow cron.allow.edamame_save ; echo root > cron.allow ; chown root cron.allow ; chmod 400 cron.allow|
+|Linux 5|Ligne de commande|system|sudo apt update && sudo apt upgrade -y|
 
 ## Retour en arrière
 
-# Système non à jour
-
-## Menace
-
-
-**Dimension : system integrity / Sévérité : 5**
-
-*Tags : CIS Benchmark Level 1,System Patching, ISO 27001/2,Information Systems Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
-
-Garder un système Linux (ou tout autre système d'exploitation) à jour est crucial pour plusieurs raisons, en particulier en ce qui concerne la sécurité : les développeurs trouvent et corrigent régulièrement des vulnérabilités de sécurité dans les logiciels. Ces correctifs, appelés patches, sont distribués via des mises à jour. En mettant régulièrement à jour votre système, vous assurez l'application rapide de ces patches, réduisant ainsi les chances d'une attaque réussie.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|checkupdates; [ $? -eq 0 ] && echo updates_required|
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|pacman -Syu --noconfirm|
-
-## Retour en arrière
-
-# Uncomplicated firewall (ufw) non installé
+# Pare-feu local désactivé
 
 ## Menace
 
@@ -407,24 +486,199 @@ Garder un système Linux (ou tout autre système d'exploitation) à jour est cru
 
 *Tags : CIS Benchmark Level 1,Firewall Configuration, ISO 27001/2,Network Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Security*
 
-Un pare-feu est un élément crucial de tout cadre de sécurité réseau. Les pare-feu contrôlent le trafic réseau entrant et sortant en fonction de règles de sécurité prédéterminées. Ils établissent une barrière entre les réseaux internes de confiance et les réseaux externes non fiables. Il peut également bloquer l'accès non autorisé vers ou depuis des réseaux privés, empêchant les intrus d'accéder à des informations sensibles. Uncomplicated firewall fournit une interface en ligne de commande et vise à être simple d'utilisation.
+Votre pare-feu local est désactivé. C'est bien dans un environnement de confiance mais dangereux si vous vous connectez à des réseaux publics. Vous devriez l'activer par défaut.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|pacman -Qi ufw > /dev/null \|\| echo not_found|
+|Linux 5|Ligne de commande|admin|sudo ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande|system|pacman -S ufw; ufw enable; ufw default deny; ufw allow from 192.168.0.0/24; ufw allow Deluge; ufw limit ssh|
+|Linux 5|Ligne de commande|admin|sudo apt install ufw -y > /dev/null 2>&1 && sudo ufw enable|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 6|Ligne de commande||pacman -R ufw|
+|Linux 5|Ligne de commande|admin|sudo ufw disable|
+
+# Accès à distance activé
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,linux_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+
+L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo systemctl stop ssh && sudo systemctl disable ssh|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo systemctl enable ssh && sudo systemctl start ssh|
+
+# Bureau à distance activé
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,linux_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+
+La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo systemctl stop xrdp && sudo systemctl disable xrdp|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo apt install xrdp -y > /dev/null 2>&1 && sudo systemctl start xrdp && sudo systemctl enable xrdp|
+
+# Partage de fichiers activé
+
+## Menace
+
+
+**Dimension : system services / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,linux_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
+
+Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nous vous recommandons fortement de le désactiver. Ce n'est pas si facile à configurer et cela peut exposer vos données à des personnes indésirables.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled;  systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo systemctl stop smbd && sudo systemctl disable smbd; sudo systemctl stop nfs-kernel-server && sudo systemctl disable nfs-kernel-server|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|admin|sudo apt install samba -y > /dev/null 2>&1 && sudo systemctl start smbd && sudo systemctl enable smbd; sudo apt install nfs-kernel-server -y > /dev/null 2>&1 && sudo systemctl start nfs-kernel-server && sudo systemctl enable nfs-kernel-server|
+
+# Économiseur d'écran nécessite un mot de passe désactivé
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 3**
+
+*Tags : CIS Benchmark Level 1,linux_security/sysprefs_screensaver_password_enable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Logical Access*
+
+Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe soit requis pour en sortir. Sinon, n'importe qui pourrait accéder à votre ordinateur pendant votre absence.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|gsettings get org.gnome.desktop.screensaver lock-enabled|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|gsettings set org.gnome.desktop.screensaver lock-enabled true|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|gsettings set org.gnome.desktop.screensaver lock-enabled false|
+
+# Secure Boot désactivé
+
+## Menace
+
+
+**Dimension : system services / Sévérité : 5**
+
+*Tags : CIS Benchmark Level 1,linux_security/secure_boot_enable, ISO 27001/2,System and Information Integrity, PCI-DSS,Requirement-10, SOC 2,CC-System Operations*
+
+Le Secure Boot est une norme de sécurité développée pour garantir qu'un appareil démarre uniquement avec des logiciels de confiance par le fabricant d'équipements d'origine (OEM). Activer Secure Boot aide à protéger contre les attaques de démarrage.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|mokutil --sb-state \| grep 'SecureBoot enabled' \|\| echo secure_boot_disabled|
+
+## Remédiation
+
+
+https://wiki.debian.org/SecureBoot
+## Retour en arrière
+
+
+https://wiki.debian.org/SecureBoot
+# Politique de mot de passe faible
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,linux_security/password_policy, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Access Control*
+
+L'application d'une politique de mot de passe robuste est essentielle pour se protéger contre les accès non autorisés. Assurez-vous que le système dispose d'une politique de mot de passe solide.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 5|Ligne de commande|user|[ -f /etc/security/pwquality.conf ] && grep -E 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy|
+
+## Remédiation
+
+
+https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html
+## Retour en arrière
+
+
+https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html

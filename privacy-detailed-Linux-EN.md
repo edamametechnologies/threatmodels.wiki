@@ -14,17 +14,24 @@ By reporting a detailed score, you agree to share the following information with
 * Your score as a detailed vector of boolean values resulting on the following security checks:
   * EDAMAME helper inactive
   * No antivirus enabled
+  * Private directory disabled
+  * Disk encryption disabled
   * Potentially compromised email address
-  * Unverified network environment
+  * Unverified or unsafe network environment
   * File permissions /etc/passwd
   * File permissions /etc/shadow
   * File permissions /etc/fstab
   * File permissions /etc/group
   * Group Ownership of /etc/group
   * Group Ownership of /etc/shadow
-  * Cron is not restricted to root only
-  * Missing system updates
-  * Uncomplicated firewall (ufw) not installed
+  * Your OS is not up to date
+  * Local firewall disabled
+  * Remote login enabled
+  * Remote desktop enabled
+  * File sharing enabled
+  * Screen saver requires password disabled
+  * Secure boot disabled
+  * Weak password policy
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

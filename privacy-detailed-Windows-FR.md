@@ -19,7 +19,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Contrôle de compte d'utilisateur désactivé
   * Connexion automatique activée
   * Adresse e-mail potentiellement compromise
-  * Environement réseau non vérifié
+  * Environement réseau non vérifié ou non sécurisé
   * Windows Script Host activé
   * Protocole de Bureau à distance (RDP) activé
   * Mise à jour Windows désactivée
@@ -32,6 +32,9 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * La stratégie d'exécution de PowerShell n'est pas sécurisée
   * Navigateur Chrome non à jour
   * Protocole SMBv1 activé
+  * Aucune option de connexion activée
+  * Windows Hello n'est pas disponible
+  * Le verrouillage de l'économiseur d'écran n'est pas correctement configuré
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

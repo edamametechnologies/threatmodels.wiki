@@ -25,7 +25,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Unverified network environment](#unverified-network-environment)
+* [Unverified or unsafe network environment](#unverified-or-unsafe-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -40,6 +40,26 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Weak password](#weak-password)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Biometric authentication disabled](#biometric-authentication-disabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Play Protect disabled](#play-protect-disabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Device encryption disabled](#device-encryption-disabled)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # MDM profiles installed
 
@@ -50,22 +70,22 @@ Contents
 
 *Tags : Personal Posture*
 
-You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your device is or can be remotely administered by a 3rd party. If this is your personal device, this is a grave threat and the profiles should be removed.
+You have one or more Mobile Device Management (MDM) profiles installed on your device. This means that your device is or can be remotely administered by a 3rd party. If this is your personal device, this is a grave threat and the profiles should be removed.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|mdm_check|
+|Android 11|Command line|user|mdm_check|
 
 ## Remediation
 
 
-https://en.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5Btm7jvBO2s
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5Btm7jvBO2s
 # Screen lock disabled
 
 ## Threat
@@ -75,13 +95,13 @@ https://en.wikipedia.org/wiki/Mobile_device_management
 
 *Tags : CIS Benchmark Level 1, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
-Your device doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
+Your device doesn't have a screensaver enabled with a password. It leaves it open for physical access by anyone. This is very dangerous!
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|screenlock_check|
+|Android 11|Command line|user|screenlock_check|
 
 ## Remediation
 
@@ -106,7 +126,7 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|jailbreak_check|
+|Android 11|Command line|user|jailbreak_check|
 
 ## Remediation
 
@@ -125,26 +145,26 @@ https://www.youtube.com/watch?v=UXyeb3n8Gc8
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
+Check if your email address might have recently appeared in a data breach.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|pwned -i 365|
+|Android 11|Command line|user|pwned -i 365|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line||digitalidentity_manager|
+|Android 11|Command line||digitalidentity_manager|
 
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Have_I_Been_Pwned
-# Unverified network environment
+https://haveibeenpwned.com/
+# Unverified or unsafe network environment
 
 ## Threat
 
@@ -153,25 +173,28 @@ https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-The network you are connected to is not a known one. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
+The network you are connected to is not a known one or it contains unsafe devices. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|lanscan|
+|Android 11|Command line|user|lanscan|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line||network_manager|
+|Android 11|Command line||network_manager|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Command line||network_manager|
 
-https://en.wikipedia.org/wiki/Port_scanner
 # App is not up to date
 
 ## Threat
@@ -185,7 +208,7 @@ This app is not up to date. Applications are constantly updated to fix potential
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|latestapp_check|
+|Android 11|Command line|user|latestapp_check|
 
 ## Remediation
 
@@ -204,13 +227,13 @@ https://www.youtube.com/watch?v=v9H4pcZ1QFc
 
 *Tags : CIS Benchmark Level 1, ISO 27001/2,System Update Policy, PCI-DSS,Requirement-6.2, SOC 2,CC-System Updates*
 
-Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
+Your operating system is not up to date, please upgrade it to get the latest security patches.
 ## Implementation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Command line|user|latestos_check|
+|Android 11|Command line|user|latestos_check|
 
 ## Remediation
 
@@ -220,3 +243,103 @@ https://www.youtube.com/watch?v=wLWbhRZ7VXI
 
 
 https://www.youtube.com/watch?v=wLWbhRZ7VXI
+# Weak password
+
+## Threat
+
+
+**Dimension : credentials / Severity : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Your device password strength is insufficient. Ensure you are using at least a 6-digit PIN for better security.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Command line|user|password_check|
+
+## Remediation
+
+
+https://support.google.com/android/answer/9079129?hl=en
+## Rollback
+
+
+https://support.google.com/android/answer/9079129?hl=en
+# Biometric authentication disabled
+
+## Threat
+
+
+**Dimension : credentials / Severity : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Your device's biometric authentication is disabled. Enabling biometric authentication can significantly improve your device's security.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Command line|user|biometric_check|
+
+## Remediation
+
+
+https://support.google.com/pixelphone/answer/9517039?hl=en
+## Rollback
+
+
+https://support.google.com/pixelphone/answer/9517039?hl=en
+# Play Protect disabled
+
+## Threat
+
+
+**Dimension : applications / Severity : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Google Play Protect is disabled on your device. Enable Play Protect to improve security against harmful apps.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Command line|user|play_protect_check|
+
+## Remediation
+
+
+https://support.google.com/googleplay/answer/2812853?hl=en
+## Rollback
+
+
+https://support.google.com/googleplay/answer/2812853?hl=en
+# Device encryption disabled
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 5**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Your device's storage is not encrypted. Enable encryption to protect your data from unauthorized access.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Command line|user|encryption_check|
+
+## Remediation
+
+
+https://support.google.com/nexus/answer/2844831?hl=en
+## Rollback
+
+
+https://support.google.com/nexus/answer/2844831?hl=en

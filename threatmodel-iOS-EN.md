@@ -25,7 +25,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Unverified network environment](#unverified-network-environment)
+* [Unverified or unsafe network environment](#unverified-or-unsafe-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -50,7 +50,7 @@ Contents
 
 *Tags : Personal Posture*
 
-You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your device is or can be remotely administered by a 3rd party. If this is your personal device, this is a grave threat and the profiles should be removed.
+You have one or more Mobile Device Management (MDM) profiles installed on your device. This means that your device is or can be remotely administered by a 3rd party. If this is your personal device, this is a grave threat and the profiles should be removed.
 ## Implementation
   
 
@@ -61,11 +61,11 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 ## Remediation
 
 
-https://en.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5Btm7jvBO2s
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5Btm7jvBO2s
 # Screen lock disabled
 
 ## Threat
@@ -75,7 +75,7 @@ https://en.wikipedia.org/wiki/Mobile_device_management
 
 *Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
 
-Your device doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
+Your device doesn't have a screensaver enabled with a password. It leaves it open for physical access by anyone. This is very dangerous!
 ## Implementation
   
 
@@ -125,7 +125,7 @@ https://www.youtube.com/watch?v=_VNsH_OWmRw
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
+Check if your email address might have recently appeared in a data breach.
 ## Implementation
   
 
@@ -143,8 +143,8 @@ Your email address might have recently appeared in a data breach. Please set you
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Have_I_Been_Pwned
-# Unverified network environment
+https://haveibeenpwned.com/
+# Unverified or unsafe network environment
 
 ## Threat
 
@@ -153,7 +153,7 @@ https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-The network you are connected to is not a known one. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
+The network you are connected to is not a known one or it contains unsafe devices. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
 ## Implementation
   
 
@@ -169,9 +169,12 @@ The network you are connected to is not a known one. If you are allowed to scan 
 |iOS 15|Command line||network_manager|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|iOS 15|Command line||network_manager|
 
-https://en.wikipedia.org/wiki/Port_scanner
 # App is not up to date
 
 ## Threat
@@ -190,11 +193,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Remediation
 
 
-https://www.youtube.com/watch?v=ucf4ATXwfuw
+https://www.youtube.com/watch?v=50ZgIargFJ4
 ## Rollback
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g
+https://www.youtube.com/watch?v=50ZgIargFJ4
 # Your OS is not up to date
 
 ## Threat

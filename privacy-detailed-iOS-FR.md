@@ -16,7 +16,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Ecran protégé désactivé
   * Votre appareil est jailbreaké
   * Adresse e-mail potentiellement compromise
-  * Environement réseau non vérifié
+  * Environement réseau non vérifié ou non sécurisé
   * Application pas à jour
   * Votre OS n'est pas à jour
 

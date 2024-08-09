@@ -16,9 +16,13 @@ By reporting a detailed score, you agree to share the following information with
   * Screen lock disabled
   * Your device is jailbroken
   * Potentially compromised email address
-  * Unverified network environment
+  * Unverified or unsafe network environment
   * App is not up to date
   * Your OS is not up to date
+  * Weak password
+  * Biometric authentication disabled
+  * Play Protect disabled
+  * Device encryption disabled
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

@@ -25,7 +25,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Environement réseau non vérifié](#environement-rseau-non-vrifi)
+* [Environement réseau non vérifié ou non sécurisé](#environement-rseau-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -40,6 +40,26 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Force du mot de passe insuffisante](#force-du-mot-de-passe-insuffisante)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Authentification biométrique désactivée](#authentification-biomtrique-dsactive)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Play Protect désactivé](#play-protect-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Chiffrement de l'appareil désactivé](#chiffrement-de-lappareil-dsactiv)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # Profils MDM installés
 
@@ -50,22 +70,22 @@ Contents
 
 *Tags : Personal Posture*
 
-Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre ordinateur. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre appareil personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
+Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre appareil. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre appareil personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|mdm_check|
+|Android 11|Ligne de commande|user|mdm_check|
 
 ## Remédiation
 
 
-https://fr.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5ii7kcEVmmo
 ## Retour en arrière
 
 
-https://fr.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5ii7kcEVmmo
 # Ecran protégé désactivé
 
 ## Menace
@@ -81,7 +101,7 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|screenlock_check|
+|Android 11|Ligne de commande|user|screenlock_check|
 
 ## Remédiation
 
@@ -100,13 +120,13 @@ https://www.youtube.com/watch?v=k2RVUT7Yai0
 
 *Tags : CIS Benchmark Level 1, ISO 27001/2,Mobile Device Policy, PCI-DSS,Requirement-5.1, SOC 2,CC-Mobile Device Management*
 
-Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur malveillant l'a fait pour accéder à vos données personnel. C'est très dangereux ! Vous devez restaurer votre appareil aux paramètres d'usine.
+Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur malveillant l'a fait pour accéder à vos données personnelles. C'est très dangereux ! Vous devez restaurer votre appareil aux paramètres d'usine.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|jailbreak_check|
+|Android 11|Ligne de commande|user|jailbreak_check|
 
 ## Remédiation
 
@@ -125,26 +145,26 @@ https://www.youtube.com/watch?v=-lRlQdBxmmM
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
+Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|pwned -i 365|
+|Android 11|Ligne de commande|user|pwned -i 365|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande||digitalidentity_manager|
+|Android 11|Ligne de commande||digitalidentity_manager|
 
 ## Retour en arrière
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
-# Environement réseau non vérifié
+# Environement réseau non vérifié ou non sécurisé
 
 ## Menace
 
@@ -153,25 +173,28 @@ https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-don
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
+Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|lanscan|
+|Android 11|Ligne de commande|user|lanscan|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande||network_manager|
+|Android 11|Ligne de commande||network_manager|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Ligne de commande||network_manager|
 
-https://fr.wikipedia.org/wiki/Balayage_de_ports
 # Application pas à jour
 
 ## Menace
@@ -185,7 +208,7 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|latestapp_check|
+|Android 11|Ligne de commande|user|latestapp_check|
 
 ## Remédiation
 
@@ -210,7 +233,7 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 13|Ligne de commande|user|latestos_check|
+|Android 11|Ligne de commande|user|latestos_check|
 
 ## Remédiation
 
@@ -220,3 +243,103 @@ https://www.youtube.com/watch?v=or1OJxptpqQ
 
 
 https://www.youtube.com/watch?v=or1OJxptpqQ
+# Force du mot de passe insuffisante
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+La force de votre mot de passe est insuffisante. Assurez-vous d'utiliser au moins un code PIN à 6 chiffres pour une meilleure sécurité.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Ligne de commande|user|password_check|
+
+## Remédiation
+
+
+https://support.google.com/android/answer/9079129?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/android/answer/9079129?hl=fr
+# Authentification biométrique désactivée
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+L'authentification biométrique de votre appareil est désactivée. Activer l'authentification biométrique peut améliorer considérablement la sécurité de votre appareil.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Ligne de commande|user|biometric_check|
+
+## Remédiation
+
+
+https://support.google.com/pixelphone/answer/9517039?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/pixelphone/answer/9517039?hl=fr
+# Play Protect désactivé
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 4**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Google Play Protect est désactivé sur votre appareil. Activez Play Protect pour améliorer la sécurité contre les applications nuisibles.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Ligne de commande|user|play_protect_check|
+
+## Remédiation
+
+
+https://support.google.com/googleplay/answer/2812853?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/googleplay/answer/2812853?hl=fr
+# Chiffrement de l'appareil désactivé
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 5**
+
+*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+
+Le stockage de votre appareil n'est pas chiffré. Activez le chiffrement pour protéger vos données contre tout accès non autorisé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Android 11|Ligne de commande|user|encryption_check|
+
+## Remédiation
+
+
+https://support.google.com/nexus/answer/2844831?hl=fr
+## Retour en arrière
+
+
+https://support.google.com/nexus/answer/2844831?hl=fr

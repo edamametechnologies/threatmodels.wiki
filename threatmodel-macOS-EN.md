@@ -120,7 +120,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Unverified network environment](#unverified-network-environment)
+* [Unverified or unsafe network environment](#unverified-or-unsafe-network-environment)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -143,7 +143,7 @@ Contents
 
 **Dimension : system services / Severity : 5**
 
-EDAMAME's Helper software is not running or requires an update. It's required for maximum Security Score analysis.
+EDAMAME's Helper software is not running or requires an update. It's required for complete Security Score analysis and remediation.
 ## Implementation
   
 
@@ -163,7 +163,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh|
+|macOS 12|Command line|system|/Library/Application\\ Support/Edamame/Edamame-Helper/uninstall.sh|
 
 # Response to ping enabled
 
@@ -205,7 +205,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 *Tags : Personal Posture*
 
-You have one or more Mobile Device Management (MDM) profiles installed on your computer. This means that your computer is or can be remotely administered by a 3rd party. If this is your personal computer, this is a grave threat and the profiles should be removed.
+You have one or more Mobile Device Management (MDM) profiles installed on your device. This means that your device is or can be remotely administered by a 3rd party. If this is your personal computer, this is a grave threat and the profiles should be removed.
 ## Implementation
   
 
@@ -223,7 +223,7 @@ You have one or more Mobile Device Management (MDM) profiles installed on your c
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5Btm7jvBO2s
 # JAMF remote administration enabled
 
 ## Threat
@@ -298,21 +298,21 @@ Applications are constantly updated to fix potential security issues. It's your 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
+|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true|
+|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false|
+|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false|
 
 # Local firewall disabled
 
@@ -329,7 +329,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
+|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
 
 ## Remediation
   
@@ -360,7 +360,7 @@ Automatic login could appear as very handy but in fact it's a major security thr
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
+|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
 
 ## Remediation
   
@@ -370,9 +370,12 @@ Automatic login could appear as very handy but in fact it's a major security thr
 |macOS 12|Command line|system|defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.preferences.users|
 
-https://www.youtube.com/watch?v=G89On8uvQuQ
 # Remote login enabled
 
 ## Threat
@@ -537,16 +540,22 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|fdesetup isactive \| grep false|
+|macOS 12|Command line|admin|system_profiler SPHardwareDataType \| grep -q 'Virtual' \|\| fdesetup isactive \| grep false|
 
 ## Remediation
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.preference.security?FileVault|
 
-https://www.youtube.com/watch?v=ETgLlx3Npqg
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.preference.security?FileVault|
 
-https://www.youtube.com/watch?v=ETgLlx3Npqg
 # Unsigned applications allowed
 
 ## Threat
@@ -593,7 +602,7 @@ System updates are manual. Your really should turn on automatic system updates t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>&1 \| grep -v 1|
+|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null \| grep -q 1 \|\| echo macosupdate_disabled|
 
 ## Remediation
   
@@ -618,7 +627,7 @@ System updates are manual. Your really should turn on automatic system updates t
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_screensaver_ask_for_password_delay_enforce, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.8, SOC 2,CC-Access Control*
 
-Your computer doesn't have a screensaver enabled with a password. It leaves it open for phsyical access by anyone. This is very dangerous!
+Your computer doesn't have a screensaver enabled with a password. It leaves it open for physical access by anyone. This is very dangerous!
 ## Implementation
   
 
@@ -627,13 +636,19 @@ Your computer doesn't have a screensaver enabled with a password. It leaves it o
 |macOS 12|Command line|user|sysadminctl -screenLock status 2>&1 \| grep off|
 
 ## Remediation
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
 
-https://www.youtube.com/watch?v=C6of13nZTpM
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
 
-https://www.youtube.com/watch?v=C6of13nZTpM
 # No antivirus enabled
 
 ## Threat
@@ -649,7 +664,7 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
+|macOS 12|Command line|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi|
 
 ## Remediation
 
@@ -668,7 +683,7 @@ https://www.youtube.com/watch?v=1vIf7ujOYdY
 
 *Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
 
-System Integrity Protection is a great ability of macOS that prevents any software to change system files and components. To some extent it's a "good enough" antivirus for your Mac. Having it disabled is... unusual and dangerous. It should be enabled by default on your Mac. This content will explain a way to enable it again. Bear with me .. it's somewhat hard to achieve!
+System Integrity Protection is a great ability of macOS that prevents any software to change system files and components. To some extent it's a 'good enough' antivirus for your Mac. Having it disabled is... unusual and dangerous. It should be enabled by default on your Mac. This content will explain a way to enable it again. Bear with me .. it's somewhat hard to achieve!
 ## Implementation
   
 
@@ -730,7 +745,7 @@ A special system user has been configured on your computer. This is unusual and 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|dscl . -read /Users/root Password \| grep "\*\*"|
+|macOS 12|Command line|user|dscl . -read /Users/root Password \| grep '\\*\\*'|
 
 ## Remediation
 
@@ -780,7 +795,7 @@ Your computer system settings can be modified by any users. You should restrict 
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Your email address might have recently appeared in a data breach. Please set your email in the Identity tab, review the breaches if any and follow instructions.
+Check if your email address might have recently appeared in a data breach.
 ## Implementation
   
 
@@ -798,8 +813,8 @@ Your email address might have recently appeared in a data breach. Please set you
 ## Rollback
 
 
-https://en.wikipedia.org/wiki/Have_I_Been_Pwned
-# Unverified network environment
+https://haveibeenpwned.com/
+# Unverified or unsafe network environment
 
 ## Threat
 
@@ -808,7 +823,7 @@ https://en.wikipedia.org/wiki/Have_I_Been_Pwned
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-The network you are connected to is not a known one. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
+The network you are connected to is not a known one or it contains unsafe devices. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
 ## Implementation
   
 
@@ -824,9 +839,12 @@ The network you are connected to is not a known one. If you are allowed to scan 
 |macOS 12|Command line||network_manager|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||network_manager|
 
-https://en.wikipedia.org/wiki/Port_scanner
 # Your OS is not up to date
 
 ## Threat
@@ -842,16 +860,19 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
+|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
 
 ## Remediation
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line||x-apple.systempreferences:com.apple.preferences.softwareupdate|
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 ## Rollback
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=QAK15Z59a2Y?cc_load_policy=1
 # Chrome browser not up to date
 
 ## Threat
@@ -867,7 +888,7 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
+|macOS 12|Command line|user|if defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
 
 ## Remediation
 

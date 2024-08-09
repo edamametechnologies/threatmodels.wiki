@@ -120,7 +120,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Environement réseau non vérifié](#environement-rseau-non-vrifi)
+* [Environement réseau non vérifié ou non sécurisé](#environement-rseau-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -163,7 +163,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh|
+|macOS 12|Ligne de commande|system|/Library/Application\\ Support/Edamame/Edamame-Helper/uninstall.sh|
 
 # Réponse au ping activée
 
@@ -205,7 +205,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 *Tags : Personal Posture*
 
-Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre ordinateur. Cela signifie que votre ordinateur est, ou peut être, administré à distance par un tiers. S'il s'agit de votre ordinateur personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
+Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre appareil. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre ordinateur personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
 ## Implémentation
   
 
@@ -223,7 +223,7 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 ## Retour en arrière
 
 
-https://fr.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5ii7kcEVmmo
 # Administration à distance JAMF installée
 
 ## Menace
@@ -298,21 +298,21 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
+|macOS 12|Ligne de commande|globalpreferences|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true|
+|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false|
+|macOS 12|Ligne de commande|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false|
 
 # Pare-feu local désactivé
 
@@ -329,7 +329,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
+|macOS 12|Ligne de commande|globalpreferences|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
 
 ## Remédiation
   
@@ -360,7 +360,7 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
+|macOS 12|Ligne de commande|globalpreferences|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
 
 ## Remédiation
   
@@ -370,6 +370,11 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 |macOS 12|Ligne de commande|system|defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser|
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.preferences.users|
 
 # Accès à distance activé
 
@@ -535,16 +540,22 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|fdesetup isactive \| grep false|
+|macOS 12|Ligne de commande|admin|system_profiler SPHardwareDataType \| grep -q 'Virtual' \|\| fdesetup isactive \| grep false|
 
 ## Remédiation
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.preference.security?FileVault|
 
-https://www.youtube.com/watch?v=Ovr9nyIagTY
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.preference.security?FileVault|
 
-https://www.youtube.com/watch?v=Ovr9nyIagTY
 # Applications non signées autorisées
 
 ## Menace
@@ -591,7 +602,7 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>&1 \| grep -v 1|
+|macOS 12|Ligne de commande|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null \| grep -q 1 \|\| echo macosupdate_disabled|
 
 ## Remédiation
   
@@ -625,13 +636,19 @@ Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. I
 |macOS 12|Ligne de commande|user|sysadminctl -screenLock status 2>&1 \| grep off|
 
 ## Remédiation
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
 
-https://www.youtube.com/watch?v=C6of13nZTpM
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
 
-https://www.youtube.com/watch?v=C6of13nZTpM
 # Pas d'antivirus activé
 
 ## Menace
@@ -647,7 +664,7 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo noepp; fi|
+|macOS 12|Ligne de commande|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi|
 
 ## Remédiation
 
@@ -666,7 +683,7 @@ https://www.youtube.com/watch?v=1vIf7ujOYdY
 
 *Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
 
-La Protection de l'Intégrité du Système est une capacité clé de macOS qui empêche tous logiciels de modifier les fichiers et les composants du système. Dans une certaine mesure, c'est un antivirus "assez bon" pour votre Mac. Le désactiver est... inhabituel et dangereux. Il devrait être activé par défaut sur votre Mac. Ce contenu vous expliquera comment l'activer à nouveau. Soyez courageux... c'est un peu difficile à réaliser !
+La Protection de l'Intégrité du Système est une capacité clé de macOS qui empêche tous logiciels de modifier les fichiers et les composants du système. Dans une certaine mesure, c'est un antivirus 'assez bon' pour votre Mac. Le désactiver est... inhabituel et dangereux. Il devrait être activé par défaut sur votre Mac. Ce contenu vous expliquera comment l'activer à nouveau. Soyez courageux... c'est un peu difficile à réaliser !
 ## Implémentation
   
 
@@ -726,7 +743,7 @@ Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci e
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|dscl . -read /Users/root Password \| grep "\*\*"|
+|macOS 12|Ligne de commande|user|dscl . -read /Users/root Password \| grep '\\*\\*'|
 
 ## Remédiation
 
@@ -776,7 +793,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
+Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
   
 
@@ -795,7 +812,7 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
-# Environement réseau non vérifié
+# Environement réseau non vérifié ou non sécurisé
 
 ## Menace
 
@@ -804,7 +821,7 @@ https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-don
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
+Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
   
 
@@ -820,9 +837,12 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 |macOS 12|Ligne de commande||network_manager|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||network_manager|
 
-https://fr.wikipedia.org/wiki/Balayage_de_ports
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -838,16 +858,19 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
+|macOS 12|Ligne de commande|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
 
 ## Remédiation
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande||x-apple.systempreferences:com.apple.preferences.softwareupdate|
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g&t=124s
+https://www.youtube.com/watch?v=QAK15Z59a2Y?cc_load_policy=1&hl=fr
 # Navigateur Chrome non à jour
 
 ## Menace
@@ -863,7 +886,7 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
+|macOS 12|Ligne de commande|user|if defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
 
 ## Remédiation
 

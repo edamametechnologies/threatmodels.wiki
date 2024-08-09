@@ -14,17 +14,24 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
 * Votre score sous forme d'un vecteur de valeurs booléennes résultant des tests de sécurité suivants :
   * EDAMAME Helper inactif
   * Pas d'antivirus activé
+  * Dossier privé désactivé
+  * Cryptage du disque désactivé
   * Adresse e-mail potentiellement compromise
-  * Environement réseau non vérifié
+  * Environement réseau non vérifié ou non sécurisé
   * Permissions du fichier /etc/passwd
   * Permissions du fichier /etc/shadow
   * Permissions du fichier /etc/fstab
   * Permissions du fichier /etc/group
   * Appartenance au groupe de /etc/group
   * Appartenance au groupe de /etc/shadow
-  * Cron n'est pas restreint à l'utilisateur root
-  * Système non à jour
-  * Uncomplicated firewall (ufw) non installé
+  * Votre OS n'est pas à jour
+  * Pare-feu local désactivé
+  * Accès à distance activé
+  * Bureau à distance activé
+  * Partage de fichiers activé
+  * Économiseur d'écran nécessite un mot de passe désactivé
+  * Secure Boot désactivé
+  * Politique de mot de passe faible
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

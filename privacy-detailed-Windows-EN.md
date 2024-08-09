@@ -19,7 +19,7 @@ By reporting a detailed score, you agree to share the following information with
   * User Account Control disabled
   * Automatic logon enabled
   * Potentially compromised email address
-  * Unverified network environment
+  * Unverified or unsafe network environment
   * Windows Script Host enabled
   * Remote Desktop Protocol (RDP) enabled
   * Windows Update disabled
@@ -32,6 +32,9 @@ By reporting a detailed score, you agree to share the following information with
   * PowerShell execution policy not securely configured
   * Chrome browser not up to date
   * SMBv1 Protocol Enabled
+  * No sign-in options enabled
+  * Windows Hello is not available
+  * Screensaver lock is not properly configured
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

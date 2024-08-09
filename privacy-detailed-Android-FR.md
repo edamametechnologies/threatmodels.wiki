@@ -16,9 +16,13 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Ecran protégé désactivé
   * Votre appareil est jailbreaké
   * Adresse e-mail potentiellement compromise
-  * Environement réseau non vérifié
+  * Environement réseau non vérifié ou non sécurisé
   * Application pas à jour
   * Votre OS n'est pas à jour
+  * Force du mot de passe insuffisante
+  * Authentification biométrique désactivée
+  * Play Protect désactivé
+  * Chiffrement de l'appareil désactivé
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

@@ -25,7 +25,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Environement réseau non vérifié](#environement-rseau-non-vrifi)
+* [Environement réseau non vérifié ou non sécurisé](#environement-rseau-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -50,7 +50,7 @@ Contents
 
 *Tags : Personal Posture*
 
-Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre ordinateur. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre appareil personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
+Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés sur votre appareil. Cela signifie que votre appareil est, ou peut être, administré à distance par un tiers. S'il s'agit de votre appareil personnel, il s'agit d'une grave menace et les profils doivent être supprimés.
 ## Implémentation
   
 
@@ -61,11 +61,11 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 ## Remédiation
 
 
-https://fr.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5ii7kcEVmmo
 ## Retour en arrière
 
 
-https://fr.wikipedia.org/wiki/Mobile_device_management
+https://www.youtube.com/watch?v=5ii7kcEVmmo
 # Ecran protégé désactivé
 
 ## Menace
@@ -125,7 +125,7 @@ https://www.youtube.com/watch?v=jdIrJ2ex0gE
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Votre adresse e-mail est peut-être apparue récemment dans une fuite de données. Renseignez votre email dans le tab Identité, examinez les fuites éventuelles et suivez les instructions.
+Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
   
 
@@ -144,7 +144,7 @@ Votre adresse e-mail est peut-être apparue récemment dans une fuite de donnée
 
 
 https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
-# Environement réseau non vérifié
+# Environement réseau non vérifié ou non sécurisé
 
 ## Menace
 
@@ -153,7 +153,7 @@ https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-don
 
 *Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
 
-Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
+Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
   
 
@@ -169,9 +169,12 @@ Le réseau auquel vous êtes connecté n'est pas connu. Si vous êtes autorisé 
 |iOS 15|Ligne de commande||network_manager|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|iOS 15|Ligne de commande||network_manager|
 
-https://fr.wikipedia.org/wiki/Balayage_de_ports
 # Application pas à jour
 
 ## Menace
@@ -190,11 +193,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=n19GUSpycu8
+https://www.youtube.com/watch?v=AlZVQbLdvSY
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=FG2DXkPA93g
+https://www.youtube.com/watch?v=AlZVQbLdvSY
 # Votre OS n'est pas à jour
 
 ## Menace
