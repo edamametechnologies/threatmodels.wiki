@@ -76,16 +76,16 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|mdm_check|
+|Android 11|Ligne de commande|user|```mdm_check```|
 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=5ii7kcEVmmo
+```https://www.youtube.com/watch?v=5ii7kcEVmmo```
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=5ii7kcEVmmo
+```https://www.youtube.com/watch?v=5ii7kcEVmmo```
 # Ecran protégé désactivé
 
 ## Menace
@@ -101,16 +101,16 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|screenlock_check|
+|Android 11|Ligne de commande|user|```screenlock_check```|
 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=k2RVUT7Yai0
+```https://www.youtube.com/watch?v=k2RVUT7Yai0```
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=k2RVUT7Yai0
+```https://www.youtube.com/watch?v=k2RVUT7Yai0```
 # Votre appareil est jailbreaké
 
 ## Menace
@@ -126,16 +126,16 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|jailbreak_check|
+|Android 11|Ligne de commande|user|```jailbreak_check```|
 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=-lRlQdBxmmM
+```https://www.youtube.com/watch?v=-lRlQdBxmmM```
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=-lRlQdBxmmM
+```https://www.youtube.com/watch?v=-lRlQdBxmmM```
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -151,19 +151,19 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|pwned -i 365|
+|Android 11|Ligne de commande|user|```pwned -i 365```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande||digitalidentity_manager|
+|Android 11|Ligne de commande||```digitalidentity_manager```|
 
 ## Retour en arrière
 
 
-https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
+```https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/```
 # Environement réseau non vérifié ou non sécurisé
 
 ## Menace
@@ -179,21 +179,21 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|lanscan|
+|Android 11|Ligne de commande|user|```lanscan```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande||network_manager|
+|Android 11|Ligne de commande||```network_manager```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande||network_manager|
+|Android 11|Ligne de commande||```network_manager```|
 
 # Application pas à jour
 
@@ -208,16 +208,16 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|latestapp_check|
+|Android 11|Ligne de commande|user|```latestapp_check```|
 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=fVLLgBFgNMg
+```https://www.youtube.com/watch?v=fVLLgBFgNMg```
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=fVLLgBFgNMg
+```https://www.youtube.com/watch?v=fVLLgBFgNMg```
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -233,16 +233,16 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|latestos_check|
+|Android 11|Ligne de commande|user|```latestos_check```|
 
 ## Remédiation
 
 
-https://www.youtube.com/watch?v=or1OJxptpqQ
+```https://www.youtube.com/watch?v=or1OJxptpqQ```
 ## Retour en arrière
 
 
-https://www.youtube.com/watch?v=or1OJxptpqQ
+```https://www.youtube.com/watch?v=or1OJxptpqQ```
 # Force du mot de passe insuffisante
 
 ## Menace
@@ -258,16 +258,16 @@ La force de votre mot de passe est insuffisante. Assurez-vous d'utiliser au moin
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|password_check|
+|Android 11|Ligne de commande|user|```password_check```|
 
 ## Remédiation
 
 
-https://support.google.com/android/answer/9079129?hl=fr
+```https://support.google.com/android/answer/9079129?hl=fr```
 ## Retour en arrière
 
 
-https://support.google.com/android/answer/9079129?hl=fr
+```https://support.google.com/android/answer/9079129?hl=fr```
 # Authentification biométrique désactivée
 
 ## Menace
@@ -283,16 +283,16 @@ L'authentification biométrique de votre appareil est désactivée. Activer l'au
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|biometric_check|
+|Android 11|Ligne de commande|user|```biometric_check```|
 
 ## Remédiation
 
 
-https://support.google.com/pixelphone/answer/9517039?hl=fr
+```https://support.google.com/pixelphone/answer/9517039?hl=fr```
 ## Retour en arrière
 
 
-https://support.google.com/pixelphone/answer/9517039?hl=fr
+```https://support.google.com/pixelphone/answer/9517039?hl=fr```
 # Play Protect désactivé
 
 ## Menace
@@ -308,16 +308,16 @@ Google Play Protect est désactivé sur votre appareil. Activez Play Protect pou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|play_protect_check|
+|Android 11|Ligne de commande|user|```play_protect_check```|
 
 ## Remédiation
 
 
-https://support.google.com/googleplay/answer/2812853?hl=fr
+```https://support.google.com/googleplay/answer/2812853?hl=fr```
 ## Retour en arrière
 
 
-https://support.google.com/googleplay/answer/2812853?hl=fr
+```https://support.google.com/googleplay/answer/2812853?hl=fr```
 # Chiffrement de l'appareil désactivé
 
 ## Menace
@@ -333,13 +333,13 @@ Le stockage de votre appareil n'est pas chiffré. Activez le chiffrement pour pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Ligne de commande|user|encryption_check|
+|Android 11|Ligne de commande|user|```encryption_check```|
 
 ## Remédiation
 
 
-https://support.google.com/nexus/answer/2844831?hl=fr
+```https://support.google.com/nexus/answer/2844831?hl=fr```
 ## Retour en arrière
 
 
-https://support.google.com/nexus/answer/2844831?hl=fr
+```https://support.google.com/nexus/answer/2844831?hl=fr```

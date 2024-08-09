@@ -76,16 +76,16 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|mdm_check|
+|Android 11|Command line|user|```mdm_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=5Btm7jvBO2s
+```https://www.youtube.com/watch?v=5Btm7jvBO2s```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=5Btm7jvBO2s
+```https://www.youtube.com/watch?v=5Btm7jvBO2s```
 # Screen lock disabled
 
 ## Threat
@@ -101,16 +101,16 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|screenlock_check|
+|Android 11|Command line|user|```screenlock_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=E5OPbL4YJUk
+```https://www.youtube.com/watch?v=E5OPbL4YJUk```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=E5OPbL4YJUk
+```https://www.youtube.com/watch?v=E5OPbL4YJUk```
 # Your device is jailbroken
 
 ## Threat
@@ -126,16 +126,16 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|jailbreak_check|
+|Android 11|Command line|user|```jailbreak_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=UXyeb3n8Gc8
+```https://www.youtube.com/watch?v=UXyeb3n8Gc8```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=UXyeb3n8Gc8
+```https://www.youtube.com/watch?v=UXyeb3n8Gc8```
 # Potentially compromised email address
 
 ## Threat
@@ -151,19 +151,19 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|pwned -i 365|
+|Android 11|Command line|user|```pwned -i 365```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line||digitalidentity_manager|
+|Android 11|Command line||```digitalidentity_manager```|
 
 ## Rollback
 
 
-https://haveibeenpwned.com/
+```https://haveibeenpwned.com/```
 # Unverified or unsafe network environment
 
 ## Threat
@@ -179,21 +179,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|lanscan|
+|Android 11|Command line|user|```lanscan```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line||network_manager|
+|Android 11|Command line||```network_manager```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line||network_manager|
+|Android 11|Command line||```network_manager```|
 
 # App is not up to date
 
@@ -208,16 +208,16 @@ This app is not up to date. Applications are constantly updated to fix potential
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|latestapp_check|
+|Android 11|Command line|user|```latestapp_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=v9H4pcZ1QFc
+```https://www.youtube.com/watch?v=v9H4pcZ1QFc```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=v9H4pcZ1QFc
+```https://www.youtube.com/watch?v=v9H4pcZ1QFc```
 # Your OS is not up to date
 
 ## Threat
@@ -233,16 +233,16 @@ Your operating system is not up to date, please upgrade it to get the latest sec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|latestos_check|
+|Android 11|Command line|user|```latestos_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=wLWbhRZ7VXI
+```https://www.youtube.com/watch?v=wLWbhRZ7VXI```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=wLWbhRZ7VXI
+```https://www.youtube.com/watch?v=wLWbhRZ7VXI```
 # Weak password
 
 ## Threat
@@ -258,16 +258,16 @@ Your device password strength is insufficient. Ensure you are using at least a 6
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|password_check|
+|Android 11|Command line|user|```password_check```|
 
 ## Remediation
 
 
-https://support.google.com/android/answer/9079129?hl=en
+```https://support.google.com/android/answer/9079129?hl=en```
 ## Rollback
 
 
-https://support.google.com/android/answer/9079129?hl=en
+```https://support.google.com/android/answer/9079129?hl=en```
 # Biometric authentication disabled
 
 ## Threat
@@ -283,16 +283,16 @@ Your device's biometric authentication is disabled. Enabling biometric authentic
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|biometric_check|
+|Android 11|Command line|user|```biometric_check```|
 
 ## Remediation
 
 
-https://support.google.com/pixelphone/answer/9517039?hl=en
+```https://support.google.com/pixelphone/answer/9517039?hl=en```
 ## Rollback
 
 
-https://support.google.com/pixelphone/answer/9517039?hl=en
+```https://support.google.com/pixelphone/answer/9517039?hl=en```
 # Play Protect disabled
 
 ## Threat
@@ -308,16 +308,16 @@ Google Play Protect is disabled on your device. Enable Play Protect to improve s
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|play_protect_check|
+|Android 11|Command line|user|```play_protect_check```|
 
 ## Remediation
 
 
-https://support.google.com/googleplay/answer/2812853?hl=en
+```https://support.google.com/googleplay/answer/2812853?hl=en```
 ## Rollback
 
 
-https://support.google.com/googleplay/answer/2812853?hl=en
+```https://support.google.com/googleplay/answer/2812853?hl=en```
 # Device encryption disabled
 
 ## Threat
@@ -333,13 +333,13 @@ Your device's storage is not encrypted. Enable encryption to protect your data f
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|encryption_check|
+|Android 11|Command line|user|```encryption_check```|
 
 ## Remediation
 
 
-https://support.google.com/nexus/answer/2844831?hl=en
+```https://support.google.com/nexus/answer/2844831?hl=en```
 ## Rollback
 
 
-https://support.google.com/nexus/answer/2844831?hl=en
+```https://support.google.com/nexus/answer/2844831?hl=en```

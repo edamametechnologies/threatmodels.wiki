@@ -56,16 +56,16 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|mdm_check|
+|iOS 15|Command line|user|```mdm_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=5Btm7jvBO2s
+```https://www.youtube.com/watch?v=5Btm7jvBO2s```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=5Btm7jvBO2s
+```https://www.youtube.com/watch?v=5Btm7jvBO2s```
 # Screen lock disabled
 
 ## Threat
@@ -81,16 +81,16 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|screenlock_check|
+|iOS 15|Command line|user|```screenlock_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=2t0NrqIwI2s
+```https://www.youtube.com/watch?v=2t0NrqIwI2s```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=2t0NrqIwI2s
+```https://www.youtube.com/watch?v=2t0NrqIwI2s```
 # Your device is jailbroken
 
 ## Threat
@@ -106,16 +106,16 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|jailbreak_check|
+|iOS 15|Command line|user|```jailbreak_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=_VNsH_OWmRw
+```https://www.youtube.com/watch?v=_VNsH_OWmRw```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=_VNsH_OWmRw
+```https://www.youtube.com/watch?v=_VNsH_OWmRw```
 # Potentially compromised email address
 
 ## Threat
@@ -131,19 +131,19 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|pwned -i 365|
+|iOS 15|Command line|user|```pwned -i 365```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||digitalidentity_manager|
+|iOS 15|Command line||```digitalidentity_manager```|
 
 ## Rollback
 
 
-https://haveibeenpwned.com/
+```https://haveibeenpwned.com/```
 # Unverified or unsafe network environment
 
 ## Threat
@@ -159,21 +159,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|lanscan|
+|iOS 15|Command line|user|```lanscan```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||network_manager|
+|iOS 15|Command line||```network_manager```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||network_manager|
+|iOS 15|Command line||```network_manager```|
 
 # App is not up to date
 
@@ -188,16 +188,16 @@ This app is not up to date. Applications are constantly updated to fix potential
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|latestapp_check|
+|iOS 15|Command line|user|```latestapp_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=50ZgIargFJ4
+```https://www.youtube.com/watch?v=50ZgIargFJ4```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=50ZgIargFJ4
+```https://www.youtube.com/watch?v=50ZgIargFJ4```
 # Your OS is not up to date
 
 ## Threat
@@ -213,13 +213,13 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|latestos_check|
+|iOS 15|Command line|user|```latestos_check```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=o4zUfDPwHnM
+```https://www.youtube.com/watch?v=o4zUfDPwHnM```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=o4zUfDPwHnM
+```https://www.youtube.com/watch?v=o4zUfDPwHnM```

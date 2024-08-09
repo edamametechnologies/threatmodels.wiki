@@ -149,21 +149,21 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|helper_check|
+|macOS 12|Command line|user|```helper_check```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|https://github.com/edamametechnologies/edamame_helper/releases/download|
+|macOS 12|Command line|user|```https://github.com/edamametechnologies/edamame_helper/releases/download```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/Library/Application\\ Support/Edamame/Edamame-Helper/uninstall.sh|
+|macOS 12|Command line|system|```/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh```|
 
 # Response to ping enabled
 
@@ -180,21 +180,21 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled|
+|macOS 12|Command line|admin|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1```|
 
 # MDM profiles installed
 
@@ -211,19 +211,19 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|profiles -P \| grep profileIdentifier|
+|macOS 12|Command line|system|```profiles -P \| grep profileIdentifier```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|profiles remove -all -forced|
+|macOS 12|Command line|system|```profiles remove -all -forced```|
 
 ## Rollback
 
 
-https://www.youtube.com/watch?v=5Btm7jvBO2s
+```https://www.youtube.com/watch?v=5Btm7jvBO2s```
 # JAMF remote administration enabled
 
 ## Threat
@@ -239,19 +239,19 @@ Your computer is or can be remotely administered by a 3rd party using the JAMF M
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|pgrep jamf|
+|macOS 12|Command line|admin|```pgrep jamf```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|jamf removeFramework|
+|macOS 12|Command line|system|```jamf removeFramework```|
 
 ## Rollback
 
 
-https://www.jamf.com/en
+```https://www.jamf.com/en```
 # Wake On LAN enabled
 
 ## Threat
@@ -267,21 +267,21 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|systemsetup getwakeonnetworkaccess \| grep -v Off|
+|macOS 12|Command line|system|```systemsetup getwakeonnetworkaccess \| grep -v Off```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|systemsetup -setwakeonnetworkaccess off|
+|macOS 12|Command line|system|```systemsetup -setwakeonnetworkaccess off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|systemsetup -setwakeonnetworkaccess on|
+|macOS 12|Command line|system|```systemsetup -setwakeonnetworkaccess on```|
 
 # Manual Appstore updates
 
@@ -298,21 +298,21 @@ Applications are constantly updated to fix potential security issues. It's your 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1|
+|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 \| grep -v 1```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false```|
 
 # Local firewall disabled
 
@@ -329,21 +329,21 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0|
+|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 2|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 2```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && launchctl unload /System/Library/LaunchDaemons/com.apple.alf.agent.plist && launchctl load /System/Library/LaunchDaemons/com.apple.alf.agent.plist&& killall socketfilterfw \|\| true|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && launchctl unload /System/Library/LaunchDaemons/com.apple.alf.agent.plist && launchctl load /System/Library/LaunchDaemons/com.apple.alf.agent.plist&& killall socketfilterfw \|\| true```|
 
 # Automatic login enabled
 
@@ -360,21 +360,21 @@ Automatic login could appear as very handy but in fact it's a major security thr
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser|
+|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.loginwindow \| grep autoLoginUser```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser|
+|macOS 12|Command line|system|```defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.preferences.users|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.users```|
 
 # Remote login enabled
 
@@ -391,21 +391,21 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|systemsetup -getremotelogin \| grep On|
+|macOS 12|Command line|admin|```systemsetup -getremotelogin \| grep On```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|echo yes \| systemsetup -setremotelogin off|
+|macOS 12|Command line|fulldisk|```echo yes \| systemsetup -setremotelogin off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|systemsetup -setremotelogin on|
+|macOS 12|Command line|fulldisk|```systemsetup -setremotelogin on```|
 
 # Remote desktop enabled
 
@@ -422,21 +422,21 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|pgrep ARDAgent|
+|macOS 12|Command line|admin|```pgrep ARDAgent```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop|
+|macOS 12|Command line|fulldisk|```/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate|
+|macOS 12|Command line|fulldisk|```sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate```|
 
 # File sharing enabled
 
@@ -453,21 +453,21 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|launchctl list \| grep smbd|
+|macOS 12|Command line|admin|```launchctl list \| grep smbd```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist|
+|macOS 12|Command line|system|```launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk|
+|macOS 12|Command line|system|```launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk```|
 
 # Remote events enabled
 
@@ -484,21 +484,21 @@ Remote events are enabled. While this could be intentional we strongly recommend
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'|
+|macOS 12|Command line|user|```launchctl print-disabled system \| grep com.apple.AEServer \| grep -E 'enabled\|false'```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|systemsetup -setremoteappleevents off|
+|macOS 12|Command line|fulldisk|```systemsetup -setremoteappleevents off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|systemsetup -setremoteappleevents on|
+|macOS 12|Command line|fulldisk|```systemsetup -setremoteappleevents on```|
 
 # Corporate disk recovery key
 
@@ -515,16 +515,16 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|fdesetup hasinstitutionalrecoverykey \| grep true|
+|macOS 12|Command line|admin|```fdesetup hasinstitutionalrecoverykey \| grep true```|
 
 ## Remediation
 
 
-https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/
+```https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/```
 ## Rollback
 
 
-https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/
+```https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/```
 # Disk encryption disabled
 
 ## Threat
@@ -540,21 +540,21 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|system_profiler SPHardwareDataType \| grep -q 'Virtual' \|\| fdesetup isactive \| grep false|
+|macOS 12|Command line|admin|```system_profiler SPHardwareDataType \| grep -q 'Virtual' \|\| fdesetup isactive \| grep false```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.preference.security?FileVault|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?FileVault```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.preference.security?FileVault|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?FileVault```|
 
 # Unsigned applications allowed
 
@@ -571,21 +571,21 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|spctl --status \| grep disabled|
+|macOS 12|Command line|admin|```spctl --status \| grep disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|spctl --global-enable|
+|macOS 12|Command line|system|```spctl --global-enable```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|spctl --global-disable|
+|macOS 12|Command line|system|```spctl --global-disable```|
 
 # Manual system updates
 
@@ -602,21 +602,21 @@ System updates are manual. Your really should turn on automatic system updates t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null \| grep -q 1 \|\| echo macosupdate_disabled|
+|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null \| grep -q 1 \|\| echo macosupdate_disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off```|
 
 # Screen lock disabled
 
@@ -633,21 +633,21 @@ Your computer doesn't have a screensaver enabled with a password. It leaves it o
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|sysadminctl -screenLock status 2>&1 \| grep off|
+|macOS 12|Command line|user|```sysadminctl -screenLock status 2>&1 \| grep off```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 # No antivirus enabled
 
@@ -664,16 +664,16 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi|
+|macOS 12|Command line|admin|```if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi```|
 
 ## Remediation
 
 
-https://www.malwarebytes.com/
+```https://www.malwarebytes.com/```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=1vIf7ujOYdY
+```https://www.youtube.com/watch?v=1vIf7ujOYdY```
 # System Integrity Protection disabled
 
 ## Threat
@@ -689,16 +689,16 @@ System Integrity Protection is a great ability of macOS that prevents any softwa
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|csrutil status \| grep disabled|
+|macOS 12|Command line|user|```csrutil status \| grep disabled```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=Fx_1OPFzu88
+```https://www.youtube.com/watch?v=Fx_1OPFzu88```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=StAn0ZHiXTc
+```https://www.youtube.com/watch?v=StAn0ZHiXTc```
 # Guest account enabled
 
 ## Threat
@@ -714,21 +714,21 @@ Guest account is enabled. This is usually fine but it's not that easy to limit a
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|sysadminctl -guestAccount status 2>&1 \| grep enabled|
+|macOS 12|Command line|user|```sysadminctl -guestAccount status 2>&1 \| grep enabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|sysadminctl -guestAccount off|
+|macOS 12|Command line|system|```sysadminctl -guestAccount off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|sysadminctl -guestAccount on|
+|macOS 12|Command line|system|```sysadminctl -guestAccount on```|
 
 # Root user enabled
 
@@ -745,16 +745,16 @@ A special system user has been configured on your computer. This is unusual and 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|dscl . -read /Users/root Password \| grep '\\*\\*'|
+|macOS 12|Command line|user|```dscl . -read /Users/root Password \| grep '\*\*'```|
 
 ## Remediation
 
 
-https://www.youtube.com/watch?v=Sx8o8C1oqyc
+```https://www.youtube.com/watch?v=Sx8o8C1oqyc```
 ## Rollback
 
 
-https://www.youtube.com/watch?v=Sx8o8C1oqyc
+```https://www.youtube.com/watch?v=Sx8o8C1oqyc```
 # Unprotected system changes
 
 ## Threat
@@ -770,21 +770,21 @@ Your computer system settings can be modified by any users. You should restrict 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|security authorizationdb read system.preferences 2> /dev/null \| grep -A1 shared \| grep true|
+|macOS 12|Command line|user|```security authorizationdb read system.preferences 2> /dev/null \| grep -A1 shared \| grep true```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
+|macOS 12|Command line|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist|
+|macOS 12|Command line|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 # Potentially compromised email address
 
@@ -801,19 +801,19 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|pwned -i 365|
+|macOS 12|Command line|user|```pwned -i 365```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||digitalidentity_manager|
+|macOS 12|Command line||```digitalidentity_manager```|
 
 ## Rollback
 
 
-https://haveibeenpwned.com/
+```https://haveibeenpwned.com/```
 # Unverified or unsafe network environment
 
 ## Threat
@@ -829,21 +829,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|lanscan|
+|macOS 12|Command line|user|```lanscan```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||network_manager|
+|macOS 12|Command line||```network_manager```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||network_manager|
+|macOS 12|Command line||```network_manager```|
 
 # Your OS is not up to date
 
@@ -860,19 +860,19 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS|
+|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist \| grep macOS```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||x-apple.systempreferences:com.apple.preferences.softwareupdate|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
 
 ## Rollback
 
 
-https://www.youtube.com/watch?v=QAK15Z59a2Y?cc_load_policy=1
+```https://www.youtube.com/watch?v=QAK15Z59a2Y?cc_load_policy=1```
 # Chrome browser not up to date
 
 ## Threat
@@ -888,13 +888,13 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|if defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi|
+|macOS 12|Command line|user|```if defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null; then latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" \| awk -F'["]' '{for(i=1;i<=NF;i++) if ($i=="version") {print $(i+2); exit}}'); local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); if [ "$latest_version" = "$local_version" ]; then echo ""; else echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; else echo ""; fi```|
 
 ## Remediation
 
 
-https://support.google.com/chrome/answer/95414
+```https://support.google.com/chrome/answer/95414```
 ## Rollback
 
 
-https://support.google.com/chrome/a/answer/6350036
+```https://support.google.com/chrome/a/answer/6350036```
