@@ -180,7 +180,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
 
 ## Remediation
   
@@ -194,7 +194,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off```|
 
 # MDM profiles installed
 
@@ -329,21 +329,21 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|globalpreferences|```defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate \| grep disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 2```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && launchctl unload /System/Library/LaunchDaemons/com.apple.alf.agent.plist && launchctl load /System/Library/LaunchDaemons/com.apple.alf.agent.plist&& killall socketfilterfw \|\| true```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off```|
 
 # Automatic login enabled
 

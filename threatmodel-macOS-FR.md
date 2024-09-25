@@ -180,7 +180,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
 
 ## Remédiation
   
@@ -194,7 +194,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off && defaults write /Library/Preferences/com.apple.alf globalstate -int 0; sleep 1; defaults write /Library/Preferences/com.apple.alf globalstate -int 1```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off```|
 
 # Profils MDM installés
 
@@ -329,21 +329,21 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|globalpreferences|```defaults read /Library/Preferences/com.apple.alf globalstate \| grep 0```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate \| grep disabled```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 2```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.alf globalstate -int 0 && launchctl unload /System/Library/LaunchDaemons/com.apple.alf.agent.plist && launchctl load /System/Library/LaunchDaemons/com.apple.alf.agent.plist&& killall socketfilterfw \|\| true```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off```|
 
 # Login automatique activé
 
