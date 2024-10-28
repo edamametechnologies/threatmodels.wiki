@@ -133,7 +133,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|system|```apt remove edamame_helper```|
+|Linux 5|Command line|admin|```sudo apt remove edamame_helper```|
 
 # No antivirus enabled
 
@@ -466,14 +466,14 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|system|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 5|Command line|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|system|```sudo apt update && sudo apt upgrade -y```|
+|Linux 5|Command line|admin|```sudo apt update && sudo apt upgrade -y```|
 
 ## Rollback
 

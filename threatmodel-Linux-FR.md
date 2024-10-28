@@ -133,7 +133,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Ligne de commande|system|```apt remove edamame_helper```|
+|Linux 5|Ligne de commande|admin|```sudo apt remove edamame_helper```|
 
 # Pas d'antivirus activé
 
@@ -466,14 +466,14 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Ligne de commande|system|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 5|Ligne de commande|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Ligne de commande|system|```sudo apt update && sudo apt upgrade -y```|
+|Linux 5|Ligne de commande|admin|```sudo apt update && sudo apt upgrade -y```|
 
 ## Retour en arrière
 
