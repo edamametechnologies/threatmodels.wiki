@@ -146,7 +146,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=xORy1bFBKCI```
+```https://github.com/edamametechnologies/edamame_helper```
 # Cached logon credentials enabled
 
 ## Threat
@@ -229,11 +229,11 @@ Your main storage is not encrypted. While there is a little performance impact b
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=PtMyu9xrJ_E```
+```https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-7d95-5074-dc66c78d6d5b```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=lY0Iz0NpAoU```
+```https://support.microsoft.com/en-us/windows/turn-off-bitlocker-drive-encryption-0026063e-abe0-0e75-12dc-f6239c715f5d```
 # User Account Control disabled
 
 ## Threat

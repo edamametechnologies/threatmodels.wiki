@@ -61,11 +61,11 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=5ii7kcEVmmo```
+```https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=5ii7kcEVmmo```
+```https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web```
 # Ecran protégé désactivé
 
 ## Menace
@@ -86,11 +86,11 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=55lKpx3SCK0```
+```https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=55lKpx3SCK0```
+```https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios```
 # Votre appareil est jailbreaké
 
 ## Menace
@@ -111,11 +111,11 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=jdIrJ2ex0gE```
+```https://support.apple.com/fr-fr/HT201252```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=jdIrJ2ex0gE```
+```https://support.apple.com/fr-fr/HT201252```
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -193,11 +193,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=AlZVQbLdvSY```
+```https://support.apple.com/fr-fr/HT202180```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=AlZVQbLdvSY```
+```https://support.apple.com/fr-fr/HT202180```
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -218,8 +218,8 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=02UHT0OBGlo```
+```https://support.apple.com/fr-fr/HT204204```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=02UHT0OBGlo```
+```https://support.apple.com/fr-fr/HT204204```

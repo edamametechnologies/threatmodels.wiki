@@ -146,7 +146,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=cOmJt_U8WMs```
+```https://github.com/edamametechnologies/edamame_helper```
 # Activation de la mise en cache des identifiants de connexion
 
 ## Menace
@@ -229,11 +229,11 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=RqWzTzUVYaM```
+```https://support.microsoft.com/fr-fr/windows/activer-le-chiffrement-de-l-appareil-0c453637-bc88-7d95-5074-dc66c78d6d5b```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=Cj4UUMxm6D8```
+```https://support.microsoft.com/fr-fr/windows/d%C3%A9sactiver-bitlocker-c98bb8d0-0fe7-88d8-7436-c29e90abef0c```
 # Contrôle de compte d'utilisateur désactivé
 
 ## Menace

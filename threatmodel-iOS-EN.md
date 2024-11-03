@@ -61,11 +61,11 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=5Btm7jvBO2s```
+```https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=5Btm7jvBO2s```
+```https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web```
 # Screen lock disabled
 
 ## Threat
@@ -86,11 +86,11 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=2t0NrqIwI2s```
+```https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=2t0NrqIwI2s```
+```https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios```
 # Your device is jailbroken
 
 ## Threat
@@ -111,11 +111,11 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=_VNsH_OWmRw```
+```https://support.apple.com/en-us/HT201252```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=_VNsH_OWmRw```
+```https://support.apple.com/en-us/HT201252```
 # Potentially compromised email address
 
 ## Threat
@@ -193,11 +193,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=50ZgIargFJ4```
+```https://support.apple.com/en-us/HT202180```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=50ZgIargFJ4```
+```https://support.apple.com/en-us/HT202180```
 # Your OS is not up to date
 
 ## Threat
@@ -218,8 +218,8 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=o4zUfDPwHnM```
+```https://support.apple.com/en-us/HT204204```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=o4zUfDPwHnM```
+```https://support.apple.com/en-us/HT204204```

@@ -81,11 +81,11 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=5Btm7jvBO2s```
+```https://support.google.com/work/android/answer/6191949?hl=en```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=5Btm7jvBO2s```
+```https://support.google.com/work/android/answer/6191949?hl=en```
 # Screen lock disabled
 
 ## Threat
@@ -106,11 +106,11 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=E5OPbL4YJUk```
+```https://support.google.com/android/answer/9079129?hl=en```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=E5OPbL4YJUk```
+```https://support.google.com/android/answer/9079129?hl=en```
 # Your device is jailbroken
 
 ## Threat
@@ -131,11 +131,11 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=UXyeb3n8Gc8```
+```https://support.google.com/android/answer/6088915?hl=en```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=UXyeb3n8Gc8```
+```https://support.google.com/android/answer/6088915?hl=en```
 # Potentially compromised email address
 
 ## Threat
@@ -213,11 +213,11 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=v9H4pcZ1QFc```
+```https://support.google.com/googleplay/answer/113412?hl=en```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=v9H4pcZ1QFc```
+```https://support.google.com/googleplay/answer/113412?hl=en```
 # Your OS is not up to date
 
 ## Threat
@@ -238,11 +238,11 @@ Your operating system is not up to date, please upgrade it to get the latest sec
 ## Remediation
 
 
-```https://www.youtube.com/watch?v=wLWbhRZ7VXI```
+```https://support.google.com/android/answer/7680439?hl=en```
 ## Rollback
 
 
-```https://www.youtube.com/watch?v=wLWbhRZ7VXI```
+```https://support.google.com/android/answer/7680439?hl=en```
 # Weak password
 
 ## Threat

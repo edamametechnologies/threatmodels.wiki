@@ -81,11 +81,11 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=5ii7kcEVmmo```
+```https://support.google.com/work/android/answer/6191949?hl=fr```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=5ii7kcEVmmo```
+```https://support.google.com/work/android/answer/6191949?hl=fr```
 # Ecran protégé désactivé
 
 ## Menace
@@ -106,11 +106,11 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=k2RVUT7Yai0```
+```https://support.google.com/android/answer/9079129?hl=fr```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=k2RVUT7Yai0```
+```https://support.google.com/android/answer/9079129?hl=fr```
 # Votre appareil est jailbreaké
 
 ## Menace
@@ -131,11 +131,11 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=-lRlQdBxmmM```
+```https://support.google.com/android/answer/6088915?hl=fr```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=-lRlQdBxmmM```
+```https://support.google.com/android/answer/6088915?hl=fr```
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -213,11 +213,11 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=fVLLgBFgNMg```
+```https://support.google.com/googleplay/answer/113412?hl=fr```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=fVLLgBFgNMg```
+```https://support.google.com/googleplay/answer/113412?hl=fr```
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -238,11 +238,11 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 ## Remédiation
 
 
-```https://www.youtube.com/watch?v=or1OJxptpqQ```
+```https://support.google.com/android/answer/7680439?hl=fr```
 ## Retour en arrière
 
 
-```https://www.youtube.com/watch?v=or1OJxptpqQ```
+```https://support.google.com/android/answer/7680439?hl=fr```
 # Force du mot de passe insuffisante
 
 ## Menace
