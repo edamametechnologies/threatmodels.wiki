@@ -17,13 +17,13 @@ By reporting a detailed score, you agree to share the following information with
   * MDM profiles installed
   * JAMF remote administration enabled
   * Wake On LAN enabled
-  * Manual App Store updates
+  * Manual Appstore updates
   * Local firewall disabled
   * Automatic login enabled
   * Remote login enabled
   * Remote desktop enabled
   * File sharing enabled
-  * Remote Apple Events enabled
+  * Remote events enabled
   * Corporate disk recovery key
   * Disk encryption disabled
   * Unsigned applications allowed

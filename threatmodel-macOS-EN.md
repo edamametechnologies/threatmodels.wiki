@@ -30,7 +30,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Manual App Store updates](#manual-app-store-updates)
+* [Manual Appstore updates](#manual-appstore-updates)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -60,7 +60,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Remote Apple Events enabled](#remote-apple-events-enabled)
+* [Remote events enabled](#remote-events-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -218,15 +218,12 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.configurationprofiles```|
+|macOS 12|Command line|system|```profiles remove -all -forced```|
 
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.configurationprofiles```|
 
+```https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web```
 # JAMF remote administration enabled
 
 ## Threat
@@ -252,12 +249,9 @@ Your computer is or can be remotely administered by a 3rd party using the JAMF M
 |macOS 12|Command line|system|```jamf removeFramework```|
 
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```https://www.jamf.com```|
 
+```https://www.jamf.com/en```
 # Wake On LAN enabled
 
 ## Threat
@@ -280,16 +274,16 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.energy```|
+|macOS 12|Command line|system|```systemsetup -setwakeonnetworkaccess off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.energy```|
+|macOS 12|Command line|system|```systemsetup -setwakeonnetworkaccess on```|
 
-# Manual App Store updates
+# Manual Appstore updates
 
 ## Threat
 
@@ -298,7 +292,7 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_software_update_app_update_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Development and Maintenance*
 
-Applications are constantly updated to fix potential security issues. It's in your best interest to get updates as soon as you can through automatic updates.
+Applications are constantly updated to fix potential security issues. It's your best interest to get updates as soon as you can through automatic updates.
 ## Implementation
   
 
@@ -311,14 +305,14 @@ Applications are constantly updated to fix potential security issues. It's in yo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false```|
 
 # Local firewall disabled
 
@@ -329,7 +323,7 @@ Applications are constantly updated to fix potential security issues. It's in yo
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Protection*
 
-Your local firewall is disabled. This is fine in a trusted environment but dangerous if you happen to connect to public networks. You should turn it on by default.
+Your local firewall is disabled. This is fine in a trusted environment but dangerous if you happened to connect to public networks. You should turn it on by default.
 ## Implementation
   
 
@@ -342,14 +336,14 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?Firewall```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?Firewall```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off```|
 
 # Automatic login enabled
 
@@ -373,7 +367,7 @@ Automatic login could appear as very handy but in fact it's a major security thr
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Command line|system|```defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser```|
 
 ## Rollback
   
@@ -391,7 +385,7 @@ Automatic login could appear as very handy but in fact it's a major security thr
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
 
-Remote login is enabled. This is not necessary unless you are an IT professional. This is unusual and dangerous for most users.
+Remote login is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
   
 
@@ -404,14 +398,14 @@ Remote login is enabled. This is not necessary unless you are an IT professional
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=SSH```|
+|macOS 12|Command line|fulldisk|```echo yes \| systemsetup -setremotelogin off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=SSH```|
+|macOS 12|Command line|fulldisk|```systemsetup -setremotelogin on```|
 
 # Remote desktop enabled
 
@@ -422,7 +416,7 @@ Remote login is enabled. This is not necessary unless you are an IT professional
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
 
-Remote desktop is enabled. This is not necessary unless you are an IT professional. This is unusual and dangerous for most users.
+Remote desktop is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
   
 
@@ -435,14 +429,14 @@ Remote desktop is enabled. This is not necessary unless you are an IT profession
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=ARDService```|
+|macOS 12|Command line|fulldisk|```/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=ARDService```|
+|macOS 12|Command line|fulldisk|```sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate```|
 
 # File sharing enabled
 
@@ -453,7 +447,7 @@ Remote desktop is enabled. This is not necessary unless you are an IT profession
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
 
-File sharing is enabled. While this could be intentional, we strongly recommend turning it off. It's not easy to configure securely and can expose your data to unwanted people.
+File sharing is enabled. While this could be intentional we strongly recommend to turn it off. It's not that easy to configure and can expose your data to unwanted people.
 ## Implementation
   
 
@@ -466,16 +460,16 @@ File sharing is enabled. While this could be intentional, we strongly recommend 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=PersonalFileSharing```|
+|macOS 12|Command line|system|```launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=PersonalFileSharing```|
+|macOS 12|Command line|system|```launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk```|
 
-# Remote Apple Events enabled
+# Remote events enabled
 
 ## Threat
 
@@ -484,7 +478,7 @@ File sharing is enabled. While this could be intentional, we strongly recommend 
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_rae_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-6.5, SOC 2,CC-System Integrity*
 
-Remote Apple Events are enabled. While this could be intentional, we strongly recommend turning it off. It's unnecessary for most users and has been a target for exploits in the recent past.
+Remote events are enabled. While this could be intentional we strongly recommend to turn it off. It's unnecessary for most users and has been a target for exploit in the recent past.
 ## Implementation
   
 
@@ -497,14 +491,14 @@ Remote Apple Events are enabled. While this could be intentional, we strongly re
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=RemoteAppleEvent```|
+|macOS 12|Command line|fulldisk|```systemsetup -setremoteappleevents off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.sharing?Services_Root=RemoteAppleEvent```|
+|macOS 12|Command line|fulldisk|```systemsetup -setremoteappleevents on```|
 
 # Corporate disk recovery key
 
@@ -524,19 +518,13 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 |macOS 12|Command line|admin|```fdesetup hasinstitutionalrecoverykey \| grep true```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```fdesetup removerecovery -institutional```|
 
+```https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```fdesetup add -institutional```|
 
+```https://derflounder.wordpress.com/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/```
 # Disk encryption disabled
 
 ## Threat
@@ -546,7 +534,7 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_filevault_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
 
-Your main storage is not encrypted. While there is a little performance impact by enabling it, we really urge you to set it up. Without that, anyone physically accessing your computer can access your data.
+Your main storage is not encrypted. While there is a little performance impact by enabling it, we really urge you to set it up. Without that anyone physically accessing your computer can access your data.
 ## Implementation
   
 
@@ -577,7 +565,7 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 *Tags : CIS Benchmark Level 1,macos_security/os_gatekeeper_enable, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.6, SOC 2,CC-Application Security*
 
-Your computer has been set up to allow unsigned applications to run. This is unusual and dangerous. You should turn this off.
+Your computer has been setup to allow unsigned applications to run. This is unusual and dangerous. You should turn this off.
 ## Implementation
   
 
@@ -590,7 +578,7 @@ Your computer has been set up to allow unsigned applications to run. This is unu
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Command line|system|```spctl --global-enable```|
 
 ## Rollback
   
@@ -608,7 +596,7 @@ Your computer has been set up to allow unsigned applications to run. This is unu
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_install_macos_updates_enforce, CIS Benchmark Level 1,macos_security/sysprefs_software_update_download_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Maintenance*
 
-System updates are manual. You really should turn on automatic system updates to get the latest security fixes for your computer.
+System updates are manual. Your really should turn on automatic system updates to get the latest security fixes for your computer.
 ## Implementation
   
 
@@ -621,14 +609,14 @@ System updates are manual. You really should turn on automatic system updates to
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Command line|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off```|
 
 # Screen lock disabled
 
@@ -645,21 +633,21 @@ Your computer doesn't have a screensaver enabled with a password. It leaves it o
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|user|```defaults read com.apple.screensaver askForPasswordDelay \| grep -v 0```|
+|macOS 12|Command line|user|```sysadminctl -screenLock status 2>&1 \| grep off```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Command line||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 # No antivirus enabled
 
@@ -679,19 +667,13 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 |macOS 12|Command line|admin|```if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```https://www.apple.com/fr/macos/security/```|
 
+```https://www.malwarebytes.com/```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```https://www.apple.com/fr/macos/security/```|
 
+```https://www.apple.com/fr/macos/security/```
 # System Integrity Protection disabled
 
 ## Threat
@@ -701,7 +683,7 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 *Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
 
-System Integrity Protection is a great feature of macOS that prevents any software from changing system files and components. To some extent, it's a 'good enough' antivirus for your Mac. Having it disabled is unusual and dangerous. It should be enabled by default on your Mac. This content will explain a way to enable it again. Bear with me, it's somewhat hard to achieve!
+System Integrity Protection is a great ability of macOS that prevents any software to change system files and components. To some extent it's a 'good enough' antivirus for your Mac. Having it disabled is... unusual and dangerous. It should be enabled by default on your Mac. This content will explain a way to enable it again. Bear with me .. it's somewhat hard to achieve!
 ## Implementation
   
 
@@ -710,19 +692,13 @@ System Integrity Protection is a great feature of macOS that prevents any softwa
 |macOS 12|Command line|user|```csrutil status \| grep disabled```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To enable System Integrity Protection (SIP), follow these steps:</p><ol><li>Restart your Mac.</li><li>Immediately hold down <strong>Command (⌘)</strong> + <strong>R</strong> keys to boot into Recovery Mode.</li><li>Once in Recovery Mode, click on <strong>Utilities</strong> in the menu bar and select <strong>Terminal</strong>.</li><li>In the Terminal window, type <code>csrutil enable</code> and press <strong>Enter</strong>.</li><li>Restart your Mac.</li></ol><p>SIP should now be enabled.</p>```|
 
+```https://support.apple.com/en-us/HT204899```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To disable System Integrity Protection (SIP), follow these steps:</p><ol><li>Restart your Mac.</li><li>Immediately hold down <strong>Command (⌘)</strong> + <strong>R</strong> keys to boot into Recovery Mode.</li><li>Once in Recovery Mode, click on <strong>Utilities</strong> in the menu bar and select <strong>Terminal</strong>.</li><li>In the Terminal window, type <code>csrutil disable</code> and press <strong>Enter</strong>.</li><li>Restart your Mac.</li></ol><p>SIP should now be disabled.</p>```|
 
+```https://support.apple.com/en-us/HT204899```
 # Guest account enabled
 
 ## Threat
@@ -732,7 +708,7 @@ System Integrity Protection is a great feature of macOS that prevents any softwa
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_guest_account_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.6, SOC 2,CC-Access Control*
 
-Guest account is enabled. This is usually fine, but it's not that easy to limit access to your data. You should disable it.
+Guest account is enabled. This is usually fine but it's not that easy to limit access to your data. You should disable it.
 ## Implementation
   
 
@@ -745,14 +721,14 @@ Guest account is enabled. This is usually fine, but it's not that easy to limit 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Command line|system|```sysadminctl -guestAccount off```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Command line|system|```sysadminctl -guestAccount on```|
 
 # Root user enabled
 
@@ -772,19 +748,13 @@ A special system user has been configured on your computer. This is unusual and 
 |macOS 12|Command line|user|```dscl . -read /Users/root Password \| grep '\*\*'```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To disable the root user on macOS, follow these steps:</p><ol><li>Click on the Apple menu and select <strong>System Preferences</strong>.</li><li>Click on <strong>Users & Groups</strong>.</li><li>Click the lock icon and enter your administrator name and password.</li><li>Click <strong>Login Options</strong>.</li><li>Click <strong>Join</strong> (or <strong>Edit</strong>).</li><li>Click <strong>Open Directory Utility</strong>.</li><li>Click the lock icon in the Directory Utility window and enter your administrator credentials.</li><li>From the menu bar, select <strong>Edit</strong> &gt; <strong>Disable Root User</strong>.</li></ol>```|
 
+```https://support.apple.com/HT204012```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To enable the root user on macOS, follow these steps:</p><ol><li>Click on the Apple menu and select <strong>System Preferences</strong>.</li><li>Click on <strong>Users & Groups</strong>.</li><li>Click the lock icon and enter your administrator name and password.</li><li>Click <strong>Login Options</strong>.</li><li>Click <strong>Join</strong> (or <strong>Edit</strong>).</li><li>Click <strong>Open Directory Utility</strong>.</li><li>Click the lock icon in the Directory Utility window and enter your administrator credentials.</li><li>From the menu bar, select <strong>Edit</strong> &gt; <strong>Enable Root User</strong>.</li></ol>```|
 
+```https://support.apple.com/HT204012```
 # Unprotected system changes
 
 ## Threat
@@ -807,14 +777,14 @@ Your computer system settings can be modified by any users. You should restrict 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To restrict system-wide changes, follow these steps:</p><ol><li>Open <strong>Terminal</strong>.</li><li>Run the following command:<br><code>sudo security authorizationdb write system.preferences authenticate-session-owner-or-admin</code></li><li>Enter your administrator password when prompted.</li></ol><p>This will require authentication for system-wide preference changes.</p>```|
+|macOS 12|Command line|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line||```<p>To allow system-wide changes without authentication, follow these steps:</p><ol><li>Open <strong>Terminal</strong>.</li><li>Run the following command:<br><code>sudo security authorizationdb write system.preferences allow</code></li><li>Enter your administrator password when prompted.</li></ol><p>This will remove the authentication requirement for system-wide preference changes.</p>```|
+|macOS 12|Command line|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 # Potentially compromised email address
 
@@ -927,4 +897,4 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 ## Rollback
 
 
-```https://support.google.com/chrome/answer/95414```
+```https://support.google.com/chrome/a/answer/6350036```

@@ -30,7 +30,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Mises à jour App Store manuelles](#mises--jour-app-store-manuelles)
+* [Mises à jour Appstore manuelles](#mises--jour-appstore-manuelles)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -60,7 +60,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Événements Apple à distance activés](#vnements-apple--distance-activs)
+* [Événements à distance activés](#vnements--distance-activs)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -70,7 +70,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Chiffrement du disque désactivé](#chiffrement-du-disque-dsactiv)
+* [Encryption du disque désactivée](#encryption-du-disque-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -85,7 +85,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Écran protégé désactivé](#cran-protg-dsactiv)
+* [Ecran protégé désactivé](#ecran-protg-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -95,7 +95,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Protection de l'intégrité du système désactivée](#protection-de-lintgrit-du-systme-dsactive)
+* [Protection d'intégrité système désactivée](#protection-dintgrit-systme-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -120,7 +120,7 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Environnement réseau non vérifié ou non sécurisé](#environnement-rseau-non-vrifi-ou-non-scuris)
+* [Environement réseau non vérifié ou non sécurisé](#environement-rseau-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -174,7 +174,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_stealth_mode_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
 
-Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Cela peut être très mauvais et permettre à quiconque de vérifier votre présence sur un réseau et éventuellement d'attaquer votre ordinateur.
+Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Cela peut être très mauvais et permettre à quiconque de vérifier votre présence sur un réseau et éventuellement d'attaquer votre ordinateur....
 ## Implémentation
   
 
@@ -218,15 +218,12 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.configurationprofiles```|
+|macOS 12|Ligne de commande|system|```profiles remove -all -forced```|
 
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.configurationprofiles```|
 
+```https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web```
 # Administration à distance JAMF installée
 
 ## Menace
@@ -252,12 +249,9 @@ Votre ordinateur est, ou peut être, administré à distance par un tiers à l'a
 |macOS 12|Ligne de commande|system|```jamf removeFramework```|
 
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```https://www.jamf.com```|
 
+```https://www.jamf.com/fr```
 # Wake On LAN activé
 
 ## Menace
@@ -280,16 +274,16 @@ Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre or
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.energy```|
+|macOS 12|Ligne de commande|system|```systemsetup -setwakeonnetworkaccess off```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.energy```|
+|macOS 12|Ligne de commande|system|```systemsetup -setwakeonnetworkaccess on```|
 
-# Mises à jour App Store manuelles
+# Mises à jour Appstore manuelles
 
 ## Menace
 
@@ -311,14 +305,14 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false```|
 
 # Pare-feu local désactivé
 
@@ -342,14 +336,14 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.security?Firewall```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.security?Firewall```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off```|
 
 # Login automatique activé
 
@@ -373,7 +367,7 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Ligne de commande|system|```defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser```|
 
 ## Retour en arrière
   
@@ -404,14 +398,14 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=SSH```|
+|macOS 12|Ligne de commande|fulldisk|```echo yes \| systemsetup -setremotelogin off```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=SSH```|
+|macOS 12|Ligne de commande|fulldisk|```systemsetup -setremotelogin on```|
 
 # Bureau à distance activé
 
@@ -435,14 +429,14 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=ARDService```|
+|macOS 12|Ligne de commande|fulldisk|```/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=ARDService```|
+|macOS 12|Ligne de commande|fulldisk|```sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate```|
 
 # Partage de fichiers activé
 
@@ -466,16 +460,16 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=PersonalFileSharing```|
+|macOS 12|Ligne de commande|system|```launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=PersonalFileSharing```|
+|macOS 12|Ligne de commande|system|```launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk```|
 
-# Événements Apple à distance activés
+# Événements à distance activés
 
 ## Menace
 
@@ -484,7 +478,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_rae_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-6.5, SOC 2,CC-System Integrity*
 
-Les événements Apple à distance sont activés. Bien que cela puisse être intentionnel, nous vous recommandons fortement de les désactiver. C'est inutile pour la plupart des utilisateurs et cela a été une cible d'attaques dans un passé récent.
+Les événements à distance sont activés. Bien que cela puisse être intentionnel, nous vous recommandons fortement de les désactiver. C'est inutile pour la plupart des utilisateurs et cela a été une cible d'attaques dans un passé récent.
 ## Implémentation
   
 
@@ -497,14 +491,14 @@ Les événements Apple à distance sont activés. Bien que cela puisse être int
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=RemoteAppleEvent```|
+|macOS 12|Ligne de commande|fulldisk|```systemsetup -setremoteappleevents off```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.sharing?Services_Root=RemoteAppleEvent```|
+|macOS 12|Ligne de commande|fulldisk|```systemsetup -setremoteappleevents on```|
 
 # Clé d'entreprise de récupération de disque
 
@@ -524,20 +518,14 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 |macOS 12|Ligne de commande|admin|```fdesetup hasinstitutionalrecoverykey \| grep true```|
 
 ## Remédiation
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|```fdesetup removerecovery -institutional```|
 
+```https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp```
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|```fdesetup add -institutional```|
 
-# Chiffrement du disque désactivé
+```https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp```
+# Encryption du disque désactivée
 
 ## Menace
 
@@ -546,7 +534,7 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 
 *Tags : CIS Benchmark Level 1,macos_security/sysprefs_filevault_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
 
-Votre stockage principal n'est pas chiffré. Bien qu'il y ait un petit impact sur les performances en l'activant, nous vous invitons vraiment à le configurer. Sans cela, toute personne accédant physiquement à votre ordinateur peut accéder à vos données.
+Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur les performances en l'activant, nous vous invitons vraiment à le configurer. Sans cela, toute personne accédant physiquement à votre ordinateur peut accéder à vos données.
 ## Implémentation
   
 
@@ -590,7 +578,7 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Ligne de commande|system|```spctl --global-enable```|
 
 ## Retour en arrière
   
@@ -621,16 +609,16 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.softwareupdate```|
+|macOS 12|Ligne de commande|system|```defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off```|
 
-# Écran protégé désactivé
+# Ecran protégé désactivé
 
 ## Menace
 
@@ -645,21 +633,21 @@ Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. I
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|```defaults read com.apple.screensaver askForPasswordDelay \| grep -v 0```|
+|macOS 12|Ligne de commande|user|```sysadminctl -screenLock status 2>&1 \| grep off```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preference.security?General```|
+|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension```|
 
 # Pas d'antivirus activé
 
@@ -679,20 +667,14 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 |macOS 12|Ligne de commande|admin|```if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "Agent version"; }; then echo epp_disabled; fi```|
 
 ## Remédiation
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```https://www.apple.com/fr/macos/security/```|
 
+```https://www.malwarebytes.com/```
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```https://www.apple.com/fr/macos/security/```|
 
-# Protection de l'intégrité du système désactivée
+```https://www.apple.com/fr/macos/security/```
+# Protection d'intégrité système désactivée
 
 ## Menace
 
@@ -701,7 +683,7 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 
 *Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
 
-La Protection de l'Intégrité du Système est une capacité clé de macOS qui empêche tous logiciels de modifier les fichiers et les composants du système. Dans une certaine mesure, c'est un antivirus 'assez bon' pour votre Mac. Le désactiver est inhabituel et dangereux. Il devrait être activé par défaut sur votre Mac. Ce contenu vous expliquera comment l'activer à nouveau. Soyez courageux, c'est un peu difficile à réaliser !
+La Protection de l'Intégrité du Système est une capacité clé de macOS qui empêche tous logiciels de modifier les fichiers et les composants du système. Dans une certaine mesure, c'est un antivirus 'assez bon' pour votre Mac. Le désactiver est... inhabituel et dangereux. Il devrait être activé par défaut sur votre Mac. Ce contenu vous expliquera comment l'activer à nouveau. Soyez courageux... c'est un peu difficile à réaliser !
 ## Implémentation
   
 
@@ -710,19 +692,13 @@ La Protection de l'Intégrité du Système est une capacité clé de macOS qui e
 |macOS 12|Ligne de commande|user|```csrutil status \| grep disabled```|
 
 ## Remédiation
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To enable System Integrity Protection (SIP), follow these steps:</p><ol><li>Restart your Mac.</li><li>Immediately hold down <strong>Command (⌘)</strong> + <strong>R</strong> keys to boot into Recovery Mode.</li><li>Once in Recovery Mode, click on <strong>Utilities</strong> in the menu bar and select <strong>Terminal</strong>.</li><li>In the Terminal window, type <code>csrutil enable</code> and press <strong>Enter</strong>.</li><li>Restart your Mac.</li></ol><p>SIP should now be enabled.</p>```|
 
+```https://support.apple.com/fr-fr/HT204899```
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To disable System Integrity Protection (SIP), follow these steps:</p><ol><li>Restart your Mac.</li><li>Immediately hold down <strong>Command (⌘)</strong> + <strong>R</strong> keys to boot into Recovery Mode.</li><li>Once in Recovery Mode, click on <strong>Utilities</strong> in the menu bar and select <strong>Terminal</strong>.</li><li>In the Terminal window, type <code>csrutil disable</code> and press <strong>Enter</strong>.</li><li>Restart your Mac.</li></ol><p>SIP should now be disabled.</p>```|
 
+```https://support.apple.com/fr-fr/HT204899```
 # Compte invité activé
 
 ## Menace
@@ -745,14 +721,14 @@ Le compte invité est activé. C'est généralement bien, mais il n'est pas si f
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Ligne de commande|system|```sysadminctl -guestAccount off```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```x-apple.systempreferences:com.apple.preferences.users```|
+|macOS 12|Ligne de commande|system|```sysadminctl -guestAccount on```|
 
 # Utilisateur root activé
 
@@ -772,19 +748,13 @@ Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci e
 |macOS 12|Ligne de commande|user|```dscl . -read /Users/root Password \| grep '\*\*'```|
 
 ## Remédiation
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To disable the root user on macOS, follow these steps:</p><ol><li>Click on the Apple menu and select <strong>System Preferences</strong>.</li><li>Click on <strong>Users & Groups</strong>.</li><li>Click the lock icon and enter your administrator name and password.</li><li>Click <strong>Login Options</strong>.</li><li>Click <strong>Join</strong> (or <strong>Edit</strong>).</li><li>Click <strong>Open Directory Utility</strong>.</li><li>Click the lock icon in the Directory Utility window and enter your administrator credentials.</li><li>From the menu bar, select <strong>Edit</strong> &gt; <strong>Disable Root User</strong>.</li></ol>```|
 
+```https://support.apple.com/fr-fr/HT204012```
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To enable the root user on macOS, follow these steps:</p><ol><li>Click on the Apple menu and select <strong>System Preferences</strong>.</li><li>Click on <strong>Users & Groups</strong>.</li><li>Click the lock icon and enter your administrator name and password.</li><li>Click <strong>Login Options</strong>.</li><li>Click <strong>Join</strong> (or <strong>Edit</strong>).</li><li>Click <strong>Open Directory Utility</strong>.</li><li>Click the lock icon in the Directory Utility window and enter your administrator credentials.</li><li>From the menu bar, select <strong>Edit</strong> &gt; <strong>Enable Root User</strong>.</li></ol>```|
 
+```https://support.apple.com/fr-fr/HT204012```
 # Changement de paramètres système non protégés
 
 ## Menace
@@ -807,14 +777,14 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To restrict system-wide changes, follow these steps:</p><ol><li>Open <strong>Terminal</strong>.</li><li>Run the following command:<br><code>sudo security authorizationdb write system.preferences authenticate-session-owner-or-admin</code></li><li>Enter your administrator password when prompted.</li></ol><p>This will require authentication for system-wide preference changes.</p>```|
+|macOS 12|Ligne de commande|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||```<p>To allow system-wide changes without authentication, follow these steps:</p><ol><li>Open <strong>Terminal</strong>.</li><li>Run the following command:<br><code>sudo security authorizationdb write system.preferences allow</code></li><li>Enter your administrator password when prompted.</li></ol><p>This will remove the authentication requirement for system-wide preference changes.</p>```|
+|macOS 12|Ligne de commande|system|```security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist```|
 
 # Adresse e-mail potentiellement compromise
 
@@ -844,7 +814,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 
 ```https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/```
-# Environnement réseau non vérifié ou non sécurisé
+# Environement réseau non vérifié ou non sécurisé
 
 ## Menace
 
@@ -927,4 +897,4 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 ## Retour en arrière
 
 
-```https://support.google.com/chrome/answer/95414?hl=fr```
+```https://support.google.com/chrome/a/answer/6350036?hl=fr```

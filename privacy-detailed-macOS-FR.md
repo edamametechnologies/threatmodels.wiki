@@ -17,25 +17,25 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Profils MDM installés
   * Administration à distance JAMF installée
   * Wake On LAN activé
-  * Mises à jour App Store manuelles
+  * Mises à jour Appstore manuelles
   * Pare-feu local désactivé
   * Login automatique activé
   * Accès à distance activé
   * Bureau à distance activé
   * Partage de fichiers activé
-  * Événements Apple à distance activés
+  * Événements à distance activés
   * Clé d'entreprise de récupération de disque
-  * Chiffrement du disque désactivé
+  * Encryption du disque désactivée
   * Applications non signées autorisées
   * Mises à jour système manuelles
-  * Écran protégé désactivé
+  * Ecran protégé désactivé
   * Pas d'antivirus activé
-  * Protection de l'intégrité du système désactivée
+  * Protection d'intégrité système désactivée
   * Compte invité activé
   * Utilisateur root activé
   * Changement de paramètres système non protégés
   * Adresse e-mail potentiellement compromise
-  * Environnement réseau non vérifié ou non sécurisé
+  * Environement réseau non vérifié ou non sécurisé
   * Votre OS n'est pas à jour
   * Navigateur Chrome non à jour
 
