@@ -178,19 +178,13 @@ Your home folder private encrypted directory is not enabled. Enabling home folde
 |Ubuntu 20|Command line|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Command line||```https://help.ubuntu.com/community/EncryptedHome```|
 
+```https://help.ubuntu.com/community/EncryptedHome```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Command line||```https://help.ubuntu.com/community/EncryptedHome```|
 
+```https://help.ubuntu.com/community/EncryptedHome```
 # Disk encryption disabled
 
 ## Threat
@@ -209,19 +203,13 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 |Ubuntu 20|Command line|admin|```sudo apt install virt-what -y > /dev/null 2>&1 && output=$(sudo virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remediation
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Command line||```https://help.ubuntu.com/community/FullDiskEncryptionHowto```|
 
+```https://help.ubuntu.com/community/FullDiskEncryptionHowto```
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Command line||```https://help.ubuntu.com/community/FullDiskEncryptionHowto```|
 
+```https://help.ubuntu.com/community/FullDiskEncryptionHowto```
 # Potentially compromised email address
 
 ## Threat

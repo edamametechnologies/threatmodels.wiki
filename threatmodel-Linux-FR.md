@@ -154,12 +154,8 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 ## Remédiation
 
-
-```https://doc.ubuntu-fr.org/antivirus```
 ## Retour en arrière
 
-
-```https://doc.ubuntu-fr.org/antivirus```
 # Dossier privé désactivé
 
 ## Menace
@@ -178,18 +174,8 @@ Le dossier privé de votre dossier personnel n'est pas crypté. Activer le crypt
 |Ubuntu 20|Ligne de commande|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
 
 ## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande||```https://help.ubuntu.com/community/EncryptedHome```|
 
 ## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande||```https://help.ubuntu.com/community/EncryptedHome```|
 
 # Cryptage du disque désactivé
 
@@ -209,18 +195,8 @@ Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du
 |Ubuntu 20|Ligne de commande|admin|```sudo apt install virt-what -y > /dev/null 2>&1 && output=$(sudo virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remédiation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande||```https://help.ubuntu.com/community/FullDiskEncryptionHowto```|
 
 ## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande||```https://help.ubuntu.com/community/FullDiskEncryptionHowto```|
 
 # Adresse e-mail potentiellement compromise
 
@@ -248,8 +224,6 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 ## Retour en arrière
 
-
-```https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/```
 # Environement réseau non vérifié ou non sécurisé
 
 ## Menace
@@ -651,12 +625,8 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 ## Remédiation
 
-
-```https://wiki.debian.org/SecureBoot```
 ## Retour en arrière
 
-
-```https://wiki.debian.org/SecureBoot```
 # Politique de mot de passe faible
 
 ## Menace
@@ -676,9 +646,4 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 ## Remédiation
 
-
-```https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html```
 ## Retour en arrière
-
-
-```https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html```
