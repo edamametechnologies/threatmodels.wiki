@@ -436,7 +436,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|fulldisk|```sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate```|
+|macOS 12|Command line|fulldisk|```/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate```|
 
 # File sharing enabled
 

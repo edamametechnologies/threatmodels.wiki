@@ -133,7 +133,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt remove edamame_helper```|
+|Linux 3|Command line|admin|```apt remove edamame_helper```|
 
 # No antivirus enabled
 
@@ -200,7 +200,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Ubuntu 20|Command line|admin|```sudo apt install virt-what -y > /dev/null 2>&1 && output=$(sudo virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Ubuntu 20|Command line|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remediation
 
@@ -294,7 +294,7 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chmod 644 /etc/passwd```|
+|Linux 3|Command line|admin|```chmod 644 /etc/passwd```|
 
 ## Rollback
 
@@ -323,7 +323,7 @@ The recommended permissions for the /etc/shadow file are 600:
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chmod 600 /etc/shadow```|
+|Linux 3|Command line|admin|```chmod 600 /etc/shadow```|
 
 ## Rollback
 
@@ -353,7 +353,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chmod 644 /etc/fstab```|
+|Linux 3|Command line|admin|```chmod 644 /etc/fstab```|
 
 ## Rollback
 
@@ -383,7 +383,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chmod 644 /etc/group```|
+|Linux 3|Command line|admin|```chmod 644 /etc/group```|
 
 ## Rollback
 
@@ -409,7 +409,7 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chown root:root /etc/group```|
+|Linux 3|Command line|admin|```chown root:root /etc/group```|
 
 ## Rollback
 
@@ -435,7 +435,7 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo chown root:shadow /etc/shadow```|
+|Linux 3|Command line|admin|```chown root:shadow /etc/shadow```|
 
 ## Rollback
 
@@ -454,14 +454,14 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 3|Command line|admin|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt update && sudo apt upgrade -y```|
+|Linux 3|Command line|admin|```apt update && apt upgrade -y```|
 
 ## Rollback
 
@@ -480,21 +480,21 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Command line|admin|```ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt install ufw -y > /dev/null 2>&1 && sudo ufw enable```|
+|Linux 3|Command line|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo ufw disable```|
+|Linux 3|Command line|admin|```ufw disable```|
 
 # Remote login enabled
 
@@ -518,14 +518,14 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo systemctl stop ssh && sudo systemctl disable ssh```|
+|Linux 3|Command line|admin|```systemctl stop ssh && systemctl disable ssh```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo systemctl enable ssh && sudo systemctl start ssh```|
+|Linux 3|Command line|admin|```systemctl enable ssh && systemctl start ssh```|
 
 # Remote desktop enabled
 
@@ -549,14 +549,14 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo systemctl stop xrdp && sudo systemctl disable xrdp```|
+|Linux 3|Command line|admin|```systemctl stop xrdp && systemctl disable xrdp```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt install xrdp -y > /dev/null 2>&1 && sudo systemctl start xrdp && sudo systemctl enable xrdp```|
+|Linux 3|Command line|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # File sharing enabled
 
@@ -580,14 +580,14 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo systemctl stop smbd && sudo systemctl disable smbd; sudo systemctl stop nfs-kernel-server && sudo systemctl disable nfs-kernel-server```|
+|Linux 3|Command line|admin|```systemctl stop smbd && systemctl disable smbd; systemctl stop nfs-kernel-server && systemctl disable nfs-kernel-server```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sudo apt install samba -y > /dev/null 2>&1 && sudo systemctl start smbd && sudo systemctl enable smbd; sudo apt install nfs-kernel-server -y > /dev/null 2>&1 && sudo systemctl start nfs-kernel-server && sudo systemctl enable nfs-kernel-server```|
+|Linux 3|Command line|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd; apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Screen saver requires password disabled
 

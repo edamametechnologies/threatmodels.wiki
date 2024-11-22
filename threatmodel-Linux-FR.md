@@ -133,7 +133,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt remove edamame_helper```|
+|Linux 3|Ligne de commande|admin|```apt remove edamame_helper```|
 
 # Pas d'antivirus activé
 
@@ -192,7 +192,7 @@ Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande|admin|```sudo apt install virt-what -y > /dev/null 2>&1 && output=$(sudo virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Ubuntu 20|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remédiation
 
@@ -280,7 +280,7 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chmod 644 /etc/passwd```|
+|Linux 3|Ligne de commande|admin|```chmod 644 /etc/passwd```|
 
 ## Retour en arrière
 
@@ -309,7 +309,7 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chmod 600 /etc/shadow```|
+|Linux 3|Ligne de commande|admin|```chmod 600 /etc/shadow```|
 
 ## Retour en arrière
 
@@ -339,7 +339,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chmod 644 /etc/fstab```|
+|Linux 3|Ligne de commande|admin|```chmod 644 /etc/fstab```|
 
 ## Retour en arrière
 
@@ -369,7 +369,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chmod 644 /etc/group```|
+|Linux 3|Ligne de commande|admin|```chmod 644 /etc/group```|
 
 ## Retour en arrière
 
@@ -395,7 +395,7 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chown root:root /etc/group```|
+|Linux 3|Ligne de commande|admin|```chown root:root /etc/group```|
 
 ## Retour en arrière
 
@@ -421,7 +421,7 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo chown root:shadow /etc/shadow```|
+|Linux 3|Ligne de commande|admin|```chown root:shadow /etc/shadow```|
 
 ## Retour en arrière
 
@@ -440,14 +440,14 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 3|Ligne de commande|admin|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt update && sudo apt upgrade -y```|
+|Linux 3|Ligne de commande|admin|```apt update && apt upgrade -y```|
 
 ## Retour en arrière
 
@@ -466,21 +466,21 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Ligne de commande|admin|```ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt install ufw -y > /dev/null 2>&1 && sudo ufw enable```|
+|Linux 3|Ligne de commande|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo ufw disable```|
+|Linux 3|Ligne de commande|admin|```ufw disable```|
 
 # Accès à distance activé
 
@@ -504,14 +504,14 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo systemctl stop ssh && sudo systemctl disable ssh```|
+|Linux 3|Ligne de commande|admin|```systemctl stop ssh && systemctl disable ssh```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo systemctl enable ssh && sudo systemctl start ssh```|
+|Linux 3|Ligne de commande|admin|```systemctl enable ssh && systemctl start ssh```|
 
 # Bureau à distance activé
 
@@ -535,14 +535,14 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo systemctl stop xrdp && sudo systemctl disable xrdp```|
+|Linux 3|Ligne de commande|admin|```systemctl stop xrdp && systemctl disable xrdp```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt install xrdp -y > /dev/null 2>&1 && sudo systemctl start xrdp && sudo systemctl enable xrdp```|
+|Linux 3|Ligne de commande|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # Partage de fichiers activé
 
@@ -566,14 +566,14 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo systemctl stop smbd && sudo systemctl disable smbd; sudo systemctl stop nfs-kernel-server && sudo systemctl disable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|```systemctl stop smbd && systemctl disable smbd; systemctl stop nfs-kernel-server && systemctl disable nfs-kernel-server```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sudo apt install samba -y > /dev/null 2>&1 && sudo systemctl start smbd && sudo systemctl enable smbd; sudo apt install nfs-kernel-server -y > /dev/null 2>&1 && sudo systemctl start nfs-kernel-server && sudo systemctl enable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd; apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Économiseur d'écran nécessite un mot de passe désactivé
 
