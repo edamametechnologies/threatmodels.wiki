@@ -119,21 +119,21 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```helper_check```|
+|Linux 3|Command line|user|```helper_check```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```https://github.com/edamametechnologies/edamame_helper/releases/download```|
+|Linux 3|Command line|user|```https://github.com/edamametechnologies/edamame_helper/releases/download```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt remove edamame_helper```|
+|Linux 3|Command line|admin|```sudo apt remove edamame_helper```|
 
 # No antivirus enabled
 
@@ -150,7 +150,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
+|Linux 3|Command line|admin|```sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
 
 ## Remediation
 
@@ -225,14 +225,14 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```pwned -i 365```|
+|Linux 3|Command line|user|```pwned -i 365```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line||```digitalidentity_manager```|
+|Linux 3|Command line||```digitalidentity_manager```|
 
 ## Rollback
 
@@ -253,21 +253,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```lanscan```|
+|Linux 3|Command line|user|```lanscan```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line||```network_manager```|
+|Linux 3|Command line||```network_manager```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line||```network_manager```|
+|Linux 3|Command line||```network_manager```|
 
 # File permissions /etc/passwd
 
@@ -287,14 +287,14 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chmod 644 /etc/passwd```|
+|Linux 3|Command line|admin|```sudo chmod 644 /etc/passwd```|
 
 ## Rollback
 
@@ -316,14 +316,14 @@ The recommended permissions for the /etc/shadow file are 600:
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chmod 600 /etc/shadow```|
+|Linux 3|Command line|admin|```sudo chmod 600 /etc/shadow```|
 
 ## Rollback
 
@@ -346,14 +346,14 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chmod 644 /etc/fstab```|
+|Linux 3|Command line|admin|```sudo chmod 644 /etc/fstab```|
 
 ## Rollback
 
@@ -376,14 +376,14 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chmod 644 /etc/group```|
+|Linux 3|Command line|admin|```sudo chmod 644 /etc/group```|
 
 ## Rollback
 
@@ -402,14 +402,14 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chown root:root /etc/group```|
+|Linux 3|Command line|admin|```sudo chown root:root /etc/group```|
 
 ## Rollback
 
@@ -428,14 +428,14 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```ls -l /etc/shadow \| grep 'root shadow' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/shadow \| grep 'root shadow' \| grep -v grep > /dev/null \|\| echo bad_group```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo chown root:shadow /etc/shadow```|
+|Linux 3|Command line|admin|```sudo chown root:shadow /etc/shadow```|
 
 ## Rollback
 
@@ -454,14 +454,14 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 3|Command line|admin|```sudo apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt update && sudo apt upgrade -y```|
+|Linux 3|Command line|admin|```sudo apt update && sudo apt upgrade -y```|
 
 ## Rollback
 
@@ -480,21 +480,21 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Command line|admin|```sudo ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt install ufw -y > /dev/null 2>&1 && sudo ufw enable```|
+|Linux 3|Command line|admin|```sudo apt install ufw -y > /dev/null 2>&1 && sudo ufw enable```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo ufw disable```|
+|Linux 3|Command line|admin|```sudo ufw disable```|
 
 # Remote login enabled
 
@@ -511,21 +511,21 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
+|Linux 3|Command line|admin|```systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo systemctl stop ssh && sudo systemctl disable ssh```|
+|Linux 3|Command line|admin|```sudo systemctl stop ssh && sudo systemctl disable ssh```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo systemctl enable ssh && sudo systemctl start ssh```|
+|Linux 3|Command line|admin|```sudo systemctl enable ssh && sudo systemctl start ssh```|
 
 # Remote desktop enabled
 
@@ -542,21 +542,21 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
+|Linux 3|Command line|user|```systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo systemctl stop xrdp && sudo systemctl disable xrdp```|
+|Linux 3|Command line|admin|```sudo systemctl stop xrdp && sudo systemctl disable xrdp```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt install xrdp -y > /dev/null 2>&1 && sudo systemctl start xrdp && sudo systemctl enable xrdp```|
+|Linux 3|Command line|admin|```sudo apt install xrdp -y > /dev/null 2>&1 && sudo systemctl start xrdp && sudo systemctl enable xrdp```|
 
 # File sharing enabled
 
@@ -573,21 +573,21 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled;  systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Command line|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled;  systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo systemctl stop smbd && sudo systemctl disable smbd; sudo systemctl stop nfs-kernel-server && sudo systemctl disable nfs-kernel-server```|
+|Linux 3|Command line|admin|```sudo systemctl stop smbd && sudo systemctl disable smbd; sudo systemctl stop nfs-kernel-server && sudo systemctl disable nfs-kernel-server```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|admin|```sudo apt install samba -y > /dev/null 2>&1 && sudo systemctl start smbd && sudo systemctl enable smbd; sudo apt install nfs-kernel-server -y > /dev/null 2>&1 && sudo systemctl start nfs-kernel-server && sudo systemctl enable nfs-kernel-server```|
+|Linux 3|Command line|admin|```sudo apt install samba -y > /dev/null 2>&1 && sudo systemctl start smbd && sudo systemctl enable smbd; sudo apt install nfs-kernel-server -y > /dev/null 2>&1 && sudo systemctl start nfs-kernel-server && sudo systemctl enable nfs-kernel-server```|
 
 # Screen saver requires password disabled
 
@@ -604,21 +604,21 @@ When the screen saver is active, we recommend that a password is required to exi
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```gsettings get org.gnome.desktop.screensaver lock-enabled```|
+|Linux 3|Command line|user|```gsettings get org.gnome.desktop.screensaver lock-enabled```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled true```|
+|Linux 3|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled true```|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled false```|
+|Linux 3|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled false```|
 
 # Secure boot disabled
 
@@ -635,7 +635,7 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```mokutil --sb-state \| grep 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Command line|user|```mokutil --sb-state \| grep 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
 
 ## Remediation
 
@@ -660,7 +660,7 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 5|Command line|user|```[ -f /etc/security/pwquality.conf ] && grep -E 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
+|Linux 3|Command line|user|```[ -f /etc/security/pwquality.conf ] && grep -E 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
 
 ## Remediation
 
