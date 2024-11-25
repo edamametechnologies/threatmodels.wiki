@@ -171,7 +171,7 @@ Le dossier privé de votre dossier personnel n'est pas crypté. Activer le crypt
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
+|Linux 3|Ligne de commande|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
 
 ## Remédiation
 
@@ -192,7 +192,7 @@ Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Ubuntu 20|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Linux 3|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remédiation
 
