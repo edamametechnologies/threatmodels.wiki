@@ -172,7 +172,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 **Dimension : network / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_stealth_mode_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Enable Stealth Mode*
 
 Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Cela peut être très mauvais et permettre à quiconque de vérifier votre présence sur un réseau et éventuellement d'attaquer votre ordinateur....
 ## Implémentation
@@ -259,7 +259,7 @@ Votre ordinateur est, ou peut être, administré à distance par un tiers à l'a
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_wake_network_access_disable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Disable Wake on Network Access*
 
 Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre ordinateur lorsque quelque chose tente de s'y connecter. Ce n'est pas quelque chose dont vous avez besoin dans la plupart des cas et cela peut permettre à un malfrat de se connecter à votre ordinateur à tout moment.
 ## Implémentation
@@ -290,7 +290,7 @@ Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre or
 
 **Dimension : applications / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_software_update_app_update_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6, SOC 2,CC-System Development and Maintenance*
+*Tags : CIS Benchmark Level 1,Enable App Store Automatic Update*
 
 Les applications sont constamment mises à jour pour résoudre les problèmes de sécurité potentiels. Il est dans votre intérêt d'obtenir les mises à jour dès que possible grâce aux mises à jour automatiques.
 ## Implémentation
@@ -321,7 +321,7 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 
 **Dimension : network / Sévérité : 2**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_firewall_enable, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Protection*
+*Tags : CIS Benchmark Level 1,Enable Firewall*
 
 Votre pare-feu local est désactivé. C'est bien dans un environnement de confiance mais dangereux si vous vous connectez à des réseaux publics. Vous devriez l'activer par défaut.
 ## Implémentation
@@ -352,7 +352,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_automatic_login_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Logical Access*
+*Tags : CIS Benchmark Level 1,Disable automatic login*
 
 La connexion automatique peut sembler très pratique mais en fait c'est une menace majeure pour la sécurité : elle permet à n'importe qui d'accéder à vos données sans connaître votre mot de passe.
 ## Implémentation
@@ -383,7 +383,7 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Disable Remote Login*
 
 L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
 ## Implémentation
@@ -414,7 +414,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Disable Remote Desktop Sharing*
 
 La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
 ## Implémentation
@@ -445,7 +445,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
+*Tags : CIS Benchmark Level 1,Disable File Sharing*
 
 Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nous vous recommandons fortement de le désactiver. Ce n'est pas si facile à configurer et cela peut exposer vos données à des personnes indésirables.
 ## Implémentation
@@ -476,7 +476,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_rae_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-6.5, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Disable Remote Apple Events*
 
 Les événements à distance sont activés. Bien que cela puisse être intentionnel, nous vous recommandons fortement de les désactiver. C'est inutile pour la plupart des utilisateurs et cela a été une cible d'attaques dans un passé récent.
 ## Implémentation
@@ -532,7 +532,7 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_filevault_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 1,Enable FileVault, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
 Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur les performances en l'activant, nous vous invitons vraiment à le configurer. Sans cela, toute personne accédant physiquement à votre ordinateur peut accéder à vos données.
 ## Implémentation
@@ -563,7 +563,7 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 
 **Dimension : applications / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/os_gatekeeper_enable, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.6, SOC 2,CC-Application Security*
+*Tags : CIS Benchmark Level 1,Enable Gatekeeper*
 
 Votre ordinateur a été configuré pour autoriser l'exécution d'applications non signées. C'est inhabituel et dangereux. Vous devriez désactiver cette option.
 ## Implémentation
@@ -594,7 +594,7 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_install_macos_updates_enforce, CIS Benchmark Level 1,macos_security/sysprefs_software_update_download_enforce, ISO 27001/2,Information Systems Acquisition, Development, and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Maintenance*
+*Tags : CIS Benchmark Level 1,Enable Software Update Automatic Download*
 
 Les mises à jour du système sont manuelles. Vous devriez vraiment activer les mises à jour automatiques du système pour obtenir les derniers correctifs de sécurité pour votre ordinateur.
 ## Implémentation
@@ -625,7 +625,7 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 
 **Dimension : credentials / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_screensaver_ask_for_password_delay_enforce, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.8, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Set inactivity interval, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Access Control*
 
 Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. Il le laisse ouvert à l'accès physique par n'importe qui. C'est très dangereux !
 ## Implémentation
@@ -656,7 +656,7 @@ Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. I
 
 **Dimension : applications / Sévérité : 4**
 
-*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : ISO 27001/2,A.12.2.1-Malware Controls, SOC 2,CC6.8-Malware Protection*
 
 Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender...). Nous vous recommandons d'en activer un.
 ## Implémentation
@@ -681,7 +681,7 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,macos_security/os_sip_enable, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.1, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure System Integrity Protection is enabled*
 
 La Protection de l'Intégrité du Système est une capacité clé de macOS qui empêche tous logiciels de modifier les fichiers et les composants du système. Dans une certaine mesure, c'est un antivirus 'assez bon' pour votre Mac. Le désactiver est... inhabituel et dangereux. Il devrait être activé par défaut sur votre Mac. Ce contenu vous expliquera comment l'activer à nouveau. Soyez courageux... c'est un peu difficile à réaliser !
 ## Implémentation
@@ -706,7 +706,7 @@ La Protection de l'Intégrité du Système est une capacité clé de macOS qui e
 
 **Dimension : system services / Sévérité : 2**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_guest_account_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.6, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Disable Guest account*
 
 Le compte invité est activé. C'est généralement bien, mais il n'est pas si facile de limiter l'accès à vos données. Vous devriez le désactiver.
 ## Implémentation
@@ -737,7 +737,7 @@ Le compte invité est activé. C'est généralement bien, mais il n'est pas si f
 
 **Dimension : system integrity / Sévérité : 3**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-2.3, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Disable root account*
 
 Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci est inhabituel et doit être désactivé immédiatement.
 ## Implémentation
@@ -762,7 +762,7 @@ Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci e
 
 **Dimension : system integrity / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,macos_security/sysprefs_system_wide_preferences_configure, ISO 27001/2,Access Control, PCI-DSS,Requirement-2.2, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Enable system wide preferences*
 
 Les paramètres de votre système informatique peuvent être modifiés par tous les utilisateurs. Vous devriez le restreindre.
 ## Implémentation
@@ -793,7 +793,7 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 
 **Dimension : credentials / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
@@ -821,7 +821,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
@@ -852,7 +852,7 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 **Dimension : system integrity / Sévérité : 2**
 
-*Tags : ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.2, SOC 2,CC-System Maintenance*
+*Tags : CIS Benchmark Level 1,Enable Software Update*
 
 Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
@@ -879,8 +879,6 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 
 **Dimension : applications / Sévérité : 3**
-
-*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
 
 Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version garantit que vous disposez des dernières fonctionnalités de sécurité et des améliorations de performance.
 ## Implémentation

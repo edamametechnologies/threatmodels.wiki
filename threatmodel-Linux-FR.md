@@ -142,7 +142,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 **Dimension : applications / Sévérité : 4**
 
-*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : ISO 27001/2,A.12.2.1-Malware Controls, SOC 2,CC6.8-Malware Protection*
 
 Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'en activer un.
 ## Implémentation
@@ -163,7 +163,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,ubuntu_security/home_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 2,Configure /home partition encryption*
 
 Le dossier privé de votre dossier personnel n'est pas crypté. Activer le cryptage du dossier personnel aide à protéger vos données personnelles contre tout accès non autorisé.
 ## Implémentation
@@ -184,7 +184,7 @@ Le dossier privé de votre dossier personnel n'est pas crypté. Activer le crypt
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,ubuntu_security/disk_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 2,Configure Disk Encryption, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
 Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du disque aide à protéger vos données contre tout accès non autorisé.
 ## Implémentation
@@ -205,7 +205,7 @@ Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du
 
 **Dimension : credentials / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
@@ -231,7 +231,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
@@ -262,7 +262,7 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Password File Permissions*
 
 Le fichier `/etc/passwd` dans les systèmes Unix et Linux contient des informations sur les comptes utilisateurs. Les permissions recommandées pour ce fichier sont `644`. Cela signifie que :
 - Le propriétaire (généralement `root`) a les permissions de lecture et d'écriture (6).
@@ -291,7 +291,7 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Shadow File Permissions*
 
 Le fichier `/etc/shadow` dans les systèmes Unix et Linux stocke les données de mot de passe cryptées pour chaque utilisateur et a des permissions plus strictes que `/etc/passwd`. Cela est dû au fait que `/etc/shadow` contient des données sensibles.
 Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
@@ -319,8 +319,6 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 
 **Dimension : system integrity / Sévérité : 5**
-
-*Tags : CIS Benchmark Level 1,Filesystem Configuration, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-2, SOC 2,CC-Configuration Management*
 
 Le fichier `/etc/fstab` dans les systèmes Unix et Linux fournit une table des systèmes de fichiers qui doivent être montés automatiquement au démarrage du système. Ce fichier contient des informations importantes telles que les systèmes de fichiers à monter, où les monter et quelles options utiliser.
 Compte tenu de son importance, les permissions recommandées pour le fichier `/etc/fstab` sont `644` :
@@ -350,7 +348,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,User and Group Settings, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Verify Group File Permissions*
 
 Le fichier `/etc/group` dans les systèmes Unix et Linux stocke les informations ou les données des groupes. Il contient une liste de tous les groupes sur le système, ainsi que les utilisateurs associés à chaque groupe.
 Compte tenu de son importance, les permissions recommandées pour le fichier `/etc/group` sont `644` :
@@ -380,7 +378,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-2, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Group File Ownership*
 
 Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l'intégrité et la confidentialité des informations du groupe stockées à l'intérieur. Une appartenance au groupe incorrecte pourrait conduire à un accès ou une modification non autorisés de ce fichier sensible, compromettant la sécurité du système.
 ## Implémentation
@@ -406,7 +404,7 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Shadow File Group Ownership*
 
 Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe spécifique de sécurité ou système. Ce fichier contient des informations sensibles sur l'utilisateur, telles que des mots de passe cryptés. Une appartenance au groupe incorrecte pourrait conduire à un accès non autorisé ou une manipulation potentielle de ce fichier critique, compromettant la sécurité du système et la confidentialité de l'utilisateur.
 ## Implémentation
@@ -432,7 +430,7 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 **Dimension : system integrity / Sévérité : 2**
 
-*Tags : ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.2, SOC 2,CC-System Maintenance*
+*Tags : CIS Benchmark Level 1,Ensure package manager repositories are configured*
 
 Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
@@ -458,7 +456,7 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 **Dimension : network / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,Firewall Configuration, ISO 27001/2,Network Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure UFW is installed*
 
 Votre pare-feu local est désactivé. C'est bien dans un environnement de confiance mais dangereux si vous vous connectez à des réseaux publics. Vous devriez l'activer par défaut.
 ## Implémentation
@@ -489,7 +487,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure SSH Server is configured with appropriate ciphers*
 
 L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
 ## Implémentation
@@ -520,7 +518,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure remote administration tools are not installed*
 
 La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf si vous êtes un professionnel de l'informatique. Ceci est inhabituel et dangereux pour la plupart des utilisateurs.
 ## Implémentation
@@ -551,7 +549,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
+*Tags : CIS Benchmark Level 1,Ensure NFS and RPC are not enabled*
 
 Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nous vous recommandons fortement de le désactiver. Ce n'est pas si facile à configurer et cela peut exposer vos données à des personnes indésirables.
 ## Implémentation
@@ -582,7 +580,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 **Dimension : credentials / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_screensaver_password_enable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Logical Access*
+*Tags : CIS Benchmark Level 1,Lock inactive user accounts, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Logical Access*
 
 Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe soit requis pour en sortir. Sinon, n'importe qui pourrait accéder à votre ordinateur pendant votre absence.
 ## Implémentation
@@ -613,7 +611,7 @@ Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe 
 
 **Dimension : system services / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,linux_security/secure_boot_enable, ISO 27001/2,System and Information Integrity, PCI-DSS,Requirement-10, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 2,Ensure Secure Boot is enabled*
 
 Le Secure Boot est une norme de sécurité développée pour garantir qu'un appareil démarre uniquement avec des logiciels de confiance par le fabricant d'équipements d'origine (OEM). Activer Secure Boot aide à protéger contre les attaques de démarrage.
 ## Implémentation
@@ -634,7 +632,7 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/password_policy, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Configure Password Policy Requirements*
 
 L'application d'une politique de mot de passe robuste est essentielle pour se protéger contre les accès non autorisés. Assurez-vous que le système dispose d'une politique de mot de passe solide.
 ## Implémentation

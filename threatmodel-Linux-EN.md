@@ -142,7 +142,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 **Dimension : applications / Severity : 4**
 
-*Tags : ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : ISO 27001/2,A.12.2.1-Malware Controls, SOC 2,CC6.8-Malware Protection*
 
 You don't have any antivirus enabled (Sentinel One...). We recommend you to enable one.
 ## Implementation
@@ -167,7 +167,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,ubuntu_security/home_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 2,Configure /home partition encryption*
 
 Your home folder private encrypted directory is not enabled. Enabling home folder encryption helps protect your personal data from unauthorized access.
 ## Implementation
@@ -192,7 +192,7 @@ Your home folder private encrypted directory is not enabled. Enabling home folde
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,ubuntu_security/disk_encryption_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 2,Configure Disk Encryption, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
 Your main disk and swap are not encrypted. Enabling disk encryption helps protect your data from unauthorized access.
 ## Implementation
@@ -217,7 +217,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 **Dimension : credentials / Severity : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Check if your email address might have recently appeared in a data breach.
 ## Implementation
@@ -245,7 +245,7 @@ Check if your email address might have recently appeared in a data breach.
 
 **Dimension : network / Severity : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 The network you are connected to is not a known one or it contains unsafe devices. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
 ## Implementation
@@ -276,7 +276,7 @@ The network you are connected to is not a known one or it contains unsafe device
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Communications Security, PCI-DSS,Requirement-1, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Password File Permissions*
 
 The /etc/passwd file in Unix and Linux systems contains user account information. The recommended permissions for this file are 644. This means:
 The owner (usually root) has read and write permissions (6).
@@ -305,7 +305,7 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,File Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Shadow File Permissions*
 
 The /etc/shadow file in Unix and Linux systems stores encrypted password data for each user and has stricter permissions than /etc/passwd. This is because /etc/shadow contains sensitive data.
 The recommended permissions for the /etc/shadow file are 600:
@@ -333,8 +333,6 @@ The recommended permissions for the /etc/shadow file are 600:
 
 
 **Dimension : system integrity / Severity : 5**
-
-*Tags : CIS Benchmark Level 1,Filesystem Configuration, ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-2, SOC 2,CC-Configuration Management*
 
 The `/etc/fstab` file in Unix and Linux systems provides a table of filesystems that should be mounted automatically at system startup. This file contains important information like what filesystems to mount, where to mount them, and what options to use.
 Given its significance, the recommended permissions for the `/etc/fstab` file are `644`:
@@ -364,7 +362,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,User and Group Settings, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Verify Group File Permissions*
 
 The `/etc/group` file in Unix and Linux systems stores group information or data. It contains a list of all the groups on the system, along with each group's associated users.
 Given its importance, the recommended permissions for the `/etc/group` file are `644`:
@@ -394,7 +392,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-2, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Group File Ownership*
 
 The `/etc/group` file should be owned by the root group to maintain the integrity and confidentiality of group information stored within. Incorrect group ownership could lead to unauthorized access or modification of this sensitive file, compromising system security.
 ## Implementation
@@ -420,7 +418,7 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,File Ownership and Permissions, ISO 27001/2,Access Control, PCI-DSS,Requirement-7, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 1,Verify Shadow File Group Ownership*
 
 The `/etc/shadow` file should be owned by the root group or a specific security or system group. This file contains sensitive user information such as encrypted passwords. Incorrect group ownership could lead to unauthorized access or potential manipulation of this critical file, compromising system security and user confidentiality.
 ## Implementation
@@ -446,7 +444,7 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 **Dimension : system integrity / Severity : 2**
 
-*Tags : ISO 27001/2,System Acquisition, Development and Maintenance, PCI-DSS,Requirement-6.2, SOC 2,CC-System Maintenance*
+*Tags : CIS Benchmark Level 1,Ensure package manager repositories are configured*
 
 Your operating system is not up to date, please proceed to upgrade to get the latest security patches.
 ## Implementation
@@ -472,7 +470,7 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 **Dimension : network / Severity : 3**
 
-*Tags : CIS Benchmark Level 1,Firewall Configuration, ISO 27001/2,Network Security, PCI-DSS,Requirement-1, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure UFW is installed*
 
 Your local firewall is disabled. This is fine in a trusted environment but dangerous if you happened to connect to public networks. You should turn it on by default.
 ## Implementation
@@ -503,7 +501,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_ssh_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure SSH Server is configured with appropriate ciphers*
 
 Remote login is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
@@ -534,7 +532,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_remote_management_disable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure remote administration tools are not installed*
 
 Remote desktop is enabled. This is not necessary unless your are an IT professional. This is unusual and dangerous for most users.
 ## Implementation
@@ -565,7 +563,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_smbd_disable, ISO 27001/2,Information Security Policies, PCI-DSS,Requirement-9, SOC 2,CC-System Services*
+*Tags : CIS Benchmark Level 1,Ensure NFS and RPC are not enabled*
 
 File sharing is enabled. While this could be intentional we strongly recommend to turn it off. It's not that easy to configure and can expose your data to unwanted people.
 ## Implementation
@@ -596,7 +594,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 **Dimension : credentials / Severity : 3**
 
-*Tags : CIS Benchmark Level 1,linux_security/sysprefs_screensaver_password_enable, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Logical Access*
+*Tags : CIS Benchmark Level 1,Lock inactive user accounts, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Logical Access*
 
 When the screen saver is active, we recommend that a password is required to exit it. Otherwise anyone could access your computer while you are away.
 ## Implementation
@@ -627,7 +625,7 @@ When the screen saver is active, we recommend that a password is required to exi
 
 **Dimension : system services / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,linux_security/secure_boot_enable, ISO 27001/2,System and Information Integrity, PCI-DSS,Requirement-10, SOC 2,CC-System Operations*
+*Tags : CIS Benchmark Level 2,Ensure Secure Boot is enabled*
 
 Secure Boot is a security standard developed to ensure that a device boots using only software that is trusted by the Original Equipment Manufacturer (OEM). Enabling Secure Boot helps protect against bootloader attacks.
 ## Implementation
@@ -652,7 +650,7 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,linux_security/password_policy, ISO 27001/2,Access Control, PCI-DSS,Requirement-8, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Configure Password Policy Requirements*
 
 Enforcing a strong password policy is essential to protect against unauthorized access. Ensure that the system has a robust password policy implemented.
 ## Implementation

@@ -154,7 +154,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Logical Access Controls*
+*Tags : CIS Benchmark Level 1,Interactive logon: Number of previous logons to cache*
 
 Les identifiants de connexion mis en cache représentent un risque pour la sécurité car ils peuvent être utilisés par des pirates pour accéder à votre système. Ils sont stockés sur votre système et peuvent être récupérés par des pirates qui accèdent à votre ordinateur ou à votre réseau. Nous vous recommandons de désactiver les identifiants de connexion mis en cache afin de renforcer la sécurité de votre système.
 ## Implémentation
@@ -185,7 +185,7 @@ Les identifiants de connexion mis en cache représentent un risque pour la sécu
 
 **Dimension : applications / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : CIS Benchmark Level 1,Configure Microsoft Defender Antivirus, ISO 27001/2,A.12.2.1-Malware Controls, SOC 2,CC6.8-Malware Protection*
 
 Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous vous recommandons d'en activer un.
 ## Implémentation
@@ -216,7 +216,7 @@ Vous n'avez pas d'antivirus installé (Windows Defender, Sentinel One...). Nous 
 
 **Dimension : system services / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,windows_security/bitlocker_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 1,Configure BitLocker Drive Encryption, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
 Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur les performances en l'activant, nous vous invitons vraiment à le configurer. Sans cela, toute personne accédant physiquement à votre ordinateur peut accéder à vos données.
 ## Implémentation
@@ -241,7 +241,7 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 2,Section: 1.1.1, ISO 27001/2,Control: A.9.4.4, PCI-DSS,Requirement-7.1, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,User Account Control: Admin Approval Mode*
 
 Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité dans Windows qui aide à prévenir les modifications non autorisées sur votre ordinateur. Si UAC est désactivé, il est plus facile pour les logiciels malveillants de faire des changements sur votre système sans votre connaissance. Vous devez activer UAC pour protéger votre système contre de telles attaques.
 ## Implémentation
@@ -272,7 +272,7 @@ Le Contrôle de compte d'utilisateur (UAC) est une fonctionnalité de sécurité
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 2,Section: 2.3.1.1, ISO 27001/2,Control: A.9.3.1, PCI-DSS,Requirement-8.1.5, SOC 2,CC-User Authentication*
+*Tags : CIS Benchmark Level 1,Disable Automatic Logon*
 
 La connexion automatique permet au système de connecter automatiquement un utilisateur après le démarrage. Cela peut être un risque pour la sécurité si le système n'est pas physiquement sécurisé car n'importe qui peut accéder au système sans fournir de credentials. Il est recommandé de désactiver la connexion automatique.
 ## Implémentation
@@ -303,7 +303,7 @@ La connexion automatique permet au système de connecter automatiquement un util
 
 **Dimension : credentials / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
@@ -331,7 +331,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
@@ -362,7 +362,7 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 9.1.2, ISO 27001/2,Control: A.12.2.1, PCI-DSS,Requirement-2.2.2, SOC 2,CC-Malicious Code Prevention*
+*Tags : CIS Benchmark Level 1,Disable Windows Script Host*
 
 Windows Script Host est un environnement de script Windows intégré qui permet l'exécution de VBScript, JScript et d'autres langages de script. Le désactiver peut aider à atténuer certains types d'attaques de logiciels malveillants.
 ## Implémentation
@@ -393,7 +393,7 @@ Windows Script Host est un environnement de script Windows intégré qui permet 
 
 **Dimension : network / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 8.1.1, ISO 27001/2,Control: A.13.7.1, PCI-DSS,Requirement-2.3, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure Remote Desktop Protocol is Configured*
 
 RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateur Windows à partir d'un autre emplacement. Bien que cela puisse être pratique, cela présente également un risque de sécurité important s'il est laissé activé et non protégé. Un attaquant pourrait potentiellement accéder à votre ordinateur et compromettre vos données sensibles ou même prendre le contrôle de votre système.
 ## Implémentation
@@ -424,7 +424,7 @@ RDP permet aux utilisateurs d'accéder à distance et de contrôler un ordinateu
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 2.3.1, ISO 27001/2,Control: A.12.6.1, PCI-DSS,Requirement-6.1, SOC 2,CC-System Monitoring*
+*Tags : CIS Benchmark Level 1,Configure Automatic Updates*
 
 La désactivation de la mise à jour de Windows empêche l'installation des correctifs et des mises à jour de sécurité critiques sur votre système, laissant votre système vulnérable aux exploits et menaces connus. Il est fortement recommandé d'activer la mise à jour de Windows pour garantir que votre système est à jour avec les derniers correctifs de sécurité.
 ## Implémentation
@@ -455,7 +455,7 @@ La désactivation de la mise à jour de Windows empêche l'installation des corr
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.2, ISO 27001/2,Control: A.9.2.1, PCI-DSS,Requirement-8.1.6, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,Ensure Guest account status is disabled*
 
 Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisateurs d'accéder au système avec des privilèges limités. Il est recommandé de désactiver ce compte pour empêcher tout accès non autorisé à votre système et à vos données.
 ## Implémentation
@@ -486,7 +486,7 @@ Le compte Invité est un compte par défaut dans Windows, qui permet aux utilisa
 
 **Dimension : credentials / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.1, ISO 27001/2,Control: A.9.4.2, PCI-DSS,Requirement-2.3, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,Built-in Administrator account status*
 
 Le compte administrateur intégré est un compte puissant qui a un accès complet au système. Avoir ce compte activé représente un risque de sécurité car c'est une cible courante pour les attaquants. Il devrait être désactivé sauf s'il est absolument nécessaire de l'activer.
 ## Implémentation
@@ -517,7 +517,7 @@ Le compte administrateur intégré est un compte puissant qui a un accès comple
 
 **Dimension : network / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 9.3.1, ISO 27001/2,Control: A.13.1.1, PCI-DSS,Requirement-1.4, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure Windows Firewall is Enabled*
 
 Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à protéger votre ordinateur contre les accès non autorisés. Lorsqu'il est désactivé, votre ordinateur est vulnérable aux attaques en provenance du réseau. Nous vous recommandons de l'activer.
 ## Implémentation
@@ -548,7 +548,7 @@ Le pare-feu Windows est une fonctionnalité intégrée de Windows qui aide à pr
 
 **Dimension : system services / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,Section: 2.2.4, ISO 27001/2,Control: A.9.4.1, PCI-DSS,Requirement-2.2, SOC 2,CC-System Configuration and Maintenance*
+*Tags : CIS Benchmark Level 1,Ensure Remote Registry Service is disabled*
 
 Le Service Registre Distant permet l'accès distant au Registre de Windows. Cela peut être un risque de sécurité si cela n'est pas correctement sécurisé.
 ## Implémentation
@@ -579,7 +579,7 @@ Le Service Registre Distant permet l'accès distant au Registre de Windows. Cela
 
 **Dimension : credentials / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 2.3.11.9, ISO 27001/2,Control: A.9.2.3, PCI-DSS,Requirement-8.2.1, SOC 2,CC-User Authentication*
+*Tags : CIS Benchmark Level 1,Network security: LAN Manager authentication level*
 
 Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et peu sûrs. Ils doivent être désactivés pour prévenir les menaces potentielles à la sécurité. Le fait de laisser ces protocoles activés peut permettre à des attaquants de déchiffrer des mots de passe et d'obtenir un accès non autorisé à des informations sensibles.
 ## Implémentation
@@ -610,7 +610,7 @@ Les protocoles LM et NTLMv1 sont des protocoles d'authentification obsolètes et
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 2.2.39, ISO 27001/2,Control: A.12.1.2, PCI-DSS,Requirement-6.2, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure LSASS is configured to run as a Protected Process*
 
 Lsass.exe est un processus système essentiel qui gère l'authentification de l'utilisateur. Il contient des informations sensibles telles que des mots de passe et des jetons de sécurité. Si ce processus est compromis, cela peut entraîner une violation de sécurité. L'activation de la protection du processus Lsass.exe aide à prévenir les attaques contre ce processus. Ce contenu vous montrera comment activer la protection du processus Lsass.exe.
 ## Implémentation
@@ -641,7 +641,7 @@ Lsass.exe est un processus système essentiel qui gère l'authentification de l'
 
 **Dimension : system integrity / Sévérité : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
+*Tags : CIS Benchmark Level 1,Ensure PowerShell Execution Policy is set to RemoteSigned*
 
 PowerShell est un outil en ligne de commande puissant intégré à Windows, souvent utilisé par des attaquants pour effectuer des activités malveillantes. La stratégie d'exécution détermine les scripts autorisés à s'exécuter sur un système Windows. Si la stratégie d'exécution est pas définie sur Unrestricted, cela pourrait permettre à un attaquant d'exécuter des scripts malveillants sur votre système.
 ## Implémentation
@@ -672,8 +672,6 @@ PowerShell est un outil en ligne de commande puissant intégré à Windows, souv
 
 **Dimension : applications / Sévérité : 3**
 
-*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
-
 Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version garantit que vous disposez des dernières fonctionnalités de sécurité et des améliorations de performance.
 ## Implémentation
   
@@ -697,7 +695,7 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 
 **Dimension : network / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1,windows_security/smb1_protocol_disabled*
+*Tags : CIS Benchmark Level 1,Ensure SMBv1 protocol is disabled*
 
 Le protocole SMBv1 est activé sur votre système. Ce protocole est obsolète et présente des vulnérabilités connues qui peuvent permettre aux attaquants de prendre le contrôle de votre système. Il devrait être désactivé pour améliorer la sécurité de votre système.
 ## Implémentation
@@ -785,6 +783,8 @@ Windows Hello, une fonctionnalité de sécurité essentielle, n'est pas disponib
 
 
 **Dimension : system integrity / Sévérité : 4**
+
+*Tags : CIS Benchmark Level 1,Machine inactivity limit, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Logical Access*
 
 Les paramètres de verrouillage de l'économiseur d'écran ne sont pas correctement configurés. Assurer un économiseur d'écran sécurisé et actif avec un délai raisonnable améliore la sécurité physique de votre système.
 ## Implémentation

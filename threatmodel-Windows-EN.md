@@ -154,7 +154,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Logical Access Controls*
+*Tags : CIS Benchmark Level 1,Interactive logon: Number of previous logons to cache*
 
 Cached logon credentials are a security risk as they can be used by attackers to gain access to your system. They are stored on your system and can be retrieved by attackers who gain access to your computer or network. We recommend disabling cached logon credentials to increase the security of your system.
 ## Implementation
@@ -185,7 +185,7 @@ Cached logon credentials are a security risk as they can be used by attackers to
 
 **Dimension : applications / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,Security Configuration Benchmarks, ISO 27001/2,Malware Protection, PCI-DSS,Requirement-5, SOC 2,CC-Malware Protection*
+*Tags : CIS Benchmark Level 1,Configure Microsoft Defender Antivirus, ISO 27001/2,A.12.2.1-Malware Controls, SOC 2,CC6.8-Malware Protection*
 
 You don't have any antivirus installed (Windows Defender, Sentinel One...). We recommend you to enable one.
 ## Implementation
@@ -216,7 +216,7 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 
 **Dimension : system services / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,windows_security/bitlocker_enforce, ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-3.4, SOC 2,CC-Data Protection*
+*Tags : CIS Benchmark Level 1,Configure BitLocker Drive Encryption, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
 Your main storage is not encrypted. While there is a little performance impact by enabling it, we really urge you to set it up. Without that anyone physically accessing your computer can access your data.
 ## Implementation
@@ -241,7 +241,7 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 2,Section: 1.1.1, ISO 27001/2,Control: A.9.4.4, PCI-DSS,Requirement-7.1, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,User Account Control: Admin Approval Mode*
 
 User Account Control (UAC) is a security feature in Windows that helps prevent unauthorized changes to your computer. If UAC is disabled, it's easier for malware to make changes to your system without your knowledge. You should enable UAC to protect your system from such attacks.
 ## Implementation
@@ -272,7 +272,7 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : CIS Benchmark Level 2,Section: 2.3.1.1, ISO 27001/2,Control: A.9.3.1, PCI-DSS,Requirement-8.1.5, SOC 2,CC-User Authentication*
+*Tags : CIS Benchmark Level 1,Disable Automatic Logon*
 
 Automatic logon allows the system to automatically log on a user after booting up. This can be a security risk if the system is not physically secured as anyone can access the system without providing any credentials. It is recommended to disable automatic logon.
 ## Implementation
@@ -303,7 +303,7 @@ Automatic logon allows the system to automatically log on a user after booting u
 
 **Dimension : credentials / Severity : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Check if your email address might have recently appeared in a data breach.
 ## Implementation
@@ -331,7 +331,7 @@ Check if your email address might have recently appeared in a data breach.
 
 **Dimension : network / Severity : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 The network you are connected to is not a known one or it contains unsafe devices. If you are allowed to scan this network, go to the network tab and verify the presence of potentially dangerous devices.
 ## Implementation
@@ -362,7 +362,7 @@ The network you are connected to is not a known one or it contains unsafe device
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 9.1.2, ISO 27001/2,Control: A.12.2.1, PCI-DSS,Requirement-2.2.2, SOC 2,CC-Malicious Code Prevention*
+*Tags : CIS Benchmark Level 1,Disable Windows Script Host*
 
 Windows Script Host is a built-in Windows scripting environment that allows running of VBScript, JScript, and other scripting languages. Disabling it can help mitigate some types of malware attacks.
 ## Implementation
@@ -393,7 +393,7 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 
 **Dimension : network / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 8.1.1, ISO 27001/2,Control: A.13.7.1, PCI-DSS,Requirement-2.3, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure Remote Desktop Protocol is Configured*
 
 RDP allows users to remotely access and control a Windows computer from another location. While this can be convenient, it also presents a significant security risk if left enabled and unprotected. An attacker could potentially gain access to your computer and compromise your sensitive data or even take control of your system.
 ## Implementation
@@ -424,7 +424,7 @@ RDP allows users to remotely access and control a Windows computer from another 
 
 **Dimension : system integrity / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 2.3.1, ISO 27001/2,Control: A.12.6.1, PCI-DSS,Requirement-6.1, SOC 2,CC-System Monitoring*
+*Tags : CIS Benchmark Level 1,Configure Automatic Updates*
 
 Disabling Windows Update prevents critical security patches and updates from being installed on your system, leaving your system vulnerable to known exploits and threats. It is highly recommended that you enable Windows Update to ensure your system is up to date with the latest security patches.
 ## Implementation
@@ -455,7 +455,7 @@ Disabling Windows Update prevents critical security patches and updates from bei
 
 **Dimension : credentials / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.2, ISO 27001/2,Control: A.9.2.1, PCI-DSS,Requirement-8.1.6, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,Ensure Guest account status is disabled*
 
 The Guest account is a default account in Windows, which allows users to access the system with limited privileges. It's recommended to disable this account to prevent unauthorized access to your system and data.
 ## Implementation
@@ -486,7 +486,7 @@ The Guest account is a default account in Windows, which allows users to access 
 
 **Dimension : credentials / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.1, ISO 27001/2,Control: A.9.4.2, PCI-DSS,Requirement-2.3, SOC 2,CC-User Access*
+*Tags : CIS Benchmark Level 1,Built-in Administrator account status*
 
 The Built-in Administrator account is a powerful account that has full access to the system. Having this account enabled is a security risk as it is a common target for attackers. It should be disabled unless it is absolutely necessary to enable it.
 ## Implementation
@@ -517,7 +517,7 @@ The Built-in Administrator account is a powerful account that has full access to
 
 **Dimension : network / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 9.3.1, ISO 27001/2,Control: A.13.1.1, PCI-DSS,Requirement-1.4, SOC 2,CC-Network Security*
+*Tags : CIS Benchmark Level 1,Ensure Windows Firewall is Enabled*
 
 Windows Firewall is a built-in feature of Windows that helps to protect your computer from unauthorized access. When it's disabled, your computer is vulnerable to attacks from the network. We recommend that you enable it.
 ## Implementation
@@ -548,7 +548,7 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 
 **Dimension : system services / Severity : 3**
 
-*Tags : CIS Benchmark Level 1,Section: 2.2.4, ISO 27001/2,Control: A.9.4.1, PCI-DSS,Requirement-2.2, SOC 2,CC-System Configuration and Maintenance*
+*Tags : CIS Benchmark Level 1,Ensure Remote Registry Service is disabled*
 
 The Remote Registry Service allows remote access to the Windows Registry. This can be a security risk if not properly secured.
 ## Implementation
@@ -579,7 +579,7 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 
 **Dimension : credentials / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,Section: 2.3.11.9, ISO 27001/2,Control: A.9.2.3, PCI-DSS,Requirement-8.2.1, SOC 2,CC-User Authentication*
+*Tags : CIS Benchmark Level 1,Network security: LAN Manager authentication level*
 
 The LM and NTLMv1 protocols are outdated and insecure authentication protocols. They should be disabled to prevent potential security threats. Leaving these protocols enabled can allow attackers to potentially crack passwords and gain unauthorized access to sensitive information.
 ## Implementation
@@ -610,7 +610,7 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 2.2.39, ISO 27001/2,Control: A.12.1.2, PCI-DSS,Requirement-6.2, SOC 2,CC-System Integrity*
+*Tags : CIS Benchmark Level 1,Ensure LSASS is configured to run as a Protected Process*
 
 Lsass.exe is a critical system process that handles user authentication. It contains sensitive information such as passwords and security tokens. If this process is compromised, it could lead to a security breach. Enabling Lsass.exe process protection helps prevent attacks against this process. This content will show you how to enable Lsass.exe process protection.
 ## Implementation
@@ -641,7 +641,7 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 
 **Dimension : system integrity / Severity : 4**
 
-*Tags : CIS Benchmark Level 1,Section: 1.1.3, ISO 27001/2,Control: A.12.4.2, PCI-DSS,Requirement-2.2.4, SOC 2,CC-System Hardening*
+*Tags : CIS Benchmark Level 1,Ensure PowerShell Execution Policy is set to RemoteSigned*
 
 PowerShell is a powerful command-line tool that is built into Windows, and is often used by attackers to carry out malicious activities. The execution policy determines which scripts are allowed to run on a Windows system. If the execution policy is set to Unrestricted, it could allow an attacker to run malicious scripts on your system.
 ## Implementation
@@ -672,8 +672,6 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 
 **Dimension : applications / Severity : 3**
 
-*Tags : ISO 27001/2,Application Security, PCI-DSS,Requirement-6, SOC 2,CC-System Operations*
-
 Your Google Chrome browser is not up to date. Running the latest version ensures you have the latest security features and performance improvements.
 ## Implementation
   
@@ -697,7 +695,7 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 **Dimension : network / Severity : 5**
 
-*Tags : CIS Benchmark Level 1,windows_security/smb1_protocol_disabled*
+*Tags : CIS Benchmark Level 1,Ensure SMBv1 protocol is disabled*
 
 The SMBv1 protocol is enabled on your system. This protocol is outdated and has known vulnerabilities that can allow attackers to take over your system. It should be disabled to improve your system's security.
 ## Implementation
@@ -785,6 +783,8 @@ Windows Hello, a crucial security feature, is not available on your system. Enab
 
 
 **Dimension : system integrity / Severity : 4**
+
+*Tags : CIS Benchmark Level 1,Machine inactivity limit, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Logical Access*
 
 The screensaver lock settings are not properly configured. Ensuring a secure and active screensaver with a reasonable timeout enhances the physical security of your system.
 ## Implementation

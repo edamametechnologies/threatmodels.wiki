@@ -93,7 +93,7 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 **Dimension : credentials / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Maximum screen lock timeout, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Access Control*
 
 Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il le laisse ouvert à l'accès physique par n'importe qui. C'est très dangereux !
 ## Implémentation
@@ -118,7 +118,7 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, ISO 27001/2,Mobile Device Policy, PCI-DSS,Requirement-5.1, SOC 2,CC-Mobile Device Management*
+*Tags : CIS Benchmark Level 1,Ensure device is not rooted*
 
 Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur malveillant l'a fait pour accéder à vos données personnelles. C'est très dangereux ! Vous devez restaurer votre appareil aux paramètres d'usine.
 ## Implémentation
@@ -143,7 +143,7 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
@@ -171,7 +171,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
@@ -225,7 +225,7 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 
 **Dimension : system integrity / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1, ISO 27001/2,System Update Policy, PCI-DSS,Requirement-6.2, SOC 2,CC-System Updates*
+*Tags : CIS Benchmark Level 1,System is up to date*
 
 Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
@@ -250,7 +250,7 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Ensure minimum password length*
 
 La force de votre mot de passe est insuffisante. Assurez-vous d'utiliser au moins un code PIN à 6 chiffres pour une meilleure sécurité.
 ## Implémentation
@@ -275,8 +275,6 @@ La force de votre mot de passe est insuffisante. Assurez-vous d'utiliser au moin
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
-
 L'authentification biométrique de votre appareil est désactivée. Activer l'authentification biométrique peut améliorer considérablement la sécurité de votre appareil.
 ## Implémentation
   
@@ -300,7 +298,7 @@ L'authentification biométrique de votre appareil est désactivée. Activer l'au
 
 **Dimension : applications / Sévérité : 4**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Enable Google Play Protect*
 
 Google Play Protect est désactivé sur votre appareil. Activez Play Protect pour améliorer la sécurité contre les applications nuisibles.
 ## Implémentation
@@ -325,7 +323,7 @@ Google Play Protect est désactivé sur votre appareil. Activez Play Protect pou
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : ISO 27001/2,Access Control, PCI-DSS,Requirement-8.2.3, SOC 2,CC-Access Control*
+*Tags : ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Encryption*
 
 Le stockage de votre appareil n'est pas chiffré. Activez le chiffrement pour protéger vos données contre tout accès non autorisé.
 ## Implémentation

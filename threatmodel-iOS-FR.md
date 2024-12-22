@@ -73,7 +73,7 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 **Dimension : credentials / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1,iOS_Screen_Lock, ISO 27001/2,Access Control, PCI-DSS,Requirement-8.1.7, SOC 2,CC-Access Control*
+*Tags : CIS Benchmark Level 1,Set Auto-Lock to 2 Minutes or Less, ISO 27001/2,A.11.2.8-Unattended User Equipment, SOC 2,CC6.1-Access Control*
 
 Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il le laisse ouvert à l'accès physique par n'importe qui. C'est très dangereux !
 ## Implémentation
@@ -98,7 +98,7 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 
 **Dimension : system integrity / Sévérité : 5**
 
-*Tags : CIS Benchmark Level 1, ISO 27001/2,Mobile Device Policy, PCI-DSS,Requirement-5.1, SOC 2,CC-Mobile Device Management*
+*Tags : CIS Benchmark Level 1,Ensure device is not jailbroken*
 
 Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur malveillant l'a fait pour accéder à vos données personnel. C'est très dangereux ! Vous devez restaurer votre appareil aux paramètres d'usine.
 ## Implémentation
@@ -123,7 +123,7 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 
 **Dimension : credentials / Sévérité : 4**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fuite de données.
 ## Implémentation
@@ -151,7 +151,7 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 **Dimension : network / Sévérité : 1**
 
-*Tags : ISO 27001/2,Information Security Incident Management, PCI-DSS,Requirement-12.10, SOC 2,CC-Incident Response, Personal Posture*
+*Tags : Personal Posture*
 
 Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils non sécurisés. Si vous êtes autorisé à scanner ce réseau, allez dans l'onglet réseau et vérifiez la présence de périphériques potentiellement dangereux.
 ## Implémentation
@@ -205,7 +205,7 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 
 **Dimension : system integrity / Sévérité : 3**
 
-*Tags : CIS Benchmark Level 1, ISO 27001/2,System Update Policy, PCI-DSS,Requirement-6.2, SOC 2,CC-System Updates*
+*Tags : CIS Benchmark Level 1,Keep iOS Auto-Update Enabled*
 
 Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise à niveau afin d'obtenir les derniers correctifs de sécurité.
 ## Implémentation
