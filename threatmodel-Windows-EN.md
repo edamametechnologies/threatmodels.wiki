@@ -221,7 +221,7 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 
 **Dimension : credentials / Severity : 4**
 
-You don't have any password manager installed. It's recommended to install one.
+You don't have any password manager installed. We recommend you to install one.
 ## Implementation
   
 
