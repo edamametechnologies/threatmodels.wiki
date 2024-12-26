@@ -227,7 +227,7 @@ You don't have any password manager installed. We recommend you to install one.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|```@(Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue \| Where-Object { $_.DisplayName -match "1Password\|LastPass\|KeePass\|Bitwarden\|Dashlane" }).Count -eq 0 && Write-Output "No password manager installed"```|
+|Windows 10|Command line|admin|```@(Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue \| Where-Object { $_.DisplayName -match '1Password\|LastPass\|KeePass\|Bitwarden\|Dashlane' }).Count -eq 0 -and Write-Output 'No password manager installed'```|
 
 ## Remediation
 
