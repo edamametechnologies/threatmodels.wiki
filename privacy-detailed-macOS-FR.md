@@ -30,6 +30,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Mises à jour système manuelles
   * Ecran protégé désactivé
   * Pas d'antivirus activé
+  * Pas de gestionnaire de mots de passe installé
   * Protection d'intégrité système désactivée
   * Compte invité activé
   * Utilisateur root activé

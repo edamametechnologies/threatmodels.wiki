@@ -14,6 +14,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
 * Votre score sous forme d'un vecteur de valeurs booléennes résultant des tests de sécurité suivants :
   * EDAMAME Helper inactif
   * Pas d'antivirus activé
+  * Pas de gestionnaire de mots de passe installé
   * Dossier privé désactivé
   * Cryptage du disque désactivé
   * Adresse e-mail potentiellement compromise

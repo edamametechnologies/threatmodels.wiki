@@ -15,6 +15,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Pas de gestionnaire de mots de passe installé](#pas-de-gestionnaire-de-mots-de-passe-install)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Dossier privé désactivé](#dossier-priv-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -156,6 +161,29 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 ## Retour en arrière
 
+
+```https://help.ubuntu.com/community/Antivirus```
+# Pas de gestionnaire de mots de passe installé
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommandons d'en installer un.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Ligne de commande|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+
+## Remédiation
+
+## Retour en arrière
+
+
+```https://fr.wikipedia.org/wiki/Password_manager```
 # Dossier privé désactivé
 
 ## Menace
@@ -557,7 +585,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled;  systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Ligne de commande|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
 
 ## Remédiation
   

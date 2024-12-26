@@ -20,6 +20,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [No password manager installed](#no-password-manager-installed)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Disk encryption disabled](#disk-encryption-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -208,6 +213,27 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line|user|```ms-settings:windowsdefender```|
+
+# No password manager installed
+
+## Threat
+
+
+**Dimension : credentials / Severity : 4**
+
+You don't have any password manager installed. We recommend you to install one.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|admin|```@(Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue \| Where-Object { $_.DisplayName -match "1Password\|LastPass\|KeePass\|Bitwarden\|Dashlane" }).Count -eq 0 && Write-Output "No password manager installed"```|
+
+## Remediation
+
+
+```https://en.wikipedia.org/wiki/Password_manager```
+## Rollback
 
 # Disk encryption disabled
 

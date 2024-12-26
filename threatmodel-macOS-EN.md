@@ -95,6 +95,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [No password manager installed](#no-password-manager-installed)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [System Integrity Protection disabled](#system-integrity-protection-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -674,6 +679,27 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 
 ```https://www.apple.com/fr/macos/security/```
+# No password manager installed
+
+## Threat
+
+
+**Dimension : credentials / Severity : 4**
+
+You don't have any password manager installed. We recommend you to install one.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|admin|```([ -d "/Applications/1Password 7.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/Bitwarden.app" ] \|\| command -v pass \|\| command -v op \|\| command -v lpass \|\| command -v keepassxc \|\| command -v bw) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+
+## Remediation
+
+
+```https://en.wikipedia.org/wiki/Password_manager```
+## Rollback
+
 # System Integrity Protection disabled
 
 ## Threat

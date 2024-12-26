@@ -30,6 +30,7 @@ By reporting a detailed score, you agree to share the following information with
   * Manual system updates
   * Screen lock disabled
   * No antivirus enabled
+  * No password manager installed
   * System Integrity Protection disabled
   * Guest account enabled
   * Root user enabled

@@ -95,6 +95,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Pas de gestionnaire de mots de passe installé](#pas-de-gestionnaire-de-mots-de-passe-install)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Protection d'intégrité système désactivée](#protection-dintgrit-systme-dsactive)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -674,6 +679,27 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 
 
 ```https://www.apple.com/fr/macos/security/```
+# Pas de gestionnaire de mots de passe installé
+
+## Menace
+
+
+**Dimension : credentials / Sévérité : 4**
+
+Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommandons d'en installer un.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|```([ -d "/Applications/1Password 7.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/Bitwarden.app" ] \|\| command -v pass \|\| command -v op \|\| command -v lpass \|\| command -v keepassxc \|\| command -v bw) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+
+## Remédiation
+
+## Retour en arrière
+
+
+```https://fr.wikipedia.org/wiki/Password_manager```
 # Protection d'intégrité système désactivée
 
 ## Menace

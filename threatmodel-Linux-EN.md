@@ -15,6 +15,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [No password manager installed](#no-password-manager-installed)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Private directory disabled](#private-directory-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -158,8 +163,27 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 ```https://help.ubuntu.com/community/Antivirus```
 ## Rollback
 
+# No password manager installed
 
-```https://help.ubuntu.com/community/Antivirus```
+## Threat
+
+
+**Dimension : credentials / Severity : 4**
+
+You don't have any password manager installed. We recommend you to install one.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Command line|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+
+## Remediation
+
+
+```https://en.wikipedia.org/wiki/Password_manager```
+## Rollback
+
 # Private directory disabled
 
 ## Threat
@@ -571,7 +595,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled;  systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Command line|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
 
 ## Remediation
   
