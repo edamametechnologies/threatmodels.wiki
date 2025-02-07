@@ -199,7 +199,7 @@ Your home folder private encrypted directory is not enabled. Enabling home folde
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
+|Linux 3|Command line|user|```[ -f ~/.ecryptfs/wrapped-passphrase ] \|\| echo encryption_inactive```|
 
 ## Remediation
 
@@ -224,7 +224,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remediation
 
@@ -311,7 +311,7 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/passwd \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remediation
   
@@ -340,7 +340,7 @@ The recommended permissions for the /etc/shadow file are 600:
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/shadow \| grep -q '(0600/-rw-------)' \|\| echo bad_permissions```|
 
 ## Remediation
   
@@ -368,7 +368,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/fstab \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remediation
   
@@ -398,7 +398,7 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/group \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remediation
   
@@ -424,7 +424,7 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/group \| grep -q 'root root' \|\| echo bad_group```|
 
 ## Remediation
   
@@ -450,7 +450,7 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/shadow \| grep 'root shadow' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/shadow \| grep -q 'root shadow' \|\| echo bad_group```|
 
 ## Remediation
   
@@ -476,14 +476,14 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update && apt upgrade -y```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt upgrade -y```|
 
 ## Rollback
 
@@ -509,7 +509,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Rollback
   
@@ -578,7 +578,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # File sharing enabled
 
@@ -609,7 +609,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd; apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Screen saver requires password disabled
 
@@ -626,7 +626,7 @@ When the screen saver is active, we recommend that a password is required to exi
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```gsettings get org.gnome.desktop.screensaver lock-enabled```|
+|Linux 3|Command line|user|```gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
 
 ## Remediation
   
@@ -657,7 +657,7 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```mokutil --sb-state \| grep 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Command line|user|```mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
 
 ## Remediation
 
@@ -682,7 +682,7 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```[ -f /etc/security/pwquality.conf ] && grep -E 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
+|Linux 3|Command line|user|```[ -f /etc/security/pwquality.conf ] && grep -qE 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
 
 ## Remediation
 

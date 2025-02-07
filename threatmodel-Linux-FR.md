@@ -199,7 +199,7 @@ Le dossier privé de votre dossier personnel n'est pas crypté. Activer le crypt
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ecryptfs-setup-private 2>&1 \| grep -q 'wrapped-passphrase file already exists' \|\| echo encryption_inactive```|
+|Linux 3|Ligne de commande|user|```[ -f ~/.ecryptfs/wrapped-passphrase ] \|\| echo encryption_inactive```|
 
 ## Remédiation
 
@@ -220,7 +220,7 @@ Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
 
 ## Remédiation
 
@@ -301,7 +301,7 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/passwd \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|```stat /etc/passwd \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remédiation
   
@@ -330,7 +330,7 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/shadow \| grep '(0600/-rw-------)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|```stat /etc/shadow \| grep -q '(0600/-rw-------)' \|\| echo bad_permissions```|
 
 ## Remédiation
   
@@ -358,7 +358,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/fstab \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|```stat /etc/fstab \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remédiation
   
@@ -388,7 +388,7 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/group \| grep '(0644/-rw-r--r--)' \| grep -v grep > /dev/null \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|```stat /etc/group \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
 
 ## Remédiation
   
@@ -414,7 +414,7 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/group \| grep 'root root' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|```ls -l /etc/group \| grep -q 'root root' \|\| echo bad_group```|
 
 ## Remédiation
   
@@ -440,7 +440,7 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/shadow \| grep 'root shadow' \| grep -v grep > /dev/null \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|```ls -l /etc/shadow \| grep -q 'root shadow' \|\| echo bad_group```|
 
 ## Remédiation
   
@@ -466,14 +466,14 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt list --upgradeable 2>/dev/null \| grep 'upgradable'```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update && apt upgrade -y```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt upgrade -y```|
 
 ## Retour en arrière
 
@@ -499,7 +499,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Retour en arrière
   
@@ -568,7 +568,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # Partage de fichiers activé
 
@@ -599,7 +599,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd; apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Économiseur d'écran nécessite un mot de passe désactivé
 
@@ -616,7 +616,7 @@ Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```gsettings get org.gnome.desktop.screensaver lock-enabled```|
+|Linux 3|Ligne de commande|user|```gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
 
 ## Remédiation
   
@@ -647,7 +647,7 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```mokutil --sb-state \| grep 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Ligne de commande|user|```mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
 
 ## Remédiation
 
@@ -668,7 +668,7 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```[ -f /etc/security/pwquality.conf ] && grep -E 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
+|Linux 3|Ligne de commande|user|```[ -f /etc/security/pwquality.conf ] && grep -qE 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
 
 ## Remédiation
 
