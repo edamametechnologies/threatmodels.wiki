@@ -668,7 +668,7 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```[ -f /etc/security/pwquality.conf ] && grep -qE 'minlen\|dcredit\|ucredit\|ocredit\|lcredit' /etc/security/pwquality.conf \|\| echo weak_password_policy```|
+|Linux 3|Ligne de commande|user|```[ ! -f /etc/security/pwquality.conf ] && echo 'weak password_policy: pwquality is not in use' \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo 'weak password policy: conf file uses defaults'```|
 
 ## Remédiation
 
