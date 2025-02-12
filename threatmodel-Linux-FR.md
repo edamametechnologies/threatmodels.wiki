@@ -20,11 +20,6 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Dossier privé désactivé](#dossier-priv-dsactiv)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Remédiation](#remdiation)
-	* [Retour en arrière](#retour-en-arrire)
 * [Cryptage du disque désactivé](#cryptage-du-disque-dsactiv)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -184,27 +179,6 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 
 
 ```https://fr.wikipedia.org/wiki/Password_manager```
-# Dossier privé désactivé
-
-## Menace
-
-
-**Dimension : system services / Sévérité : 4**
-
-*Tags : CIS Benchmark Level 2,Configure /home partition encryption*
-
-Le dossier privé de votre dossier personnel n'est pas crypté. Activer le cryptage du dossier personnel aide à protéger vos données personnelles contre tout accès non autorisé.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```[ -f ~/.ecryptfs/wrapped-passphrase ] \|\| echo encryption_inactive```|
-
-## Remédiation
-
-## Retour en arrière
-
 # Cryptage du disque désactivé
 
 ## Menace

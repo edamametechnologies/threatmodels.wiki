@@ -20,11 +20,6 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Private directory disabled](#private-directory-disabled)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Remediation](#remediation)
-	* [Rollback](#rollback)
 * [Disk encryption disabled](#disk-encryption-disabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -184,31 +179,6 @@ You don't have any password manager installed. It's recommended to install one.
 ```https://en.wikipedia.org/wiki/Password_manager```
 ## Rollback
 
-# Private directory disabled
-
-## Threat
-
-
-**Dimension : system services / Severity : 4**
-
-*Tags : CIS Benchmark Level 2,Configure /home partition encryption*
-
-Your home folder private encrypted directory is not enabled. Enabling home folder encryption helps protect your personal data from unauthorized access.
-## Implementation
-  
-
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```[ -f ~/.ecryptfs/wrapped-passphrase ] \|\| echo encryption_inactive```|
-
-## Remediation
-
-
-```https://help.ubuntu.com/community/EncryptedHome```
-## Rollback
-
-
-```https://help.ubuntu.com/community/EncryptedHome```
 # Disk encryption disabled
 
 ## Threat

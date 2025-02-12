@@ -15,7 +15,6 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * EDAMAME Helper inactif
   * Pas d'antivirus activé
   * Pas de gestionnaire de mots de passe installé
-  * Dossier privé désactivé
   * Cryptage du disque désactivé
   * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié ou non sécurisé
