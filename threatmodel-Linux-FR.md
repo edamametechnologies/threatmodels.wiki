@@ -155,7 +155,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
+|Linux 3|Ligne de commande|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
 
 ## Remédiation
 
@@ -214,13 +214,13 @@ Le dossier privé de votre dossier personnel n'est pas crypté. Activer le crypt
 
 *Tags : CIS Benchmark Level 2,Configure Disk Encryption, ISO 27001/2,A.8.3.1-Media Protection, SOC 2,CC6.7-Data Protection*
 
-Votre disque principal et votre swap ne sont pas crypté. Activer le cryptage du disque aide à protéger vos données contre tout accès non autorisé.
+Votre disque principal et votre swap ne sont pas cryptés. Activer le cryptage du disque aide à protéger vos données contre tout accès non autorisé.
 ## Implémentation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(findmnt -n -o SOURCE /swap 2>/dev/null); lsblk -n -o TYPE "$(readlink -f "$root_dev")" -p -l -i \| grep -q crypt \|\| echo encryption_disabled; [ -n "$swap_dev" ] && (lsblk -n -o TYPE "$(readlink -f "$swap_dev")" -p -l -i \| grep -q crypt \|\| echo encryption_disabled); }```|
 
 ## Remédiation
 
@@ -322,7 +322,7 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 *Tags : CIS Benchmark Level 1,Verify Shadow File Permissions*
 
 Le fichier `/etc/shadow` dans les systèmes Unix et Linux stocke les données de mot de passe cryptées pour chaque utilisateur et a des permissions plus strictes que `/etc/passwd`. Cela est dû au fait que `/etc/shadow` contient des données sensibles.
-Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
+Les permissions recommandées pour le fichier `/etc/shadow` sont `640` :
 - `6` (lecture et écriture) pour le propriétaire, qui devrait être l'utilisateur root ou superutilisateur. Cela permet au système de modifier le fichier lorsque les mots de passe sont changés.
 - `0` pour le groupe et les autres. Cela signifie qu'aucune permission n'est donnée au groupe ou aux autres, ce qui signifie qu'ils ne peuvent pas lire, écrire ou exécuter le fichier.
 ## Implémentation
@@ -330,14 +330,14 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `600` :
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/shadow \| grep -q '(0600/-rw-------)' \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|```stat /etc/shadow \| grep -q '(0640/-rw-r-----)' \|\| echo bad_permissions```|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chmod 600 /etc/shadow```|
+|Linux 3|Ligne de commande|admin|```chmod 640 /etc/shadow```|
 
 ## Retour en arrière
 
@@ -466,7 +466,7 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
+|Linux 3|Ligne de commande|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
 
 ## Remédiation
   
@@ -492,7 +492,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Ligne de commande|admin|```LANG=C ufw status \| grep -qi 'Status: active' \|\| echo firewall_disabled```|
 
 ## Remédiation
   
@@ -523,7 +523,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
+|Linux 3|Ligne de commande|admin|```LANG=C systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
 
 ## Remédiation
   
@@ -554,7 +554,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
+|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
 
 ## Remédiation
   
@@ -585,7 +585,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
 
 ## Remédiation
   
@@ -616,7 +616,7 @@ Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
+|Linux 3|Ligne de commande|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
 
 ## Remédiation
   
@@ -647,7 +647,7 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Ligne de commande|user|```LANG=C mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
 
 ## Remédiation
 

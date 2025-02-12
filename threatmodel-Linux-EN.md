@@ -155,7 +155,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
+|Linux 3|Command line|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
 
 ## Remediation
 
@@ -224,7 +224,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && output=$(virt-what) && [ -z "$output" ] && { lsblk -o MOUNTPOINT,FSTYPE \| grep "/ " \| grep -q 'crypt' \|\| echo encryption_disabled; lsblk -o MOUNTPOINT,FSTYPE \| grep '/swap' \| grep -q 'crypt' \|\| echo encryption_disabled; }```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(findmnt -n -o SOURCE /swap 2>/dev/null); lsblk -n -o TYPE "$(readlink -f "$root_dev")" -p -l -i \| grep -q crypt \|\| echo encryption_disabled; [ -n "$swap_dev" ] && (lsblk -n -o TYPE "$(readlink -f "$swap_dev")" -p -l -i \| grep -q crypt \|\| echo encryption_disabled); }```|
 
 ## Remediation
 
@@ -332,7 +332,7 @@ This setup ensures that only the superuser can modify the file, preserving syste
 *Tags : CIS Benchmark Level 1,Verify Shadow File Permissions*
 
 The /etc/shadow file in Unix and Linux systems stores encrypted password data for each user and has stricter permissions than /etc/passwd. This is because /etc/shadow contains sensitive data.
-The recommended permissions for the /etc/shadow file are 600:
+The recommended permissions for the /etc/shadow file are 640:
 6 (read and write) for the owner, who should be the root or superuser. This allows the system to modify the file when passwords are changed.
 0 for the group and others. This means no permissions are given to the group or others, meaning they cannot read, write, or execute the file.
 ## Implementation
@@ -340,14 +340,14 @@ The recommended permissions for the /etc/shadow file are 600:
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/shadow \| grep -q '(0600/-rw-------)' \|\| echo bad_permissions```|
+|Linux 3|Command line|user|```stat /etc/shadow \| grep -q '(0640/-rw-r-----)' \|\| echo bad_permissions```|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chmod 600 /etc/shadow```|
+|Linux 3|Command line|admin|```chmod 640 /etc/shadow```|
 
 ## Rollback
 
@@ -476,7 +476,7 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
+|Linux 3|Command line|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
 
 ## Remediation
   
@@ -502,7 +502,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```ufw status \| grep -q 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Command line|admin|```LANG=C ufw status \| grep -qi 'Status: active' \|\| echo firewall_disabled```|
 
 ## Remediation
   
@@ -533,7 +533,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
+|Linux 3|Command line|admin|```LANG=C systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
 
 ## Remediation
   
@@ -564,7 +564,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
+|Linux 3|Command line|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
 
 ## Remediation
   
@@ -595,7 +595,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Command line|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
 
 ## Remediation
   
@@ -626,7 +626,7 @@ When the screen saver is active, we recommend that a password is required to exi
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
+|Linux 3|Command line|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
 
 ## Remediation
   
@@ -657,7 +657,7 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Command line|user|```LANG=C mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
 
 ## Remediation
 
