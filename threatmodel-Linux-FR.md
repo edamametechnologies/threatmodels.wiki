@@ -150,7 +150,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| echo epp_disabled```|
+|Linux 3|Ligne de commande|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| pgrep -f FortiEDRAvScanner >/dev/null 2>&1 \|\| echo epp_disabled```|
 
 ## Remédiation
 
@@ -171,7 +171,7 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+|Linux 3|Ligne de commande|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass \|\| command -v 1password) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
 
 ## Remédiation
 
