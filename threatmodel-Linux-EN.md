@@ -119,7 +119,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```helper_check```|
+|Linux 3|Command line|user|```https://github.com/edamametechnologies/edamame_helper```|
 
 ## Remediation
   
@@ -194,7 +194,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| awk '{print $1}'); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| awk '{print $1}'); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
+|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
 
 ## Remediation
 
