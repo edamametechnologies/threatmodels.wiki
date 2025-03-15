@@ -157,7 +157,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 ## Retour en arrière
 
 
-```https://help.ubuntu.com/community/Antivirus```
+```https://fr.wikipedia.org/wiki/Antivirus```
 # Pas de gestionnaire de mots de passe installé
 
 ## Menace
@@ -178,7 +178,7 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 ## Retour en arrière
 
 
-```https://fr.wikipedia.org/wiki/Password_manager```
+```https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe```
 # Cryptage du disque désactivé
 
 ## Menace

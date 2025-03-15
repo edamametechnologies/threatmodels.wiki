@@ -231,10 +231,12 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 
 ## Remédiation
 
+
+```https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe```
 ## Retour en arrière
 
 
-```https://fr.wikipedia.org/wiki/Password_manager```
+```https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe```
 # Encryption du disque désactivée
 
 ## Menace
