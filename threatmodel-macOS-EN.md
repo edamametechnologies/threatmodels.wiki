@@ -140,6 +140,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Business rule not respected](#business-rule-not-respected)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -922,3 +927,26 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 
 ```https://support.google.com/chrome/a/answer/6350036```
+# Business rule not respected
+
+## Threat
+
+
+**Dimension : applications / Severity : 1**
+
+One or more business rules are not respected. Please check the metric output for more details.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|user|```business_rules```|
+
+## Remediation
+
+
+```Refer to the business rules documentation for more details.```
+## Rollback
+
+
+```Refer to the business rules documentation for more details.```

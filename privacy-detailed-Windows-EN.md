@@ -36,6 +36,7 @@ By reporting a detailed score, you agree to share the following information with
   * No sign-in options enabled
   * Windows Hello is not available
   * Screensaver lock is not properly configured
+  * Business rule not respected
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

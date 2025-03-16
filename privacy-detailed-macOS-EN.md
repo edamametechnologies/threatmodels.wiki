@@ -39,6 +39,7 @@ By reporting a detailed score, you agree to share the following information with
   * Unverified or unsafe network environment
   * Your OS is not up to date
   * Chrome browser not up to date
+  * Business rule not respected
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

@@ -39,6 +39,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Environement réseau non vérifié ou non sécurisé
   * Votre OS n'est pas à jour
   * Navigateur Chrome non à jour
+  * Règle métier non respectée
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

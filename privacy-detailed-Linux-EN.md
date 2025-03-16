@@ -32,6 +32,7 @@ By reporting a detailed score, you agree to share the following information with
   * Screen saver requires password disabled
   * Secure boot disabled
   * Weak password policy
+  * Business rule not respected
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

@@ -140,6 +140,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Règle métier non respectée](#rgle-mtier-non-respecte)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -922,3 +927,26 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 
 
 ```https://support.google.com/chrome/a/answer/6350036?hl=fr```
+# Règle métier non respectée
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 1**
+
+Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la métrique pour plus de détails.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|```business_rules```|
+
+## Remédiation
+
+
+```Consultez la documentation des règles métier pour plus de détails.```
+## Retour en arrière
+
+
+```Consultez la documentation des règles métier pour plus de détails.```

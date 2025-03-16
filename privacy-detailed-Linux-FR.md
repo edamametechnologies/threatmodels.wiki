@@ -32,6 +32,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Économiseur d'écran nécessite un mot de passe désactivé
   * Secure Boot désactivé
   * Politique de mot de passe faible
+  * Règle métier non respectée
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

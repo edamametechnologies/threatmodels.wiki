@@ -36,6 +36,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Aucune option de connexion activée
   * Windows Hello n'est pas disponible
   * Le verrouillage de l'économiseur d'écran n'est pas correctement configuré
+  * Règle métier non respectée
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

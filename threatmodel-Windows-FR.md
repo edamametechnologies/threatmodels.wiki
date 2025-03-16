@@ -125,6 +125,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Règle métier non respectée](#rgle-mtier-non-respecte)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -835,3 +840,27 @@ Les paramètres de verrouillage de l'économiseur d'écran ne sont pas correctem
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande||```ms-settings:lockscreen```|
+
+# Règle métier non respectée
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 1**
+
+Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la métrique pour plus de détails.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|user|```business_rules```|
+
+## Remédiation
+
+
+```Consultez la documentation des règles métier pour plus de détails.```
+## Retour en arrière
+
+
+```Consultez la documentation des règles métier pour plus de détails.```

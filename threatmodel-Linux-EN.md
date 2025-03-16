@@ -105,6 +105,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Business rule not respected](#business-rule-not-respected)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -662,3 +667,26 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 
 ```https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html```
+# Business rule not respected
+
+## Threat
+
+
+**Dimension : applications / Severity : 1**
+
+One or more business rules are not respected. Please check the metric output for more details.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Command line|user|```business_rules```|
+
+## Remediation
+
+
+```Refer to the business rules documentation for more details.```
+## Rollback
+
+
+```Refer to the business rules documentation for more details.```
