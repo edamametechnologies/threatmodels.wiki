@@ -674,7 +674,7 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 **Dimension : applications / Severity : 1**
 
-One or more business rules are not respected. Please check the metric output for more details.
+One or more business rules are not respected. Please check the command output for more details.
 ## Implementation
   
 

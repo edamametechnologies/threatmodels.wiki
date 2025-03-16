@@ -660,7 +660,7 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 **Dimension : applications / Sévérité : 1**
 
-Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la métrique pour plus de détails.
+Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la commande pour plus de détails.
 ## Implémentation
   
 

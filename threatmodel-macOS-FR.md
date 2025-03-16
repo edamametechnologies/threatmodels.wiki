@@ -934,7 +934,7 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 
 **Dimension : applications / Sévérité : 1**
 
-Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la métrique pour plus de détails.
+Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la commande pour plus de détails.
 ## Implémentation
   
 

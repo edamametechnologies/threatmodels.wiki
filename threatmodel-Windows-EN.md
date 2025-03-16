@@ -846,7 +846,7 @@ The screensaver lock settings are not properly configured. Ensuring a secure and
 
 **Dimension : applications / Severity : 1**
 
-One or more business rules are not respected. Please check the metric output for more details.
+One or more business rules are not respected. Please check the command output for more details.
 ## Implementation
   
 

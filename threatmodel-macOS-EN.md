@@ -934,7 +934,7 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 **Dimension : applications / Severity : 1**
 
-One or more business rules are not respected. Please check the metric output for more details.
+One or more business rules are not respected. Please check the command output for more details.
 ## Implementation
   
 
