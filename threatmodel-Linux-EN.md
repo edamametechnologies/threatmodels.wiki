@@ -124,7 +124,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```https://github.com/edamametechnologies/edamame_helper```|
+|Linux 3|Command line|user|```helper_check```|
 
 ## Remediation
   
@@ -138,7 +138,7 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt remove edamame_helper```|
+|Linux 3|Command line|system|```apt remove edamame-helper```|
 
 # No antivirus enabled
 

@@ -124,7 +124,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```https://github.com/edamametechnologies/edamame_helper```|
+|Linux 3|Ligne de commande|user|```helper_check```|
 
 ## Remédiation
   
@@ -138,7 +138,7 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt remove edamame_helper```|
+|Linux 3|Ligne de commande|system|```apt remove edamame-helper```|
 
 # Pas d'antivirus activé
 
