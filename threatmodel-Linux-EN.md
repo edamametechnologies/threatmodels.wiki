@@ -477,7 +477,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C ufw status \| grep -qi 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Command line|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi 'Status: active' \|\| echo firewall_disabled; fi; fi```|
 
 ## Remediation
   

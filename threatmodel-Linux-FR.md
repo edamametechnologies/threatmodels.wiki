@@ -471,7 +471,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C ufw status \| grep -qi 'Status: active' \|\| echo firewall_disabled```|
+|Linux 3|Ligne de commande|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi 'Status: active' \|\| echo firewall_disabled; fi; fi```|
 
 ## Remédiation
   
