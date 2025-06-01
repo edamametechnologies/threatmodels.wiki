@@ -155,7 +155,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| pgrep -f FortiEDRAvScanner >/dev/null 2>&1 \|\| echo epp_disabled```|
+|Linux 3|Ligne de commande|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version'; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo 'epp_disabled'; fi```|
 
 ## Remédiation
 
@@ -331,7 +331,7 @@ Le fichier `/etc/fstab` dans les systèmes Unix et Linux fournit une table des s
 Compte tenu de son importance, les permissions recommandées pour le fichier `/etc/fstab` sont `644` :
 - `6` (lecture et écriture) pour le propriétaire, qui devrait être l'utilisateur root ou superutilisateur. Cela permet au système de modifier le fichier lorsque des systèmes de fichiers sont ajoutés ou supprimés.
 - `4` (lecture seule) pour le groupe et les autres. Cela permet aux utilisateurs et aux processus de lire le fichier et de comprendre les systèmes de fichiers du système, mais les empêche d'apporter des modifications potentiellement nuisibles.
-Cette configuration garantit que seul l'utilisateur root peut modifier le fichier, protégeant ainsi la configuration du système de fichiers du système. En même temps, elle permet aux autres utilisateurs et processus de lire le fichier, fournissant l'accès nécessaire aux informations sur le système de fichiers.
+Cette configuration garantit que seul l'utilisateur root peut modifier le fichier, protégeant ainsi la configuration du système de fichiers.
 ## Implémentation
   
 

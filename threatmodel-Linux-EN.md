@@ -155,7 +155,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version' \|\| pgrep -f FortiEDRAvScanner >/dev/null 2>&1 \|\| echo epp_disabled```|
+|Linux 3|Command line|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version'; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo 'epp_disabled'; fi```|
 
 ## Remediation
 
