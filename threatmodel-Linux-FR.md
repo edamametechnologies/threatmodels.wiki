@@ -155,7 +155,7 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version'; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo 'epp_disabled'; fi```|
+|Linux 3|Ligne de commande|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q "Agent version"; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo "epp_disabled"; fi```|
 
 ## Remédiation
 
@@ -393,7 +393,7 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/group \| grep -q 'root root' \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|```ls -l /etc/group \| grep -q "root root" \|\| echo bad_group```|
 
 ## Remédiation
   
@@ -419,7 +419,7 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/shadow \| grep -q 'root shadow' \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|```ls -l /etc/shadow \| grep -q "root shadow" \|\| echo bad_group```|
 
 ## Remédiation
   
@@ -445,7 +445,7 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
+|Linux 3|Ligne de commande|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q "upgradable" && echo os_outdated```|
 
 ## Remédiation
   
@@ -471,7 +471,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi 'Status: active' \|\| echo firewall_disabled; fi; fi```|
+|Linux 3|Ligne de commande|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi "Status: active" \|\| echo firewall_disabled; fi; fi```|
 
 ## Remédiation
   
@@ -502,7 +502,7 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
+|Linux 3|Ligne de commande|admin|```LANG=C systemctl is-active ssh \| grep -q "inactive" \|\| echo remote_login_enabled```|
 
 ## Remédiation
   
@@ -533,7 +533,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
+|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q "inactive" \|\| echo rdp_enabled```|
 
 ## Remédiation
   
@@ -564,7 +564,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q "inactive" \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q "inactive" \|\| echo smb_enabled```|
 
 ## Remédiation
   
@@ -595,7 +595,7 @@ Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
+|Linux 3|Ligne de commande|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q "true" \|\| echo screensaver_lock_disabled```|
 
 ## Remédiation
   
@@ -626,7 +626,7 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Ligne de commande|user|```LANG=C mokutil --sb-state \| grep -q "SecureBoot enabled" \|\| echo secure_boot_disabled```|
 
 ## Remédiation
 
@@ -647,7 +647,7 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```[ ! -f /etc/security/pwquality.conf ] && echo 'weak password_policy: pwquality is not in use' \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo 'weak password policy: conf file uses defaults'```|
+|Linux 3|Ligne de commande|user|```[ ! -f /etc/security/pwquality.conf ] && echo "weak password_policy: pwquality is not in use" \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo "weak password policy: conf file uses defaults"```|
 
 ## Remédiation
 

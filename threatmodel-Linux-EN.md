@@ -155,7 +155,7 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q 'Agent version'; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo 'epp_disabled'; fi```|
+|Linux 3|Command line|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q "Agent version"; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo "epp_disabled"; fi```|
 
 ## Remediation
 
@@ -399,7 +399,7 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/group \| grep -q 'root root' \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/group \| grep -q "root root" \|\| echo bad_group```|
 
 ## Remediation
   
@@ -425,7 +425,7 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/shadow \| grep -q 'root shadow' \|\| echo bad_group```|
+|Linux 3|Command line|user|```ls -l /etc/shadow \| grep -q "root shadow" \|\| echo bad_group```|
 
 ## Remediation
   
@@ -451,7 +451,7 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q 'upgradable' && echo os_outdated```|
+|Linux 3|Command line|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q "upgradable" && echo os_outdated```|
 
 ## Remediation
   
@@ -477,7 +477,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi 'Status: active' \|\| echo firewall_disabled; fi; fi```|
+|Linux 3|Command line|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi "Status: active" \|\| echo firewall_disabled; fi; fi```|
 
 ## Remediation
   
@@ -508,7 +508,7 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C systemctl is-active ssh \| grep -q 'inactive' \|\| echo remote_login_enabled```|
+|Linux 3|Command line|admin|```LANG=C systemctl is-active ssh \| grep -q "inactive" \|\| echo remote_login_enabled```|
 
 ## Remediation
   
@@ -539,7 +539,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q 'inactive' \|\| echo rdp_enabled```|
+|Linux 3|Command line|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q "inactive" \|\| echo rdp_enabled```|
 
 ## Remediation
   
@@ -570,7 +570,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q 'inactive' \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q 'inactive' \|\| echo smb_enabled```|
+|Linux 3|Command line|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q "inactive" \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q "inactive" \|\| echo smb_enabled```|
 
 ## Remediation
   
@@ -601,7 +601,7 @@ When the screen saver is active, we recommend that a password is required to exi
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q 'true' \|\| echo screensaver_lock_disabled```|
+|Linux 3|Command line|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q "true" \|\| echo screensaver_lock_disabled```|
 
 ## Remediation
   
@@ -632,7 +632,7 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C mokutil --sb-state \| grep -q 'SecureBoot enabled' \|\| echo secure_boot_disabled```|
+|Linux 3|Command line|user|```LANG=C mokutil --sb-state \| grep -q "SecureBoot enabled" \|\| echo secure_boot_disabled```|
 
 ## Remediation
 
@@ -657,7 +657,7 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```[ ! -f /etc/security/pwquality.conf ] && echo 'weak password_policy: pwquality is not in use' \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo 'weak password policy: conf file uses defaults'```|
+|Linux 3|Command line|user|```[ ! -f /etc/security/pwquality.conf ] && echo "weak password_policy: pwquality is not in use" \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo "weak password policy: conf file uses defaults"```|
 
 ## Remediation
 
