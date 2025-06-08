@@ -37,6 +37,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Changement de paramètres système non protégés
   * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié ou non sécurisé
+  * Trafic sortant non vérifié ou non sécurisé
   * Votre OS n'est pas à jour
   * Navigateur Chrome non à jour
   * Règle métier non respectée

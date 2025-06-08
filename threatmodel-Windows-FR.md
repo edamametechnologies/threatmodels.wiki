@@ -50,6 +50,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Trafic sortant non vérifié ou non sécurisé](#trafic-sortant-non-vrifi-ou-non-scuris)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Windows Script Host activé](#windows-script-host-activ)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -387,6 +392,37 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Ligne de commande||```network_manager```|
+
+# Trafic sortant non vérifié ou non sécurisé
+
+## Menace
+
+
+**Dimension : network / Sévérité : 1**
+
+*Tags : Personal Posture*
+
+Le trafic réseau sortant n'est pas vérifié ou contient du trafic anormal.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande|user|```egresscan```|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande||```session_manager```|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Ligne de commande||```session_manager```|
 
 # Windows Script Host activé
 

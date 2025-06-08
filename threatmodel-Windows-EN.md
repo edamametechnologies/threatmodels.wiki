@@ -50,6 +50,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Unverified or egress traffic](#unverified-or-egress-traffic)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Windows Script Host enabled](#windows-script-host-enabled)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -385,6 +390,37 @@ The network you are connected to is not a known one or it contains unsafe device
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Windows 10|Command line||```network_manager```|
+
+# Unverified or egress traffic
+
+## Threat
+
+
+**Dimension : network / Severity : 1**
+
+*Tags : Personal Posture*
+
+The egress network traffic is not verified or contains anomalous traffic.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line|user|```egresscan```|
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line||```session_manager```|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Windows 10|Command line||```session_manager```|
 
 # Windows Script Host enabled
 

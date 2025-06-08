@@ -18,6 +18,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Cryptage du disque désactivé
   * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié ou non sécurisé
+  * Trafic sortant non vérifié ou non sécurisé
   * Permissions du fichier /etc/passwd
   * Permissions du fichier /etc/shadow
   * Permissions du fichier /etc/fstab

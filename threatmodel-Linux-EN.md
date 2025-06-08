@@ -35,6 +35,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Unverified or egress traffic](#unverified-or-egress-traffic)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/passwd](#file-permissions-etcpasswd)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -267,6 +272,37 @@ The network you are connected to is not a known one or it contains unsafe device
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
 |Linux 3|Command line||```network_manager```|
+
+# Unverified or egress traffic
+
+## Threat
+
+
+**Dimension : network / Severity : 1**
+
+*Tags : Personal Posture*
+
+The egress network traffic is not verified or contains anomalous traffic.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Command line|user|```egresscan```|
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Command line||```session_manager```|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|Linux 3|Command line||```session_manager```|
 
 # File permissions /etc/passwd
 
