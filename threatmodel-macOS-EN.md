@@ -130,7 +130,7 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Unverified or egress traffic](#unverified-or-egress-traffic)
+* [Unverified or anomalous traffic](#unverified-or-anomalous-traffic)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -881,7 +881,7 @@ The network you are connected to is not a known one or it contains unsafe device
 | :--- | :--- | :--- | :--- |
 |macOS 12|Command line||```network_manager```|
 
-# Unverified or egress traffic
+# Unverified or anomalous traffic
 
 ## Threat
 
