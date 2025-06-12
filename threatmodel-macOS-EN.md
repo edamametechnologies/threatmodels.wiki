@@ -702,7 +702,7 @@ You don't have any password manager installed. It's recommended to install one.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```([ -d "/Applications/1Password 7.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/Bitwarden.app" ] \|\| command -v pass \|\| command -v op \|\| command -v lpass \|\| command -v keepassxc \|\| command -v bw) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+|macOS 12|Command line|admin|```([ -d "/Applications/1Password.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/Bitwarden.app" ]) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
 
 ## Remediation
 
