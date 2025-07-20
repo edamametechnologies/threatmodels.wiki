@@ -8,6 +8,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
 * Le nom et la version de votre système d'exploitation
 * Votre adresse IPv4 et/ou IPv6 publique
 * Votre adresse MAC si disponible
+* Vos identifiants de pairs pour vos connexions VPN ou ZTNA si disponibles
 * Le domaine auquel vous êtes connecté
 * Votre nom d'utilisateur dans ce domaine
 * Votre score sous forme d'une valeur numérique
