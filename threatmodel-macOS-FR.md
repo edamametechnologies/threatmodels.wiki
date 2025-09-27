@@ -226,7 +226,7 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```profiles -P \| grep profileIdentifier```|
+|macOS 12|Ligne de commande|system|```profiles -P \| grep profileIdentifier \| grep -v digital_health_restrictions \| grep -v dateandtime```|
 
 ## Remédiation
   

@@ -226,7 +226,7 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```profiles -P \| grep profileIdentifier```|
+|macOS 12|Command line|system|```profiles -P \| grep profileIdentifier \| grep -v digital_health_restrictions \| grep -v dateandtime```|
 
 ## Remediation
   

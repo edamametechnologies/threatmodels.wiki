@@ -698,11 +698,11 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 ## Remediation
 
 
-```https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html```
+```https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html```
 ## Rollback
 
 
-```https://manpages.ubuntu.com/manpages/oracular/en/man3/pwquality.3.html```
+```https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html```
 # Business rule not respected
 
 ## Threat
