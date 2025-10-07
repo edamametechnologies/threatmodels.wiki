@@ -195,7 +195,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E 'disabled\|is off'```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E "disabled\|is off"```|
 
 ## Remediation
   

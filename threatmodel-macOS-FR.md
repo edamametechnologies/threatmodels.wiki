@@ -195,7 +195,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E 'disabled\|is off'```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E "disabled\|is off"```|
 
 ## Remédiation
   
