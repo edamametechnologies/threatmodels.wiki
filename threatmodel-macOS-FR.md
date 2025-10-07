@@ -195,7 +195,7 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
+|macOS 12|Ligne de commande|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E 'disabled\|is off'```|
 
 ## Remédiation
   
@@ -596,12 +596,9 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 |macOS 12|Ligne de commande|system|```spctl --global-enable```|
 
 ## Retour en arrière
-  
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```spctl --global-disable```|
 
+```Pour désactiver Gatekeeper, ouvrez Réglages Système > Confidentialité et sécurité > section Sécurité, et changez "Autoriser les applications téléchargées depuis" en "N'importe où" (ou "App Store et développeurs identifiés"). Note : Désactiver Gatekeeper permet à des applications non signées de s'exécuter sur votre système macOS, ce qui peut être nécessaire pour certains logiciels non disponibles via l'App Store. Soyez prudent et assurez-vous de faire confiance à toutes les applications non signées que vous choisissez d'exécuter, car cela augmente le risque d'installer des logiciels potentiellement dangereux.```
 # Mises à jour système manuelles
 
 ## Menace

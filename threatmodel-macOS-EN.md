@@ -195,7 +195,7 @@ Your computer will respond if anything on the network is trying to check its pre
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep disabled```|
+|macOS 12|Command line|system|```/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode \| grep -E 'disabled\|is off'```|
 
 ## Remediation
   
@@ -596,12 +596,9 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 |macOS 12|Command line|system|```spctl --global-enable```|
 
 ## Rollback
-  
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```spctl --global-disable```|
 
+```To disable Gatekeeper, open System Settings > Privacy & Security > Security section, and change "Allow applications downloaded from" to "Anywhere" (or "App Store and identified developers"). Note: Disabling Gatekeeper allows unsigned applications to run on your macOS system, which can be necessary for certain software not available through the App Store. Be cautious and ensure you trust any unsigned applications you choose to run, as this increases the risk of installing potentially harmful software.```
 # Manual system updates
 
 ## Threat
