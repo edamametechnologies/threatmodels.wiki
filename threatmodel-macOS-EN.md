@@ -699,7 +699,7 @@ You don't have any password manager installed. It's recommended to install one.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```([ -d "/Applications/1Password.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/1Password7.app" ] \|\| [ -d "/Applications/Bitwarden.app" ]) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+|macOS 12|Command line|admin|```([ -d "/Applications/1Password.app" ] \|\| [ -d "/Applications/LastPass.app" ] \|\| [ -d "/Applications/KeePassXC.app" ] \|\| [ -d "/Applications/1Password7.app" ] \|\| [ -d "$HOME/Applications/Chrome Apps.localized/Google Password Manager.app" ] \|\| [ -d "/Applications/Bitwarden.app" ]) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
 
 ## Remediation
 
