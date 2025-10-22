@@ -204,7 +204,7 @@ Votre disque principal et votre swap ne sont pas cryptés. Activer le cryptage d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
+|Linux 3|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
 
 ## Remédiation
 
@@ -514,7 +514,7 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Ligne de commande|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Retour en arrière
   
@@ -583,7 +583,7 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Ligne de commande|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # Partage de fichiers activé
 
@@ -614,7 +614,7 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Économiseur d'écran nécessite un mot de passe désactivé
 

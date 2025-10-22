@@ -204,7 +204,7 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
+|Linux 3|Command line|admin|```apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
 
 ## Remediation
 
@@ -520,7 +520,7 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Command line|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
 
 ## Rollback
   
@@ -589,7 +589,7 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Command line|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
 
 # File sharing enabled
 
@@ -620,7 +620,7 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Command line|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
 
 # Screen saver requires password disabled
 
