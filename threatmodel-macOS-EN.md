@@ -676,7 +676,7 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|admin|```if ! { pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "SentinelOne"; }; then echo epp_disabled; fi```|
+|macOS 12|Command line|admin|```if ! ( pgrep BDLDaemon >/dev/null \|\| pgrep RTProtectionDaemon >/dev/null \|\| sentinelctl version 2>/dev/null \| grep -q "SentinelOne" \|\| ( xprotect status 2>/dev/null \| grep -q "launch scans: enabled" && xprotect status 2>/dev/null \| grep -q "background scans: enabled" ) ); then echo "epp_disabled"; fi;```|
 
 ## Remediation
 
