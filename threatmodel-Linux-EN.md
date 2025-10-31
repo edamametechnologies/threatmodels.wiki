@@ -710,7 +710,7 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 **Dimension : applications / Severity : 1**
 
-One or more business rules are not respected. Please check the command output for more details.
+One or more business rules are not respected. Please check the command output for more details. To enable business rules, set the EDAMAME_BUSINESS_RULES_CMD environment variable. See: https://github.com/edamametechnologies/edamame_posture_cli?tab=readme-ov-file#business-rules
 ## Implementation
   
 

@@ -884,7 +884,7 @@ Les paramètres de verrouillage de l'économiseur d'écran ne sont pas correctem
 
 **Dimension : applications / Sévérité : 1**
 
-Une ou plusieurs règles métier ne sont pas respectées. Veuillez vérifier la sortie de la commande pour plus de détails.
+Une ou plusieurs règles métier ne sont pas respectées. Veuillez consulter la sortie de la commande pour plus de détails. Pour activer les règles métier, définissez la variable d'environnement EDAMAME_BUSINESS_RULES_CMD. Voir : https://github.com/edamametechnologies/edamame_posture_cli?tab=readme-ov-file#business-rules
 ## Implémentation
   
 
