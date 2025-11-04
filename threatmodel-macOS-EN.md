@@ -1020,4 +1020,4 @@ Command-line interface (CLI) access is not restricted for standard users. Non-ad
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```sed -i '' '/BEGIN RESTRICT_ZSH_NONADMINS/,/END RESTRICT_ZSH_NONADMINS/d' /etc/zshrc && echo "[OK] zsh block removed"```|
+|macOS 12|Command line|system|```sed -i.bak '/BEGIN RESTRICT_ZSH_NONADMINS/,/END RESTRICT_ZSH_NONADMINS/d' /etc/zshrc && rm -f /etc/zshrc.bak && echo "[OK] zsh block removed"```|
