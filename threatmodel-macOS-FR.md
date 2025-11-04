@@ -150,6 +150,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [CLI non restreint pour les utilisateurs standard](#cli-non-restreint-pour-les-utilisateurs-standard)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -596,9 +601,12 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 |macOS 12|Ligne de commande|system|```spctl --global-enable```|
 
 ## Retour en arrière
+  
 
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|```spctl --global-disable```|
 
-```Pour désactiver Gatekeeper, ouvrez Réglages Système > Confidentialité et sécurité > section Sécurité, et changez "Autoriser les applications téléchargées depuis" en "N'importe où" (ou "App Store et développeurs identifiés"). Note : Désactiver Gatekeeper permet à des applications non signées de s'exécuter sur votre système macOS, ce qui peut être nécessaire pour certains logiciels non disponibles via l'App Store. Soyez prudent et assurez-vous de faire confiance à toutes les applications non signées que vous choisissez d'exécuter, car cela augmente le risque d'installer des logiciels potentiellement dangereux.```
 # Mises à jour système manuelles
 
 ## Menace
@@ -983,3 +991,33 @@ Une ou plusieurs règles métier ne sont pas respectées. Veuillez consulter la 
 
 
 ```Consultez la documentation des règles métier pour plus de détails.```
+# CLI non restreint pour les utilisateurs standard
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 3**
+
+*Tags : Personal Posture*
+
+L'accès à l'interface de ligne de commande (CLI) n'est pas restreint pour les utilisateurs standard. Les utilisateurs non-administrateurs peuvent accéder aux environnements shell interactifs, ce qui peut permettre des modifications système non autorisées ou le contournement des politiques de sécurité.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|```if grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc; then echo "[OK] zsh block installed"; else echo "[MISS] zsh block not installed"; fi; if id -Gn \| grep -qw admin; then echo "[INFO] you are admin → not blocked"; else echo "[INFO] you are non-admin → testing interactive zsh..."; zsh -i -c "true" >/dev/null 2>&1 && echo "[MISS] interactive zsh allowed" \|\| echo "[OK] interactive zsh blocked"; fi```|
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| printf "# BEGIN RESTRICT_ZSH_NONADMINS\n## Prevent non-admin users from using interactive zsh shells\nif [[ -t 1 ]]; then\n  if ! id -Gn \| grep -qw admin; then\n    echo \"\\nCommand-line access is restricted by your administrator.\"\n    osascript -e 'display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}' 2>/dev/null \|\| true\n    exit 1\n  fi\nfi\n# END RESTRICT_ZSH_NONADMINS" >> /etc/zshrc```|
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|```sed -i '' '/BEGIN RESTRICT_ZSH_NONADMINS/,/END RESTRICT_ZSH_NONADMINS/d' /etc/zshrc && echo "[OK] zsh block removed"```|

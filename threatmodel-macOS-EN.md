@@ -150,6 +150,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [CLI not restricted for standard users](#cli-not-restricted-for-standard-users)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -596,9 +601,12 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 |macOS 12|Command line|system|```spctl --global-enable```|
 
 ## Rollback
+  
 
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|```spctl --global-disable```|
 
-```To disable Gatekeeper, open System Settings > Privacy & Security > Security section, and change "Allow applications downloaded from" to "Anywhere" (or "App Store and identified developers"). Note: Disabling Gatekeeper allows unsigned applications to run on your macOS system, which can be necessary for certain software not available through the App Store. Be cautious and ensure you trust any unsigned applications you choose to run, as this increases the risk of installing potentially harmful software.```
 # Manual system updates
 
 ## Threat
@@ -983,3 +991,33 @@ One or more business rules are not respected. Please check the command output fo
 
 
 ```Refer to the business rules documentation for more details.```
+# CLI not restricted for standard users
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 3**
+
+*Tags : Personal Posture*
+
+Command-line interface (CLI) access is not restricted for standard users. Non-administrator users can access interactive shell environments, which may allow unauthorized system modifications or circumvention of security policies.
+## Implementation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|```if grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc; then echo "[OK] zsh block installed"; else echo "[MISS] zsh block not installed"; fi; if id -Gn \| grep -qw admin; then echo "[INFO] you are admin → not blocked"; else echo "[INFO] you are non-admin → testing interactive zsh..."; zsh -i -c "true" >/dev/null 2>&1 && echo "[MISS] interactive zsh allowed" \|\| echo "[OK] interactive zsh blocked"; fi```|
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| printf "# BEGIN RESTRICT_ZSH_NONADMINS\n## Prevent non-admin users from using interactive zsh shells\nif [[ -t 1 ]]; then\n  if ! id -Gn \| grep -qw admin; then\n    echo \"\\nCommand-line access is restricted by your administrator.\"\n    osascript -e 'display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}' 2>/dev/null \|\| true\n    exit 1\n  fi\nfi\n# END RESTRICT_ZSH_NONADMINS" >> /etc/zshrc```|
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|Script|
+| :--- | :--- | :--- | :--- |
+|macOS 12|Command line|system|```sed -i '' '/BEGIN RESTRICT_ZSH_NONADMINS/,/END RESTRICT_ZSH_NONADMINS/d' /etc/zshrc && echo "[OK] zsh block removed"```|

@@ -42,6 +42,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Votre OS n'est pas à jour
   * Navigateur Chrome non à jour
   * Règle métier non respectée
+  * CLI non restreint pour les utilisateurs standard
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 
