@@ -1006,7 +1006,7 @@ Command-line interface (CLI) access is not restricted for standard users. Non-ad
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Command line|system|```if grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc; then echo "[OK] zsh block installed"; else echo "[MISS] zsh block not installed"; fi; if id -Gn \| grep -qw admin; then echo "[INFO] you are admin → not blocked"; else echo "[INFO] you are non-admin → testing interactive zsh..."; zsh -i -c "true" >/dev/null 2>&1 && echo "[MISS] interactive zsh allowed" \|\| echo "[OK] interactive zsh blocked"; fi```|
+|macOS 12|Command line|user|```! grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc```|
 
 ## Remediation
   
