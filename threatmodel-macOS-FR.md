@@ -1020,4 +1020,4 @@ L'accès à l'interface de ligne de commande (CLI) n'est pas restreint pour les 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```sed -i.bak '\#BEGIN RESTRICT_ZSH_NONADMINS#,\#END RESTRICT_ZSH_NONADMINS#d' /etc/zshrc && rm -f /etc/zshrc.bak && echo "[OK] zsh block removed"```|
+|macOS 12|Ligne de commande|system|```sed '/BEGIN RESTRICT_ZSH_NONADMINS/,/END RESTRICT_ZSH_NONADMINS/d' /etc/zshrc > /tmp/zshrc.tmp && mv /tmp/zshrc.tmp /etc/zshrc && echo "[OK] zsh block removed"```|
