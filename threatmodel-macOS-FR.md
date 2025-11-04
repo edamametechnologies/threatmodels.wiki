@@ -1013,14 +1013,26 @@ L'accès à l'interface de ligne de commande (CLI) n'est pas restreint pour les 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| printf "# BEGIN RESTRICT_ZSH_NONADMINS\n## Prevent non-admin users from using interactive zsh shells\nif [[ -t 1 ]]; then\n  if ! id -Gn \| grep -qw admin; then\n    echo \"\\nCommand-line access is restricted by your administrator.\"\n    osascript -e \"display alert \\\"Access Restricted\\\" message \\\"Command-line tools are blocked for standard users.\\\" buttons {\\\"OK\\\"}\" 2>/dev/null \|\| true\n    exit 1\n  fi\nfi\n# END RESTRICT_ZSH_NONADMINS" >> /etc/zshrc```|
+|macOS 12|Ligne de commande|system|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| cat <<'EOF' >> /etc/zshrc
+# BEGIN RESTRICT_ZSH_NONADMINS
+## Prevent non-admin users from using interactive zsh shells
+if [[ -t 1 ]]; then
+  if ! id -Gn \| grep -qw admin; then
+    echo ""
+    echo "Command-line access is restricted by your administrator."
+    osascript -e "display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}" 2>/dev/null \|\| true
+    exit 1
+  fi
+fi
+# END RESTRICT_ZSH_NONADMINS
+EOF```|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|```python3 - <<"PY"
+|macOS 12|Ligne de commande|system|```python3 - <<'PY'
 skip = False
 lines = []
 with open("/etc/zshrc") as src:
