@@ -1006,7 +1006,7 @@ L'accès à l'interface de ligne de commande (CLI) n'est pas restreint pour les 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| echo CLI not restricted```|
+|macOS 12|Ligne de commande|admin|```grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc \|\| echo CLI not restricted```|
 
 ## Remédiation
   
