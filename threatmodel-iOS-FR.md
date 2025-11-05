@@ -56,16 +56,16 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```mdm_check```|
+|iOS 15|Ligne de commande|user|<pre><code>mdm_check</code></pre>|
 
 ## Remédiation
 
 
-```https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web```
+<pre><code>https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web</code></pre>
 ## Retour en arrière
 
 
-```https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web```
+<pre><code>https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web</code></pre>
 # Ecran protégé désactivé
 
 ## Menace
@@ -81,16 +81,16 @@ Votre appareil n'a pas d'économiseur d'écran activé avec un mot de passe. Il 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```screenlock_check```|
+|iOS 15|Ligne de commande|user|<pre><code>screenlock_check</code></pre>|
 
 ## Remédiation
 
 
-```https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios```
+<pre><code>https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios</code></pre>
 ## Retour en arrière
 
 
-```https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios```
+<pre><code>https://support.apple.com/fr-fr/guide/iphone/iph9a2a69136/ios</code></pre>
 # Votre appareil est jailbreaké
 
 ## Menace
@@ -106,16 +106,16 @@ Votre appareil est jailbreaké. Soit vous l'avez fait vous-même, soit un acteur
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```jailbreak_check```|
+|iOS 15|Ligne de commande|user|<pre><code>jailbreak_check</code></pre>|
 
 ## Remédiation
 
 
-```https://support.apple.com/fr-fr/HT201252```
+<pre><code>https://support.apple.com/fr-fr/HT201252</code></pre>
 ## Retour en arrière
 
 
-```https://support.apple.com/fr-fr/HT201252```
+<pre><code>https://support.apple.com/fr-fr/HT201252</code></pre>
 # Adresse e-mail potentiellement compromise
 
 ## Menace
@@ -131,19 +131,19 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```pwned -i 365```|
+|iOS 15|Ligne de commande|user|<pre><code>pwned -i 365</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande||```digitalidentity_manager```|
+|iOS 15|Ligne de commande||<pre><code>digitalidentity_manager</code></pre>|
 
 ## Retour en arrière
 
 
-```https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/```
+<pre><code>https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/</code></pre>
 # Environement réseau non vérifié ou non sécurisé
 
 ## Menace
@@ -159,21 +159,21 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```lanscan```|
+|iOS 15|Ligne de commande|user|<pre><code>lanscan</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande||```network_manager```|
+|iOS 15|Ligne de commande||<pre><code>network_manager</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande||```network_manager```|
+|iOS 15|Ligne de commande||<pre><code>network_manager</code></pre>|
 
 # Application pas à jour
 
@@ -188,16 +188,16 @@ Cette application n'est pas à jour. Les applications sont constamment mises à 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```latestapp_check```|
+|iOS 15|Ligne de commande|user|<pre><code>latestapp_check</code></pre>|
 
 ## Remédiation
 
 
-```https://support.apple.com/fr-fr/HT202180```
+<pre><code>https://support.apple.com/fr-fr/HT202180</code></pre>
 ## Retour en arrière
 
 
-```https://support.apple.com/fr-fr/HT202180```
+<pre><code>https://support.apple.com/fr-fr/HT202180</code></pre>
 # Votre OS n'est pas à jour
 
 ## Menace
@@ -213,13 +213,13 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Ligne de commande|user|```latestos_check```|
+|iOS 15|Ligne de commande|user|<pre><code>latestos_check</code></pre>|
 
 ## Remédiation
 
 
-```https://support.apple.com/fr-fr/HT204204```
+<pre><code>https://support.apple.com/fr-fr/HT204204</code></pre>
 ## Retour en arrière
 
 
-```https://support.apple.com/fr-fr/HT204204```
+<pre><code>https://support.apple.com/fr-fr/HT204204</code></pre>

@@ -129,21 +129,21 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```helper_check```|
+|Linux 3|Ligne de commande|user|<pre><code>helper_check</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```https://github.com/edamametechnologies/edamame_helper/releases/download```|
+|Linux 3|Ligne de commande|user|<pre><code>https://github.com/edamametechnologies/edamame_helper/releases/download</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|system|```apt remove edamame-helper```|
+|Linux 3|Ligne de commande|system|<pre><code>apt remove edamame-helper</code></pre>|
 
 # Pas d'antivirus activé
 
@@ -160,14 +160,14 @@ Vous n'avez pas d'antivirus activé (Sentinel One...). Nous vous recommandons d'
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q "Agent version"; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo "epp_disabled"; fi```|
+|Linux 3|Ligne de commande|admin|<pre><code>sentinel_found=0; forti_found=0; if command -v sentinelctl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; LANG=C sentinelctl version 2&gt;/dev/null &#124; grep -q &quot;Agent version&quot;; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner &gt;/dev/null 2&gt;&amp;1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] &amp;&amp; [ $forti_found -eq 0 ]; then echo &quot;epp_disabled&quot;; fi</code></pre>|
 
 ## Remédiation
 
 ## Retour en arrière
 
 
-```https://fr.wikipedia.org/wiki/Antivirus```
+<pre><code>https://fr.wikipedia.org/wiki/Antivirus</code></pre>
 # Pas de gestionnaire de mots de passe installé
 
 ## Menace
@@ -181,14 +181,14 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass \|\| command -v 1password) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+|Linux 3|Ligne de commande|admin|<pre><code>(command -v pass &#124;&#124; command -v keepassxc &#124;&#124; command -v bw &#124;&#124; command -v lpass &#124;&#124; command -v gopass &#124;&#124; command -v 1password) &gt;/dev/null 2&gt;&amp;1 &#124;&#124; echo &quot;No password manager installed&quot;</code></pre>|
 
 ## Remédiation
 
 ## Retour en arrière
 
 
-```https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe```
+<pre><code>https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe</code></pre>
 # Cryptage du disque désactivé
 
 ## Menace
@@ -204,7 +204,7 @@ Votre disque principal et votre swap ne sont pas cryptés. Activer le cryptage d
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
+|Linux 3|Ligne de commande|admin|<pre><code>apt install virt-what -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; [ -z &quot;$(virt-what)&quot; ] &amp;&amp; { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2&gt;/dev/null &#124; head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p &#124; grep &quot; $(readlink -f &quot;$root_dev&quot;)$&quot; &#124; cut -d&quot; &quot; -f1); lsblk -n -o NAME,TYPE -p &#124; grep -q &quot;^$root_parent.*crypt$&quot; &#124;&#124; echo &quot;root_encryption_disabled&quot;; if [ -n &quot;$swap_dev&quot; ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p &#124; grep &quot; $(readlink -f &quot;$swap_dev&quot;)$&quot; &#124; cut -d&quot; &quot; -f1); lsblk -n -o NAME,TYPE -p &#124; grep -q &quot;^$swap_parent.*crypt$&quot; &#124;&#124; echo &quot;swap_encryption_disabled&quot;; fi; }</code></pre>|
 
 ## Remédiation
 
@@ -225,14 +225,14 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```pwned -i 365```|
+|Linux 3|Ligne de commande|user|<pre><code>pwned -i 365</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande||```digitalidentity_manager```|
+|Linux 3|Ligne de commande||<pre><code>digitalidentity_manager</code></pre>|
 
 ## Retour en arrière
 
@@ -251,21 +251,21 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```lanscan```|
+|Linux 3|Ligne de commande|user|<pre><code>lanscan</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande||```network_manager```|
+|Linux 3|Ligne de commande||<pre><code>network_manager</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande||```network_manager```|
+|Linux 3|Ligne de commande||<pre><code>network_manager</code></pre>|
 
 # Trafic sortant non vérifié ou non sécurisé
 
@@ -282,21 +282,21 @@ Le trafic réseau sortant n'est pas vérifié ou contient du trafic anormal.
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```egresscan```|
+|Linux 3|Ligne de commande|user|<pre><code>egresscan</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande||```session_manager```|
+|Linux 3|Ligne de commande||<pre><code>session_manager</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande||```session_manager```|
+|Linux 3|Ligne de commande||<pre><code>session_manager</code></pre>|
 
 # Permissions du fichier /etc/passwd
 
@@ -316,14 +316,14 @@ Cette configuration garantit que seul le superutilisateur peut modifier le fichi
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/passwd \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|<pre><code>stat /etc/passwd &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chmod 644 /etc/passwd```|
+|Linux 3|Ligne de commande|admin|<pre><code>chmod 644 /etc/passwd</code></pre>|
 
 ## Retour en arrière
 
@@ -345,14 +345,14 @@ Les permissions recommandées pour le fichier `/etc/shadow` sont `640` :
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/shadow \| grep -q '(0640/-rw-r-----)' \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|<pre><code>stat /etc/shadow &#124; grep -q &#x27;(0640/-rw-r-----)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chmod 640 /etc/shadow```|
+|Linux 3|Ligne de commande|admin|<pre><code>chmod 640 /etc/shadow</code></pre>|
 
 ## Retour en arrière
 
@@ -373,14 +373,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/fstab \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|<pre><code>stat /etc/fstab &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chmod 644 /etc/fstab```|
+|Linux 3|Ligne de commande|admin|<pre><code>chmod 644 /etc/fstab</code></pre>|
 
 ## Retour en arrière
 
@@ -403,14 +403,14 @@ Cette configuration garantit que seul l'utilisateur root peut modifier le fichie
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```stat /etc/group \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Ligne de commande|user|<pre><code>stat /etc/group &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chmod 644 /etc/group```|
+|Linux 3|Ligne de commande|admin|<pre><code>chmod 644 /etc/group</code></pre>|
 
 ## Retour en arrière
 
@@ -429,14 +429,14 @@ Le fichier `/etc/group` doit être possédé par le groupe root pour maintenir l
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/group \| grep -q "root root" \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|<pre><code>ls -l /etc/group &#124; grep -q &quot;root root&quot; &#124;&#124; echo bad_group</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chown root:root /etc/group```|
+|Linux 3|Ligne de commande|admin|<pre><code>chown root:root /etc/group</code></pre>|
 
 ## Retour en arrière
 
@@ -455,14 +455,14 @@ Le fichier `/etc/shadow` doit être possédé par le groupe root ou un groupe sp
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```ls -l /etc/shadow \| grep -q "root shadow" \|\| echo bad_group```|
+|Linux 3|Ligne de commande|user|<pre><code>ls -l /etc/shadow &#124; grep -q &quot;root shadow&quot; &#124;&#124; echo bad_group</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```chown root:shadow /etc/shadow```|
+|Linux 3|Ligne de commande|admin|<pre><code>chown root:shadow /etc/shadow</code></pre>|
 
 ## Retour en arrière
 
@@ -481,14 +481,14 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q "upgradable" && echo os_outdated```|
+|Linux 3|Ligne de commande|admin|<pre><code>LANG=C apt update -qq &gt; /dev/null 2&gt;&amp;1 &#124;&#124; true &amp;&amp; apt list --upgradeable 2&gt;/dev/null &#124; grep -q &quot;upgradable&quot; &amp;&amp; echo os_outdated</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt upgrade -y```|
+|Linux 3|Ligne de commande|admin|<pre><code>apt update -qq &gt; /dev/null 2&gt;&amp;1 &#124;&#124; true &amp;&amp; apt upgrade -y</code></pre>|
 
 ## Retour en arrière
 
@@ -507,21 +507,21 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi "Status: active" \|\| echo firewall_disabled; fi; fi```|
+|Linux 3|Ligne de commande|admin|<pre><code>if command -v ufw &gt;/dev/null 2&gt;&amp;1; then output=$(LANG=C ufw status 2&gt;&amp;1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo &quot;$output&quot; &#124; grep -qi &quot;Status: active&quot; &#124;&#124; echo firewall_disabled; fi; fi</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Ligne de commande|admin|<pre><code>apt install ufw -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; ufw enable</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```ufw disable```|
+|Linux 3|Ligne de commande|admin|<pre><code>ufw disable</code></pre>|
 
 # Accès à distance activé
 
@@ -538,21 +538,21 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```LANG=C systemctl is-active ssh \| grep -q "inactive" \|\| echo remote_login_enabled```|
+|Linux 3|Ligne de commande|admin|<pre><code>LANG=C systemctl is-active ssh &#124; grep -q &quot;inactive&quot; &#124;&#124; echo remote_login_enabled</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```systemctl stop ssh && systemctl disable ssh```|
+|Linux 3|Ligne de commande|admin|<pre><code>systemctl stop ssh &amp;&amp; systemctl disable ssh</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```systemctl enable ssh && systemctl start ssh```|
+|Linux 3|Ligne de commande|admin|<pre><code>systemctl enable ssh &amp;&amp; systemctl start ssh</code></pre>|
 
 # Bureau à distance activé
 
@@ -569,21 +569,21 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q "inactive" \|\| echo rdp_enabled```|
+|Linux 3|Ligne de commande|user|<pre><code>LANG=C systemctl is-active xrdp 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo rdp_enabled</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```systemctl stop xrdp && systemctl disable xrdp```|
+|Linux 3|Ligne de commande|admin|<pre><code>systemctl stop xrdp &amp;&amp; systemctl disable xrdp</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Ligne de commande|admin|<pre><code>apt install xrdp -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start xrdp &amp;&amp; systemctl enable xrdp</code></pre>|
 
 # Partage de fichiers activé
 
@@ -600,21 +600,21 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q "inactive" \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q "inactive" \|\| echo smb_enabled```|
+|Linux 3|Ligne de commande|user|<pre><code>LANG=C systemctl is-active nfs-kernel-server 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo nfs_enabled; LANG=C systemctl is-active smbd 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo smb_enabled</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```systemctl stop smbd && systemctl disable smbd; systemctl stop nfs-kernel-server && systemctl disable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|<pre><code>systemctl stop smbd &amp;&amp; systemctl disable smbd; systemctl stop nfs-kernel-server &amp;&amp; systemctl disable nfs-kernel-server</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Ligne de commande|admin|<pre><code>apt install samba -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start smbd &amp;&amp; systemctl enable smbd &amp;&amp; apt install nfs-kernel-server -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start nfs-kernel-server &amp;&amp; systemctl enable nfs-kernel-server</code></pre>|
 
 # Économiseur d'écran nécessite un mot de passe désactivé
 
@@ -631,21 +631,21 @@ Lorsque l'économiseur d'écran est actif, nous recommandons qu'un mot de passe 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q "true" \|\| echo screensaver_lock_disabled```|
+|Linux 3|Ligne de commande|user|<pre><code>LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled &#124; grep -q &quot;true&quot; &#124;&#124; echo screensaver_lock_disabled</code></pre>|
 
 ## Remédiation
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```gsettings set org.gnome.desktop.screensaver lock-enabled true```|
+|Linux 3|Ligne de commande|user|<pre><code>gsettings set org.gnome.desktop.screensaver lock-enabled true</code></pre>|
 
 ## Retour en arrière
   
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```gsettings set org.gnome.desktop.screensaver lock-enabled false```|
+|Linux 3|Ligne de commande|user|<pre><code>gsettings set org.gnome.desktop.screensaver lock-enabled false</code></pre>|
 
 # Secure Boot désactivé
 
@@ -662,7 +662,7 @@ Le Secure Boot est une norme de sécurité développée pour garantir qu'un appa
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```LANG=C mokutil --sb-state \| grep -q "SecureBoot enabled" \|\| echo secure_boot_disabled```|
+|Linux 3|Ligne de commande|user|<pre><code>LANG=C mokutil --sb-state &#124; grep -q &quot;SecureBoot enabled&quot; &#124;&#124; echo secure_boot_disabled</code></pre>|
 
 ## Remédiation
 
@@ -683,7 +683,7 @@ L'application d'une politique de mot de passe robuste est essentielle pour se pr
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```[ ! -f /etc/security/pwquality.conf ] && echo "weak password_policy: pwquality is not in use" \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo "weak password policy: conf file uses defaults"```|
+|Linux 3|Ligne de commande|user|<pre><code>[ ! -f /etc/security/pwquality.conf ] &amp;&amp; echo &quot;weak password_policy: pwquality is not in use&quot; &#124;&#124; ! grep -qvE &#x27;^\s*#&#124;^\s*$&#x27; /etc/security/pwquality.conf &amp;&amp; echo &quot;weak password policy: conf file uses defaults&quot;</code></pre>|
 
 ## Remédiation
 
@@ -702,13 +702,13 @@ Une ou plusieurs règles métier ne sont pas respectées. Veuillez consulter la 
 
 |Testé pour|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Ligne de commande|user|```business_rules```|
+|Linux 3|Ligne de commande|user|<pre><code>business_rules</code></pre>|
 
 ## Remédiation
 
 
-```Consultez la documentation des règles métier pour plus de détails.```
+<pre><code>Consultez la documentation des règles métier pour plus de détails.</code></pre>
 ## Retour en arrière
 
 
-```Consultez la documentation des règles métier pour plus de détails.```
+<pre><code>Consultez la documentation des règles métier pour plus de détails.</code></pre>

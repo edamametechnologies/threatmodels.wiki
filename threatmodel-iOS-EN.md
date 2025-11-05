@@ -56,16 +56,16 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```mdm_check```|
+|iOS 15|Command line|user|<pre><code>mdm_check</code></pre>|
 
 ## Remediation
 
 
-```https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web```
+<pre><code>https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web</code></pre>
 ## Rollback
 
 
-```https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web```
+<pre><code>https://support.apple.com/en-us/guide/deployment/depc0aadd3fe/web</code></pre>
 # Screen lock disabled
 
 ## Threat
@@ -81,16 +81,16 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```screenlock_check```|
+|iOS 15|Command line|user|<pre><code>screenlock_check</code></pre>|
 
 ## Remediation
 
 
-```https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios```
+<pre><code>https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios</code></pre>
 ## Rollback
 
 
-```https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios```
+<pre><code>https://support.apple.com/en-us/guide/iphone/iph9a2a69136/ios</code></pre>
 # Your device is jailbroken
 
 ## Threat
@@ -106,16 +106,16 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```jailbreak_check```|
+|iOS 15|Command line|user|<pre><code>jailbreak_check</code></pre>|
 
 ## Remediation
 
 
-```https://support.apple.com/en-us/HT201252```
+<pre><code>https://support.apple.com/en-us/HT201252</code></pre>
 ## Rollback
 
 
-```https://support.apple.com/en-us/HT201252```
+<pre><code>https://support.apple.com/en-us/HT201252</code></pre>
 # Potentially compromised email address
 
 ## Threat
@@ -131,19 +131,19 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```pwned -i 365```|
+|iOS 15|Command line|user|<pre><code>pwned -i 365</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||```digitalidentity_manager```|
+|iOS 15|Command line||<pre><code>digitalidentity_manager</code></pre>|
 
 ## Rollback
 
 
-```https://haveibeenpwned.com/```
+<pre><code>https://haveibeenpwned.com/</code></pre>
 # Unverified or unsafe network environment
 
 ## Threat
@@ -159,21 +159,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```lanscan```|
+|iOS 15|Command line|user|<pre><code>lanscan</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||```network_manager```|
+|iOS 15|Command line||<pre><code>network_manager</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line||```network_manager```|
+|iOS 15|Command line||<pre><code>network_manager</code></pre>|
 
 # App is not up to date
 
@@ -188,16 +188,16 @@ This app is not up to date. Applications are constantly updated to fix potential
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```latestapp_check```|
+|iOS 15|Command line|user|<pre><code>latestapp_check</code></pre>|
 
 ## Remediation
 
 
-```https://support.apple.com/en-us/HT202180```
+<pre><code>https://support.apple.com/en-us/HT202180</code></pre>
 ## Rollback
 
 
-```https://support.apple.com/en-us/HT202180```
+<pre><code>https://support.apple.com/en-us/HT202180</code></pre>
 # Your OS is not up to date
 
 ## Threat
@@ -213,13 +213,13 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|iOS 15|Command line|user|```latestos_check```|
+|iOS 15|Command line|user|<pre><code>latestos_check</code></pre>|
 
 ## Remediation
 
 
-```https://support.apple.com/en-us/HT204204```
+<pre><code>https://support.apple.com/en-us/HT204204</code></pre>
 ## Rollback
 
 
-```https://support.apple.com/en-us/HT204204```
+<pre><code>https://support.apple.com/en-us/HT204204</code></pre>

@@ -129,21 +129,21 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```helper_check```|
+|Linux 3|Command line|user|<pre><code>helper_check</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```https://github.com/edamametechnologies/edamame_helper/releases/download```|
+|Linux 3|Command line|user|<pre><code>https://github.com/edamametechnologies/edamame_helper/releases/download</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|system|```apt remove edamame-helper```|
+|Linux 3|Command line|system|<pre><code>apt remove edamame-helper</code></pre>|
 
 # No antivirus enabled
 
@@ -160,12 +160,12 @@ You don't have any antivirus enabled (Sentinel One...). We recommend you to enab
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```sentinel_found=0; forti_found=0; if command -v sentinelctl >/dev/null 2>&1 && LANG=C sentinelctl version 2>/dev/null \| grep -q "Agent version"; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner >/dev/null 2>&1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] && [ $forti_found -eq 0 ]; then echo "epp_disabled"; fi```|
+|Linux 3|Command line|admin|<pre><code>sentinel_found=0; forti_found=0; if command -v sentinelctl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; LANG=C sentinelctl version 2&gt;/dev/null &#124; grep -q &quot;Agent version&quot;; then sentinel_found=1; fi; if pgrep -f FortiEDRAvScanner &gt;/dev/null 2&gt;&amp;1; then forti_found=1; fi; if [ $sentinel_found -eq 0 ] &amp;&amp; [ $forti_found -eq 0 ]; then echo &quot;epp_disabled&quot;; fi</code></pre>|
 
 ## Remediation
 
 
-```https://help.ubuntu.com/community/Antivirus```
+<pre><code>https://help.ubuntu.com/community/Antivirus</code></pre>
 ## Rollback
 
 # No password manager installed
@@ -181,12 +181,12 @@ You don't have any password manager installed. It's recommended to install one.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```(command -v pass \|\| command -v keepassxc \|\| command -v bw \|\| command -v lpass \|\| command -v gopass \|\| command -v 1password) >/dev/null 2>&1 \|\| echo "No password manager installed"```|
+|Linux 3|Command line|admin|<pre><code>(command -v pass &#124;&#124; command -v keepassxc &#124;&#124; command -v bw &#124;&#124; command -v lpass &#124;&#124; command -v gopass &#124;&#124; command -v 1password) &gt;/dev/null 2&gt;&amp;1 &#124;&#124; echo &quot;No password manager installed&quot;</code></pre>|
 
 ## Remediation
 
 
-```https://en.wikipedia.org/wiki/Password_manager```
+<pre><code>https://en.wikipedia.org/wiki/Password_manager</code></pre>
 ## Rollback
 
 # Disk encryption disabled
@@ -204,16 +204,16 @@ Your main disk and swap are not encrypted. Enabling disk encryption helps protec
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install virt-what -y > /dev/null 2>&1 && [ -z "$(virt-what)" ] && { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2>/dev/null \| head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$root_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$root_parent.*crypt$" \|\| echo "root_encryption_disabled"; if [ -n "$swap_dev" ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p \| grep " $(readlink -f "$swap_dev")$" \| cut -d" " -f1); lsblk -n -o NAME,TYPE -p \| grep -q "^$swap_parent.*crypt$" \|\| echo "swap_encryption_disabled"; fi; }```|
+|Linux 3|Command line|admin|<pre><code>apt install virt-what -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; [ -z &quot;$(virt-what)&quot; ] &amp;&amp; { root_dev=$(findmnt -n -o SOURCE /); swap_dev=$(swapon --show=NAME --noheadings 2&gt;/dev/null &#124; head -n1); root_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p &#124; grep &quot; $(readlink -f &quot;$root_dev&quot;)$&quot; &#124; cut -d&quot; &quot; -f1); lsblk -n -o NAME,TYPE -p &#124; grep -q &quot;^$root_parent.*crypt$&quot; &#124;&#124; echo &quot;root_encryption_disabled&quot;; if [ -n &quot;$swap_dev&quot; ]; then swap_parent=$(lsblk -n -o NAME,TYPE,MOUNTPOINT -p &#124; grep &quot; $(readlink -f &quot;$swap_dev&quot;)$&quot; &#124; cut -d&quot; &quot; -f1); lsblk -n -o NAME,TYPE -p &#124; grep -q &quot;^$swap_parent.*crypt$&quot; &#124;&#124; echo &quot;swap_encryption_disabled&quot;; fi; }</code></pre>|
 
 ## Remediation
 
 
-```https://help.ubuntu.com/community/FullDiskEncryptionHowto```
+<pre><code>https://help.ubuntu.com/community/FullDiskEncryptionHowto</code></pre>
 ## Rollback
 
 
-```https://help.ubuntu.com/community/FullDiskEncryptionHowto```
+<pre><code>https://help.ubuntu.com/community/FullDiskEncryptionHowto</code></pre>
 # Potentially compromised email address
 
 ## Threat
@@ -229,19 +229,19 @@ Check if your email address might have recently appeared in a data breach.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```pwned -i 365```|
+|Linux 3|Command line|user|<pre><code>pwned -i 365</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line||```digitalidentity_manager```|
+|Linux 3|Command line||<pre><code>digitalidentity_manager</code></pre>|
 
 ## Rollback
 
 
-```https://haveibeenpwned.com/```
+<pre><code>https://haveibeenpwned.com/</code></pre>
 # Unverified or unsafe network environment
 
 ## Threat
@@ -257,21 +257,21 @@ The network you are connected to is not a known one or it contains unsafe device
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```lanscan```|
+|Linux 3|Command line|user|<pre><code>lanscan</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line||```network_manager```|
+|Linux 3|Command line||<pre><code>network_manager</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line||```network_manager```|
+|Linux 3|Command line||<pre><code>network_manager</code></pre>|
 
 # Unverified or anomalous traffic
 
@@ -288,21 +288,21 @@ The egress network traffic is not verified or contains anomalous traffic.
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```egresscan```|
+|Linux 3|Command line|user|<pre><code>egresscan</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line||```session_manager```|
+|Linux 3|Command line||<pre><code>session_manager</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line||```session_manager```|
+|Linux 3|Command line||<pre><code>session_manager</code></pre>|
 
 # File permissions /etc/passwd
 
@@ -322,14 +322,14 @@ This setup ensures that only the superuser can modify the file, preserving syste
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/passwd \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Command line|user|<pre><code>stat /etc/passwd &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chmod 644 /etc/passwd```|
+|Linux 3|Command line|admin|<pre><code>chmod 644 /etc/passwd</code></pre>|
 
 ## Rollback
 
@@ -351,14 +351,14 @@ The recommended permissions for the /etc/shadow file are 640:
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/shadow \| grep -q '(0640/-rw-r-----)' \|\| echo bad_permissions```|
+|Linux 3|Command line|user|<pre><code>stat /etc/shadow &#124; grep -q &#x27;(0640/-rw-r-----)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chmod 640 /etc/shadow```|
+|Linux 3|Command line|admin|<pre><code>chmod 640 /etc/shadow</code></pre>|
 
 ## Rollback
 
@@ -379,14 +379,14 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/fstab \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Command line|user|<pre><code>stat /etc/fstab &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chmod 644 /etc/fstab```|
+|Linux 3|Command line|admin|<pre><code>chmod 644 /etc/fstab</code></pre>|
 
 ## Rollback
 
@@ -409,14 +409,14 @@ This setup ensures only the root user can modify the file, protecting the system
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```stat /etc/group \| grep -q '(0644/-rw-r--r--)' \|\| echo bad_permissions```|
+|Linux 3|Command line|user|<pre><code>stat /etc/group &#124; grep -q &#x27;(0644/-rw-r--r--)&#x27; &#124;&#124; echo bad_permissions</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chmod 644 /etc/group```|
+|Linux 3|Command line|admin|<pre><code>chmod 644 /etc/group</code></pre>|
 
 ## Rollback
 
@@ -435,14 +435,14 @@ The `/etc/group` file should be owned by the root group to maintain the integrit
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/group \| grep -q "root root" \|\| echo bad_group```|
+|Linux 3|Command line|user|<pre><code>ls -l /etc/group &#124; grep -q &quot;root root&quot; &#124;&#124; echo bad_group</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chown root:root /etc/group```|
+|Linux 3|Command line|admin|<pre><code>chown root:root /etc/group</code></pre>|
 
 ## Rollback
 
@@ -461,14 +461,14 @@ The `/etc/shadow` file should be owned by the root group or a specific security 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```ls -l /etc/shadow \| grep -q "root shadow" \|\| echo bad_group```|
+|Linux 3|Command line|user|<pre><code>ls -l /etc/shadow &#124; grep -q &quot;root shadow&quot; &#124;&#124; echo bad_group</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```chown root:shadow /etc/shadow```|
+|Linux 3|Command line|admin|<pre><code>chown root:shadow /etc/shadow</code></pre>|
 
 ## Rollback
 
@@ -487,14 +487,14 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C apt update -qq > /dev/null 2>&1 \|\| true && apt list --upgradeable 2>/dev/null \| grep -q "upgradable" && echo os_outdated```|
+|Linux 3|Command line|admin|<pre><code>LANG=C apt update -qq &gt; /dev/null 2&gt;&amp;1 &#124;&#124; true &amp;&amp; apt list --upgradeable 2&gt;/dev/null &#124; grep -q &quot;upgradable&quot; &amp;&amp; echo os_outdated</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt update -qq > /dev/null 2>&1 \|\| true && apt upgrade -y```|
+|Linux 3|Command line|admin|<pre><code>apt update -qq &gt; /dev/null 2&gt;&amp;1 &#124;&#124; true &amp;&amp; apt upgrade -y</code></pre>|
 
 ## Rollback
 
@@ -513,21 +513,21 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```if command -v ufw >/dev/null 2>&1; then output=$(LANG=C ufw status 2>&1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo "$output" \| grep -qi "Status: active" \|\| echo firewall_disabled; fi; fi```|
+|Linux 3|Command line|admin|<pre><code>if command -v ufw &gt;/dev/null 2&gt;&amp;1; then output=$(LANG=C ufw status 2&gt;&amp;1); ufw_exit_code=$?; if [ $ufw_exit_code -eq 0 ]; then echo &quot;$output&quot; &#124; grep -qi &quot;Status: active&quot; &#124;&#124; echo firewall_disabled; fi; fi</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install ufw -y > /dev/null 2>&1 && ufw enable```|
+|Linux 3|Command line|admin|<pre><code>apt install ufw -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; ufw enable</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```ufw disable```|
+|Linux 3|Command line|admin|<pre><code>ufw disable</code></pre>|
 
 # Remote login enabled
 
@@ -544,21 +544,21 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```LANG=C systemctl is-active ssh \| grep -q "inactive" \|\| echo remote_login_enabled```|
+|Linux 3|Command line|admin|<pre><code>LANG=C systemctl is-active ssh &#124; grep -q &quot;inactive&quot; &#124;&#124; echo remote_login_enabled</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```systemctl stop ssh && systemctl disable ssh```|
+|Linux 3|Command line|admin|<pre><code>systemctl stop ssh &amp;&amp; systemctl disable ssh</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```systemctl enable ssh && systemctl start ssh```|
+|Linux 3|Command line|admin|<pre><code>systemctl enable ssh &amp;&amp; systemctl start ssh</code></pre>|
 
 # Remote desktop enabled
 
@@ -575,21 +575,21 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C systemctl is-active xrdp 2>/dev/null \| grep -q "inactive" \|\| echo rdp_enabled```|
+|Linux 3|Command line|user|<pre><code>LANG=C systemctl is-active xrdp 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo rdp_enabled</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```systemctl stop xrdp && systemctl disable xrdp```|
+|Linux 3|Command line|admin|<pre><code>systemctl stop xrdp &amp;&amp; systemctl disable xrdp</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install xrdp -y > /dev/null 2>&1 && systemctl start xrdp && systemctl enable xrdp```|
+|Linux 3|Command line|admin|<pre><code>apt install xrdp -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start xrdp &amp;&amp; systemctl enable xrdp</code></pre>|
 
 # File sharing enabled
 
@@ -606,21 +606,21 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C systemctl is-active nfs-kernel-server 2>/dev/null \| grep -q "inactive" \|\| echo nfs_enabled; LANG=C systemctl is-active smbd 2>/dev/null \| grep -q "inactive" \|\| echo smb_enabled```|
+|Linux 3|Command line|user|<pre><code>LANG=C systemctl is-active nfs-kernel-server 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo nfs_enabled; LANG=C systemctl is-active smbd 2&gt;/dev/null &#124; grep -q &quot;inactive&quot; &#124;&#124; echo smb_enabled</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```systemctl stop smbd && systemctl disable smbd; systemctl stop nfs-kernel-server && systemctl disable nfs-kernel-server```|
+|Linux 3|Command line|admin|<pre><code>systemctl stop smbd &amp;&amp; systemctl disable smbd; systemctl stop nfs-kernel-server &amp;&amp; systemctl disable nfs-kernel-server</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|admin|```apt install samba -y > /dev/null 2>&1 && systemctl start smbd && systemctl enable smbd && apt install nfs-kernel-server -y > /dev/null 2>&1 && systemctl start nfs-kernel-server && systemctl enable nfs-kernel-server```|
+|Linux 3|Command line|admin|<pre><code>apt install samba -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start smbd &amp;&amp; systemctl enable smbd &amp;&amp; apt install nfs-kernel-server -y &gt; /dev/null 2&gt;&amp;1 &amp;&amp; systemctl start nfs-kernel-server &amp;&amp; systemctl enable nfs-kernel-server</code></pre>|
 
 # Screen saver requires password disabled
 
@@ -637,21 +637,21 @@ When the screen saver is active, we recommend that a password is required to exi
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled \| grep -q "true" \|\| echo screensaver_lock_disabled```|
+|Linux 3|Command line|user|<pre><code>LANG=C gsettings get org.gnome.desktop.screensaver lock-enabled &#124; grep -q &quot;true&quot; &#124;&#124; echo screensaver_lock_disabled</code></pre>|
 
 ## Remediation
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled true```|
+|Linux 3|Command line|user|<pre><code>gsettings set org.gnome.desktop.screensaver lock-enabled true</code></pre>|
 
 ## Rollback
   
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```gsettings set org.gnome.desktop.screensaver lock-enabled false```|
+|Linux 3|Command line|user|<pre><code>gsettings set org.gnome.desktop.screensaver lock-enabled false</code></pre>|
 
 # Secure boot disabled
 
@@ -668,16 +668,16 @@ Secure Boot is a security standard developed to ensure that a device boots using
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```LANG=C mokutil --sb-state \| grep -q "SecureBoot enabled" \|\| echo secure_boot_disabled```|
+|Linux 3|Command line|user|<pre><code>LANG=C mokutil --sb-state &#124; grep -q &quot;SecureBoot enabled&quot; &#124;&#124; echo secure_boot_disabled</code></pre>|
 
 ## Remediation
 
 
-```https://wiki.debian.org/SecureBoot```
+<pre><code>https://wiki.debian.org/SecureBoot</code></pre>
 ## Rollback
 
 
-```https://wiki.debian.org/SecureBoot```
+<pre><code>https://wiki.debian.org/SecureBoot</code></pre>
 # Weak password policy
 
 ## Threat
@@ -693,16 +693,16 @@ Enforcing a strong password policy is essential to protect against unauthorized 
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```[ ! -f /etc/security/pwquality.conf ] && echo "weak password_policy: pwquality is not in use" \|\| ! grep -qvE '^\s*#\|^\s*$' /etc/security/pwquality.conf && echo "weak password policy: conf file uses defaults"```|
+|Linux 3|Command line|user|<pre><code>[ ! -f /etc/security/pwquality.conf ] &amp;&amp; echo &quot;weak password_policy: pwquality is not in use&quot; &#124;&#124; ! grep -qvE &#x27;^\s*#&#124;^\s*$&#x27; /etc/security/pwquality.conf &amp;&amp; echo &quot;weak password policy: conf file uses defaults&quot;</code></pre>|
 
 ## Remediation
 
 
-```https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html```
+<pre><code>https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html</code></pre>
 ## Rollback
 
 
-```https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html```
+<pre><code>https://manpages.ubuntu.com/manpages/questing/en/man3/pwquality.3.html</code></pre>
 # Business rule not respected
 
 ## Threat
@@ -716,13 +716,13 @@ One or more business rules are not respected. Please check the command output fo
 
 |Tested for|Action|Elevation|Script|
 | :--- | :--- | :--- | :--- |
-|Linux 3|Command line|user|```business_rules```|
+|Linux 3|Command line|user|<pre><code>business_rules</code></pre>|
 
 ## Remediation
 
 
-```Refer to the business rules documentation for more details.```
+<pre><code>Refer to the business rules documentation for more details.</code></pre>
 ## Rollback
 
 
-```Refer to the business rules documentation for more details.```
+<pre><code>Refer to the business rules documentation for more details.</code></pre>
