@@ -167,23 +167,47 @@ Le logiciel d'assistance d'EDAMAME n'est pas en cours d'exécution ou a besoin d
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>helper_check</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+helper_check
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>https://github.com/edamametechnologies/edamame_helper/releases/download</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+https://github.com/edamametechnologies/edamame_helper/releases/download
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh
+```
+  
 
 # Réponse au ping activée
 
@@ -198,23 +222,47 @@ Votre ordinateur répondra si quelque chose essaie de vérifier sa présence. Ce
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode &#124; grep -E &quot;disabled&#124;is off&quot;</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | grep -E "disabled|is off"
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off
+```
+  
 
 # Profils MDM installés
 
@@ -229,21 +277,39 @@ Un ou plusieurs profils de gestion des appareils mobiles (MDM) sont installés s
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>profiles -P &#124; grep profileIdentifier &#124; grep -v digital_health_restrictions &#124; grep -v dateandtime</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+profiles -P | grep profileIdentifier | grep -v digital_health_restrictions | grep -v dateandtime
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>profiles remove -all -forced</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+profiles remove -all -forced
+```
+  
 
 ## Retour en arrière
 
 
-<pre><code>https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web</code></pre>
+```sh
+https://support.apple.com/fr-fr/guide/deployment/depc0aadd3fe/web
+```
 # Administration à distance JAMF installée
 
 ## Menace
@@ -257,21 +323,39 @@ Votre ordinateur est, ou peut être, administré à distance par un tiers à l'a
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>pgrep jamf</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+pgrep jamf
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>jamf removeFramework</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+jamf removeFramework
+```
+  
 
 ## Retour en arrière
 
 
-<pre><code>https://www.jamf.com/fr</code></pre>
+```sh
+https://www.jamf.com/fr
+```
 # Wake On LAN activé
 
 ## Menace
@@ -285,23 +369,47 @@ Wake on LAN est une fonctionnalité qui peut réveiller automatiquement votre or
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>systemsetup getwakeonnetworkaccess &#124; grep -v Off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+systemsetup getwakeonnetworkaccess | grep -v Off
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>systemsetup -setwakeonnetworkaccess off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+systemsetup -setwakeonnetworkaccess off
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>systemsetup -setwakeonnetworkaccess on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+systemsetup -setwakeonnetworkaccess on
+```
+  
 
 # Mises à jour Appstore manuelles
 
@@ -316,23 +424,47 @@ Les applications sont constamment mises à jour pour résoudre les problèmes de
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|globalpreferences|<pre><code>defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2&gt;&amp;1 &#124; grep -v 1</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|globalpreferences|
+  
+
+
+**Script**
+```sh
+defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 | grep -v 1
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
+```
+  
 
 # Pare-feu local désactivé
 
@@ -347,23 +479,47 @@ Votre pare-feu local est désactivé. C'est bien dans un environnement de confia
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate &#124; grep disabled</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate | grep disabled
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off
+```
+  
 
 # Login automatique activé
 
@@ -378,23 +534,47 @@ La connexion automatique peut sembler très pratique mais en fait c'est une mena
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|globalpreferences|<pre><code>defaults read /Library/Preferences/com.apple.loginwindow &#124; grep autoLoginUser</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|globalpreferences|
+  
+
+
+**Script**
+```sh
+defaults read /Library/Preferences/com.apple.loginwindow | grep autoLoginUser
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.preferences.users</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.preferences.users
+```
+  
 
 # Accès à distance activé
 
@@ -409,23 +589,47 @@ L'accès à distance est activée. Ce n'est pas nécessaire sauf si vous êtes u
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>systemsetup -getremotelogin &#124; grep On</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+systemsetup -getremotelogin | grep On
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>echo yes &#124; systemsetup -setremotelogin off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+echo yes | systemsetup -setremotelogin off
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>systemsetup -setremotelogin on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+systemsetup -setremotelogin on
+```
+  
 
 # Bureau à distance activé
 
@@ -440,23 +644,47 @@ La connexion au bureau à distance est activée. Ce n'est pas nécessaire sauf s
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>pgrep ARDAgent</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+pgrep ARDAgent
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate
+```
+  
 
 # Partage de fichiers activé
 
@@ -471,23 +699,47 @@ Le partage de fichiers est activé. Bien que cela puisse être intentionnel, nou
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>launchctl list &#124; grep smbd</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+launchctl list | grep smbd
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist &amp;&amp; defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk
+```
+  
 
 # Événements à distance activés
 
@@ -502,23 +754,47 @@ Les événements à distance sont activés. Bien que cela puisse être intention
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>launchctl print-disabled system &#124; grep com.apple.AEServer &#124; grep -E &#x27;enabled&#124;false&#x27;</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+launchctl print-disabled system | grep com.apple.AEServer | grep -E 'enabled|false'
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>systemsetup -setremoteappleevents off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+systemsetup -setremoteappleevents off
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|fulldisk|<pre><code>systemsetup -setremoteappleevents on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|fulldisk|
+  
+
+
+**Script**
+```sh
+systemsetup -setremoteappleevents on
+```
+  
 
 # Clé d'entreprise de récupération de disque
 
@@ -533,18 +809,30 @@ Il semble que le disque dur de votre ordinateur ait été crypté par votre empl
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>fdesetup hasinstitutionalrecoverykey &#124; grep true</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+fdesetup hasinstitutionalrecoverykey | grep true
+```
+  
 
 ## Remédiation
 
 
-<pre><code>https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&amp;_x_tr_tl=fr&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp</code></pre>
+```sh
+https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp
+```
 ## Retour en arrière
 
 
-<pre><code>https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&amp;_x_tr_tl=fr&amp;_x_tr_hl=en&amp;_x_tr_pto=wapp</code></pre>
+```sh
+https://derflounder-wordpress-com.translate.goog/2019/07/03/managing-macos-mojaves-filevault-2-with-fdesetup/?_x_tr_sl=auto&_x_tr_tl=fr&_x_tr_hl=en&_x_tr_pto=wapp
+```
 # Encryption du disque désactivée
 
 ## Menace
@@ -558,23 +846,47 @@ Votre stockage principal n'est pas crypté. Bien qu'il y ait un petit impact sur
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>system_profiler SPHardwareDataType &#124; grep -q &#x27;Virtual&#x27; &#124;&#124; fdesetup isactive &#124; grep false</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+system_profiler SPHardwareDataType | grep -q 'Virtual' || fdesetup isactive | grep false
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.preference.security?FileVault</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.preference.security?FileVault
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.preference.security?FileVault</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.preference.security?FileVault
+```
+  
 
 # Applications non signées autorisées
 
@@ -589,23 +901,47 @@ Votre ordinateur a été configuré pour autoriser l'exécution d'applications n
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>spctl --status &#124; grep disabled</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+spctl --status | grep disabled
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>spctl --global-enable</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+spctl --global-enable
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>spctl --global-disable</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+spctl --global-disable
+```
+  
 
 # Mises à jour système manuelles
 
@@ -620,23 +956,47 @@ Les mises à jour du système sont manuelles. Vous devriez vraiment activer les 
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|globalpreferences|<pre><code>defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2&gt;/dev/null &#124; grep -q 1 &#124;&#124; echo macosupdate_disabled</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|globalpreferences|
+  
+
+
+**Script**
+```sh
+defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null | grep -q 1 || echo macosupdate_disabled
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off
+```
+  
 
 # Ecran protégé désactivé
 
@@ -651,23 +1011,47 @@ Votre ordinateur n'a pas d'économiseur d'écran activé avec un mot de passe. I
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>sysadminctl -screenLock status 2&gt;&amp;1 &#124; grep off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+sysadminctl -screenLock status 2>&1 | grep off
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension
+```
+  
 
 # Pas d'antivirus activé
 
@@ -682,18 +1066,30 @@ Vous n'avez pas d'antivirus installé (MalwareBytes, Sentinel One, BitDefender..
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>if ! ( pgrep BDLDaemon &gt;/dev/null &#124;&#124; pgrep RTProtectionDaemon &gt;/dev/null &#124;&#124; sentinelctl version 2&gt;/dev/null &#124; grep -q &quot;SentinelOne&quot; &#124;&#124; ( xprotect status 2&gt;/dev/null &#124; grep -q &quot;launch scans: enabled&quot; &amp;&amp; xprotect status 2&gt;/dev/null &#124; grep -q &quot;background scans: enabled&quot; ) ); then echo &quot;epp_disabled&quot;; fi;</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+if ! ( pgrep BDLDaemon >/dev/null || pgrep RTProtectionDaemon >/dev/null || sentinelctl version 2>/dev/null | grep -q "SentinelOne" || ( xprotect status 2>/dev/null | grep -q "launch scans: enabled" && xprotect status 2>/dev/null | grep -q "background scans: enabled" ) ); then echo "epp_disabled"; fi;
+```
+  
 
 ## Remédiation
 
 
-<pre><code>https://www.malwarebytes.com/</code></pre>
+```sh
+https://www.malwarebytes.com/
+```
 ## Retour en arrière
 
 
-<pre><code>https://www.apple.com/fr/macos/security/</code></pre>
+```sh
+https://www.apple.com/fr/macos/security/
+```
 # Pas de gestionnaire de mots de passe installé
 
 ## Menace
@@ -705,16 +1101,26 @@ Vous n'avez pas de gestionnaire de mots de passe installé. Nous vous recommando
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>([ -d &quot;/Applications/1Password.app&quot; ] &#124;&#124; [ -d &quot;/Applications/LastPass.app&quot; ] &#124;&#124; [ -d &quot;/Applications/KeePassXC.app&quot; ] &#124;&#124; [ -d &quot;/Applications/1Password7.app&quot; ] &#124;&#124; [ -d &quot;$HOME/Applications/Chrome Apps.localized/Google Password Manager.app&quot; ] &#124;&#124; [ -d &quot;/Applications/Bitwarden.app&quot; ]) &gt;/dev/null 2&gt;&amp;1 &#124;&#124; echo &quot;No password manager installed&quot;</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+([ -d "/Applications/1Password.app" ] || [ -d "/Applications/LastPass.app" ] || [ -d "/Applications/KeePassXC.app" ] || [ -d "/Applications/1Password7.app" ] || [ -d "$HOME/Applications/Chrome Apps.localized/Google Password Manager.app" ] || [ -d "/Applications/Bitwarden.app" ]) >/dev/null 2>&1 || echo "No password manager installed"
+```
+  
 
 ## Remédiation
 
 ## Retour en arrière
 
 
-<pre><code>https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe</code></pre>
+```sh
+https://fr.wikipedia.org/wiki/Gestionnaire_de_mots_de_passe
+```
 # Protection d'intégrité système désactivée
 
 ## Menace
@@ -728,18 +1134,30 @@ La Protection de l'Intégrité du Système est une capacité clé de macOS qui e
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>csrutil status &#124; grep disabled</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+csrutil status | grep disabled
+```
+  
 
 ## Remédiation
 
 
-<pre><code>https://support.apple.com/fr-fr/HT204899</code></pre>
+```sh
+https://support.apple.com/fr-fr/HT204899
+```
 ## Retour en arrière
 
 
-<pre><code>https://support.apple.com/fr-fr/HT204899</code></pre>
+```sh
+https://support.apple.com/fr-fr/HT204899
+```
 # Compte invité activé
 
 ## Menace
@@ -753,23 +1171,47 @@ Le compte invité est activé. C'est généralement bien, mais il n'est pas si f
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>sysadminctl -guestAccount status 2&gt;&amp;1 &#124; grep enabled</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+sysadminctl -guestAccount status 2>&1 | grep enabled
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>sysadminctl -guestAccount off</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+sysadminctl -guestAccount off
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>sysadminctl -guestAccount on</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+sysadminctl -guestAccount on
+```
+  
 
 # Utilisateur root activé
 
@@ -784,18 +1226,30 @@ Un utilisateur système spécial a été configuré sur votre ordinateur. Ceci e
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>dscl . -read /Users/root Password &#124; grep &#x27;\*\*&#x27;</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+dscl . -read /Users/root Password | grep '\*\*'
+```
+  
 
 ## Remédiation
 
 
-<pre><code>https://support.apple.com/fr-fr/HT204012</code></pre>
+```sh
+https://support.apple.com/fr-fr/HT204012
+```
 ## Retour en arrière
 
 
-<pre><code>https://support.apple.com/fr-fr/HT204012</code></pre>
+```sh
+https://support.apple.com/fr-fr/HT204012
+```
 # Changement de paramètres système non protégés
 
 ## Menace
@@ -809,23 +1263,47 @@ Les paramètres de votre système informatique peuvent être modifiés par tous 
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>security authorizationdb read system.preferences 2&gt; /dev/null &#124; grep -A1 shared &#124; grep true</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+security authorizationdb read system.preferences 2> /dev/null | grep -A1 shared | grep true
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>security authorizationdb read system.preferences &gt; /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c &quot;Set :shared false&quot; /tmp/system.preferences.plist; security authorizationdb write system.preferences &lt; /tmp/system.preferences.plist</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>security authorizationdb read system.preferences &gt; /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c &quot;Set :shared true&quot; /tmp/system.preferences.plist; security authorizationdb write system.preferences &lt; /tmp/system.preferences.plist</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist
+```
+  
 
 # Adresse e-mail potentiellement compromise
 
@@ -840,21 +1318,39 @@ Vérifiez si votre adresse e-mail est peut-être apparue récemment dans une fui
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>pwned -i 365</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+pwned -i 365
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>digitalidentity_manager</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+digitalidentity_manager
+```
+  
 
 ## Retour en arrière
 
 
-<pre><code>https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/</code></pre>
+```sh
+https://www.futura-sciences.com/tech/actualites/internet-voici-savoir-si-vos-donnees-personnelles-internet-ont-ete-piratees-103095/
+```
 # Environement réseau non vérifié ou non sécurisé
 
 ## Menace
@@ -868,23 +1364,47 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>lanscan</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+lanscan
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>network_manager</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>network_manager</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 # Trafic sortant non vérifié ou non sécurisé
 
@@ -899,23 +1419,47 @@ Le trafic réseau sortant n'est pas vérifié ou contient du trafic anormal.
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>egresscan</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+egresscan
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>session_manager</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+session_manager
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>session_manager</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+session_manager
+```
+  
 
 # Votre OS n'est pas à jour
 
@@ -930,21 +1474,39 @@ Votre système d'exploitation n'est pas à jour, veuillez procéder à sa mise �
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|globalpreferences|<pre><code>defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist &#124; grep macOS</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|globalpreferences|
+  
+
+
+**Script**
+```sh
+defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist | grep macOS
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande||<pre><code>x-apple.systempreferences:com.apple.preferences.softwareupdate</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+x-apple.systempreferences:com.apple.preferences.softwareupdate
+```
+  
 
 ## Retour en arrière
 
 
-<pre><code>https://www.techadvisor.com/article/1490855/comment-installer-ancienne-version-macos.html</code></pre>
+```sh
+https://www.techadvisor.com/article/1490855/comment-installer-ancienne-version-macos.html
+```
 # Navigateur Chrome non à jour
 
 ## Menace
@@ -956,20 +1518,32 @@ Votre navigateur Google Chrome n'est pas à jour. Exécuter la dernière version
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &amp;&gt;/dev/null &amp;&amp; { local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); latest_version=$(curl -s &quot;https://formulae.brew.sh/api/cask/google-chrome.json&quot; &#124; sed -n &#x27;s/.*\&quot;version\&quot;: \&quot;\([^\&quot;]*\)\&quot;.*/\1/p&#x27;); if [ &quot;$(printf &#x27;%s
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null && { local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" | sed -n 's/.*\"version\": \"\([^\"]*\)\".*/\1/p'); if [ "$(printf '%s
 %s
-&#x27; &quot;$local_version&quot; &quot;$latest_version&quot; &#124; sort -V &#124; tail -n1)&quot; = &quot;$latest_version&quot; ] &amp;&amp; [ &quot;$local_version&quot; != &quot;$latest_version&quot; ]; then echo &quot;Chrome is not up to date (Installed: $local_version, Latest: $latest_version)&quot;; fi; }</code></pre>|
+' "$local_version" "$latest_version" | sort -V | tail -n1)" = "$latest_version" ] && [ "$local_version" != "$latest_version" ]; then echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; }
+```
+  
 
 ## Remédiation
 
 
-<pre><code>https://support.google.com/chrome/answer/95414?hl=fr</code></pre>
+```sh
+https://support.google.com/chrome/answer/95414?hl=fr
+```
 ## Retour en arrière
 
 
-<pre><code>https://support.google.com/chrome/a/answer/6350036?hl=fr</code></pre>
+```sh
+https://support.google.com/chrome/a/answer/6350036?hl=fr
+```
 # Règle métier non respectée
 
 ## Menace
@@ -981,18 +1555,30 @@ Une ou plusieurs règles métier ne sont pas respectées. Veuillez consulter la 
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|<pre><code>business_rules</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+business_rules
+```
+  
 
 ## Remédiation
 
 
-<pre><code>Consultez la documentation des règles métier pour plus de détails.</code></pre>
+```sh
+Consultez la documentation des règles métier pour plus de détails.
+```
 ## Retour en arrière
 
 
-<pre><code>Consultez la documentation des règles métier pour plus de détails.</code></pre>
+```sh
+Consultez la documentation des règles métier pour plus de détails.
+```
 # CLI non restreint pour les utilisateurs standard
 
 ## Menace
@@ -1006,49 +1592,73 @@ L'accès à l'interface de ligne de commande (CLI) n'est pas restreint pour les 
 ## Implémentation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|admin|<pre><code>grep -q &quot;BEGIN RESTRICT_ZSH_NONADMINS&quot; /etc/zshrc &#124;&#124; echo CLI not restricted</code></pre>|
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|admin|
+  
+
+
+**Script**
+```sh
+grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc || echo CLI not restricted
+```
+  
 
 ## Remédiation
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>grep -q &quot;BEGIN RESTRICT_ZSH_NONADMINS&quot; /etc/zshrc &#124;&#124; cat &lt;&lt;&#x27;EOF&#x27; &gt;&gt; /etc/zshrc
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc || cat <<'EOF' >> /etc/zshrc
 # BEGIN RESTRICT_ZSH_NONADMINS
 ## Prevent non-admin users from using interactive zsh shells
 if [[ -t 1 ]]; then
-  if ! id -Gn &#124; grep -qw admin; then
-    echo &quot;&quot;
-    echo &quot;Command-line access is restricted by your administrator.&quot;
-    osascript -e &quot;display alert \&quot;Access Restricted\&quot; message \&quot;Command-line tools are blocked for standard users.\&quot; buttons {\&quot;OK\&quot;}&quot; 2&gt;/dev/null &#124;&#124; true
+  if ! id -Gn | grep -qw admin; then
+    echo ""
+    echo "Command-line access is restricted by your administrator."
+    osascript -e "display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}" 2>/dev/null || true
     exit 1
   fi
 fi
 # END RESTRICT_ZSH_NONADMINS
-EOF</code></pre>|
+EOF
+```
+  
 
 ## Retour en arrière
   
 
-|Testé pour|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|macOS 12|Ligne de commande|system|<pre><code>python3 - &lt;&lt;&#x27;PY&#x27;
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|system|
+  
+
+
+**Script**
+```sh
+python3 - <<'PY'
 skip = False
 lines = []
-with open(&quot;/etc/zshrc&quot;) as src:
+with open("/etc/zshrc") as src:
     for line in src:
-        if &quot;BEGIN RESTRICT_ZSH_NONADMINS&quot; in line:
+        if "BEGIN RESTRICT_ZSH_NONADMINS" in line:
             skip = True
             continue
-        if &quot;END RESTRICT_ZSH_NONADMINS&quot; in line:
+        if "END RESTRICT_ZSH_NONADMINS" in line:
             skip = False
             continue
         if not skip:
             lines.append(line)
-with open(&quot;/etc/zshrc&quot;, &quot;w&quot;) as dst:
+with open("/etc/zshrc", "w") as dst:
     dst.writelines(lines)
-print(&quot;[OK] zsh block removed&quot;)
+print("[OK] zsh block removed")
 PY
-</code></pre>|
+
+```
+  

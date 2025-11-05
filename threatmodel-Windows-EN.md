@@ -147,21 +147,39 @@ EDAMAME's Helper software is not running or requires an update. It's required fo
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>helper_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+helper_check
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>https://github.com/edamametechnologies/edamame_helper/releases/download</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+https://github.com/edamametechnologies/edamame_helper/releases/download
+```
+  
 
 ## Rollback
 
 
-<pre><code>https://github.com/edamametechnologies/edamame_helper</code></pre>
+```sh
+https://github.com/edamametechnologies/edamame_helper
+```
 # Cached logon credentials enabled
 
 ## Threat
@@ -175,23 +193,47 @@ Cached logon credentials are a security risk as they can be used by attackers to
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if(((Get-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI&#x27; -Name &#x27;DisablePasswordCaching&#x27; -ErrorAction SilentlyContinue).DisablePasswordCaching) -ne 1) { &#x27;Password caching is not disabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if(((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI' -Name 'DisablePasswordCaching' -ErrorAction SilentlyContinue).DisablePasswordCaching) -ne 1) { 'Password caching is not disabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 1 /f
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI /v DisablePasswordCaching /t REG_DWORD /d 0 /f
+```
+  
 
 # No antivirus enabled
 
@@ -206,23 +248,47 @@ You don't have any antivirus installed (Windows Defender, Sentinel One...). We r
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>Function Get-AVStatus { [cmdletbinding()] Param() Process { $AV = Get-CimInstance -Namespace &#x27;root/SecurityCenter2&#x27; -ClassName &#x27;AntivirusProduct&#x27;; $enabledAVs = $AV &#124; Where-Object { $productState = &#x27;0x{0:x}&#x27; -f $_.ProductState; $enabled = $productState.Substring(3, 2) -match &#x27;10&#124;11&#x27;; return $enabled }; if (-not $enabledAVs) { Write-Output &#x27;epp_disabled&#x27; } } }; Get-AVStatus</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+Function Get-AVStatus { [cmdletbinding()] Param() Process { $AV = Get-CimInstance -Namespace 'root/SecurityCenter2' -ClassName 'AntivirusProduct'; $enabledAVs = $AV | Where-Object { $productState = '0x{0:x}' -f $_.ProductState; $enabled = $productState.Substring(3, 2) -match '10|11'; return $enabled }; if (-not $enabledAVs) { Write-Output 'epp_disabled' } } }; Get-AVStatus
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>ms-settings:windowsdefender</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+ms-settings:windowsdefender
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>ms-settings:windowsdefender</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+ms-settings:windowsdefender
+```
+  
 
 # No password manager installed
 
@@ -235,14 +301,24 @@ You don't have any password manager installed. It's recommended to install one.
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|<pre><code>$installed = @(Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue &#124; Where-Object { $_.DisplayName -match &#x27;1Password&#124;LastPass&#124;KeePass&#124;Bitwarden&#124;Dashlane&#x27; }).Count; if ($installed -eq 0) { Write-Output &#x27;No password manager installed&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|admin|
+  
+
+
+**Script**
+```sh
+$installed = @(Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '1Password|LastPass|KeePass|Bitwarden|Dashlane' }).Count; if ($installed -eq 0) { Write-Output 'No password manager installed' }
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://en.wikipedia.org/wiki/Password_manager</code></pre>
+```sh
+https://en.wikipedia.org/wiki/Password_manager
+```
 ## Rollback
 
 # Disk encryption disabled
@@ -258,18 +334,30 @@ Your main storage is not encrypted. While there is a little performance impact b
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|admin|<pre><code>if ((Get-WmiObject -Class Win32_ComputerSystem).Model -notmatch &#x27;Virtual&#x27;) { if ((Get-BitLockerVolume).ProtectionStatus -eq &#x27;Off&#x27;) { Write-Output &#x27;File system not encrypted&#x27; } }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|admin|
+  
+
+
+**Script**
+```sh
+if ((Get-WmiObject -Class Win32_ComputerSystem).Model -notmatch 'Virtual') { if ((Get-BitLockerVolume).ProtectionStatus -eq 'Off') { Write-Output 'File system not encrypted' } }
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-7d95-5074-dc66c78d6d5b</code></pre>
+```sh
+https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-7d95-5074-dc66c78d6d5b
+```
 ## Rollback
 
 
-<pre><code>https://support.microsoft.com/en-us/windows/turn-off-bitlocker-drive-encryption-0026063e-abe0-0e75-12dc-f6239c715f5d</code></pre>
+```sh
+https://support.microsoft.com/en-us/windows/turn-off-bitlocker-drive-encryption-0026063e-abe0-0e75-12dc-f6239c715f5d
+```
 # User Account Control disabled
 
 ## Threat
@@ -283,23 +371,47 @@ User Account Control (UAC) is a security feature in Windows that helps prevent u
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-ItemProperty -Path &#x27;HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System&#x27; -ErrorAction SilentlyContinue).EnableLUA -eq 0) { &#x27;UAC disabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -ErrorAction SilentlyContinue).EnableLUA -eq 0) { 'UAC disabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System&#x27; -Name EnableLUA -Value 1 -Type DWord</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1 -Type DWord
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System&#x27; -Name EnableLUA -Value 0 -Type DWord</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 0 -Type DWord
+```
+  
 
 # Automatic logon enabled
 
@@ -314,23 +426,47 @@ Automatic logon allows the system to automatically log on a user after booting u
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; -ErrorAction SilentlyContinue).AutoAdminLogon -eq &#x27;1&#x27;) { &#x27;Automatic logon enabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).AutoAdminLogon -eq '1') { 'Automatic logon enabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; -Name AutoAdminLogon -Value 0</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 0
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon&#x27; -Name AutoAdminLogon -Value 1</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name AutoAdminLogon -Value 1
+```
+  
 
 # Potentially compromised email address
 
@@ -345,21 +481,39 @@ Check if your email address might have recently appeared in a data breach.
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>pwned -i 365</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+pwned -i 365
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>digitalidentity_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+digitalidentity_manager
+```
+  
 
 ## Rollback
 
 
-<pre><code>https://haveibeenpwned.com/</code></pre>
+```sh
+https://haveibeenpwned.com/
+```
 # Unverified or unsafe network environment
 
 ## Threat
@@ -373,23 +527,47 @@ The network you are connected to is not a known one or it contains unsafe device
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>lanscan</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+lanscan
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>network_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>network_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 # Unverified or anomalous traffic
 
@@ -404,23 +582,47 @@ The egress network traffic is not verified or contains anomalous traffic.
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>egresscan</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+egresscan
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>session_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+session_manager
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>session_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+session_manager
+```
+  
 
 # Windows Script Host enabled
 
@@ -435,23 +637,47 @@ Windows Script Host is a built-in Windows scripting environment that allows runn
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings&#x27; -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { &#x27;Windows Script Host enabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows Script Host\Settings' -Name Enabled -ErrorAction SilentlyContinue).Enabled -eq 1) { 'Windows Script Host enabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Microsoft\&#x27;Windows Script Host&#x27;\Settings /v Enabled /t REG_DWORD /d 0 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 0 /f
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Microsoft\&#x27;Windows Script Host&#x27;\Settings /v Enabled /t REG_DWORD /d 1 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Microsoft\'Windows Script Host'\Settings /v Enabled /t REG_DWORD /d 1 /f
+```
+  
 
 # Remote Desktop Protocol (RDP) enabled
 
@@ -466,23 +692,47 @@ RDP allows users to remotely access and control a Windows computer from another 
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-ItemProperty -Path &#x27;HKLM:\System\CurrentControlSet\Control\Terminal Server&#x27; -Name fDenyTSConnections -ErrorAction SilentlyContinue).fDenyTSConnections -eq 0) { &#x27;Terminal Services connections allowed&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue).fDenyTSConnections -eq 0) { 'Terminal Services connections allowed' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\System\CurrentControlSet\Control\Terminal Server&#x27; -Name fDenyTSConnections -Value 1</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\System\CurrentControlSet\Control\Terminal Server&#x27; -Name fDenyTSConnections -Value 0</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0
+```
+  
 
 # Windows Update disabled
 
@@ -497,23 +747,47 @@ Disabling Windows Update prevents critical security patches and updates from bei
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$registryPath = &#x27;HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU&#x27;; $noAutoUpdate = (Get-ItemProperty -Path $registryPath -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate; $useWUServer = (Get-ItemProperty -Path $registryPath -Name UseWUServer -ErrorAction SilentlyContinue).UseWUServer; Write-Output ($(if ($noAutoUpdate -eq 0 -or $useWUServer -eq 1) { &#x27;&#x27; } else { $messages = @(); if ($noAutoUpdate -ne 0) {$messages += &#x27;NoAutoUpdate is set.&#x27;}; if ($useWUServer -ne 1) {$messages += &#x27;Updates are not managed through GPO.&#x27;}; $messages -join &#x27; &#x27; }))</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$registryPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'; $noAutoUpdate = (Get-ItemProperty -Path $registryPath -Name NoAutoUpdate -ErrorAction SilentlyContinue).NoAutoUpdate; $useWUServer = (Get-ItemProperty -Path $registryPath -Name UseWUServer -ErrorAction SilentlyContinue).UseWUServer; Write-Output ($(if ($noAutoUpdate -eq 0 -or $useWUServer -eq 1) { '' } else { $messages = @(); if ($noAutoUpdate -ne 0) {$messages += 'NoAutoUpdate is set.'}; if ($useWUServer -ne 1) {$messages += 'Updates are not managed through GPO.'}; $messages -join ' ' }))
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 0 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 0 /f
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 1 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU /v NoAutoUpdate /t REG_DWORD /d 1 /f
+```
+  
 
 # Guest account enabled
 
@@ -528,23 +802,47 @@ The Guest account is a default account in Windows, which allows users to access 
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$guestAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-501&#x27;}; if ($guestAccount.Enabled) {&#x27;Guest account is active&#x27;} else {&#x27;&#x27;}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$guestAccount = Get-LocalUser | Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {'Guest account is active'} else {''}
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>$guestAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-501&#x27;}; if ($guestAccount.Enabled) {Disable-LocalUser -Name $guestAccount.Name}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+$guestAccount = Get-LocalUser | Where-Object {$_.SID -like '*-501'}; if ($guestAccount.Enabled) {Disable-LocalUser -Name $guestAccount.Name}
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>$guestAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-501&#x27;}; if (-not $guestAccount.Enabled) {Enable-LocalUser -Name $guestAccount.Name}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+$guestAccount = Get-LocalUser | Where-Object {$_.SID -like '*-501'}; if (-not $guestAccount.Enabled) {Enable-LocalUser -Name $guestAccount.Name}
+```
+  
 
 # Built-in Administrator account enabled
 
@@ -559,23 +857,47 @@ The Built-in Administrator account is a powerful account that has full access to
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$adminAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-500&#x27;}; if ($adminAccount.Enabled) {&#x27;Built-in Administrator account enabled&#x27;} else {&#x27;&#x27;}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$adminAccount = Get-LocalUser | Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {'Built-in Administrator account enabled'} else {''}
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>$adminAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-500&#x27;}; if ($adminAccount.Enabled) {Disable-LocalUser -Name $adminAccount.Name}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+$adminAccount = Get-LocalUser | Where-Object {$_.SID -like '*-500'}; if ($adminAccount.Enabled) {Disable-LocalUser -Name $adminAccount.Name}
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>$adminAccount = Get-LocalUser &#124; Where-Object {$_.SID -like &#x27;*-500&#x27;}; if (-not $adminAccount.Enabled) {Enable-LocalUser -Name $adminAccount.Name}</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+$adminAccount = Get-LocalUser | Where-Object {$_.SID -like '*-500'}; if (-not $adminAccount.Enabled) {Enable-LocalUser -Name $adminAccount.Name}
+```
+  
 
 # Windows Firewall disabled
 
@@ -590,23 +912,47 @@ Windows Firewall is a built-in feature of Windows that helps to protect your com
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-NetFirewallProfile -All &#124; Where-Object { $_.Enabled -eq &#x27;False&#x27; })) { &#x27;One or more firewall profiles are disabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-NetFirewallProfile -All | Where-Object { $_.Enabled -eq 'False' })) { 'One or more firewall profiles are disabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+```
+  
 
 # Remote Registry Service enabled
 
@@ -621,23 +967,47 @@ The Remote Registry Service allows remote access to the Windows Registry. This c
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-Service -Name RemoteRegistry).Status -eq &#x27;Running&#x27;) { &#x27;RemoteRegistry service is running&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-Service -Name RemoteRegistry).Status -eq 'Running') { 'RemoteRegistry service is running' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+(sc.exe config RemoteRegistry start= disabled) -and (sc.exe stop RemoteRegistry)
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>(sc.exe config RemoteRegistry start= auto) -and (sc.exe start RemoteRegistry)</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+(sc.exe config RemoteRegistry start= auto) -and (sc.exe start RemoteRegistry)
+```
+  
 
 # LM and NTLMv1 protocols enabled
 
@@ -652,23 +1022,47 @@ The LM and NTLMv1 protocols are outdated and insecure authentication protocols. 
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 0|Command line|user|<pre><code>if(((Get-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA&#x27; -ErrorAction SilentlyContinue).LMCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { &#x27;Weak NTLM settings&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 0|Command line|user|
+  
+
+
+**Script**
+```sh
+if(((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -ErrorAction SilentlyContinue).LMCompatibilityLevel -lt 5) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinClientSec -lt 537395200) -or ((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -ErrorAction SilentlyContinue).NtlmMinServerSec -lt 537395200)) { 'Weak NTLM settings' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 0|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA&#x27; -Name &#x27;LMCompatibilityLevel&#x27; -Value &#x27;5&#x27; -Type DWord; Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -Name &#x27;NtlmMinClientSec&#x27; -Value &#x27;537395200&#x27; -Type DWord; Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -Name &#x27;NtlmMinServerSec&#x27; -Value &#x27;537395200&#x27; -Type DWord</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 0|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -Name 'LMCompatibilityLevel' -Value '5' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinClientSec' -Value '537395200' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 0|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA&#x27; -Name &#x27;LmCompatibilityLevel&#x27; -Value &#x27;1&#x27; -Type DWord; Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -Name &#x27;NtlmMinClientSec&#x27; -Value &#x27;262144&#x27; -Type DWord; Set-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0&#x27; -Name &#x27;NtlmMinServerSec&#x27; -Value &#x27;537395200&#x27; -Type DWord</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 0|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA' -Name 'LmCompatibilityLevel' -Value '1' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinClientSec' -Value '262144' -Type DWord; Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\LSA\MSV1_0' -Name 'NtlmMinServerSec' -Value '537395200' -Type DWord
+```
+  
 
 # Lsass.exe process protection not enabled
 
@@ -683,23 +1077,47 @@ Lsass.exe is a critical system process that handles user authentication. It cont
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-ItemProperty -Path &#x27;HKLM:\SYSTEM\CurrentControlSet\Control\Lsa&#x27; -Name &#x27;RunAsPPL&#x27; -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { &#x27;RunAsPPL is a REG_DWORD with value 0&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name 'RunAsPPL' -ErrorAction SilentlyContinue).RunAsPPL -eq 0) { 'RunAsPPL is a REG_DWORD with value 0' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 1 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 1 /f
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+reg add HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v RunAsPPL /t REG_DWORD /d 0 /f
+```
+  
 
 # PowerShell execution policy not securely configured
 
@@ -714,23 +1132,47 @@ PowerShell is a powerful command-line tool that is built into Windows, and is of
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$currentUserPolicy= Get-ExecutionPolicy -Scope CurrentUser; if($currentUserPolicy -eq &#x27;Unrestricted&#x27;) { &#x27;Execution Policy is unrestricted&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$currentUserPolicy= Get-ExecutionPolicy -Scope CurrentUser; if($currentUserPolicy -eq 'Unrestricted') { 'Execution Policy is unrestricted' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|restart|<pre><code>Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser -Force</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|restart|
+  
+
+
+**Script**
+```sh
+Set-ExecutionPolicy -ExecutionPolicy Default -Scope CurrentUser -Force
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|restart|<pre><code>Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser -Force</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|restart|
+  
+
+
+**Script**
+```sh
+Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser -Force
+```
+  
 
 # Chrome browser not up to date
 
@@ -743,18 +1185,30 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$path = &#x27;HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome&#x27;; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing &#x27;https://chromiumdash.appspot.com/fetch_releases?channel=Stable&amp;platform=Windows&amp;num=1&#x27;; $latest_version = ($web_content.Content &#124; ConvertFrom-Json)[0].version; if ([version]$latest_version -le [version]$local_version) { Write-Output &#x27;&#x27; } else { Write-Output &#x27;Chrome is not up to date (Installed: $local_version, Latest: $latest_version)&#x27;; } } else { Write-Output &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'; if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion; $web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'; $latest_version = ($web_content.Content | ConvertFrom-Json)[0].version; if ([version]$latest_version -le [version]$local_version) { Write-Output '' } else { Write-Output 'Chrome is not up to date (Installed: $local_version, Latest: $latest_version)'; } } else { Write-Output '' }
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/chrome/answer/95414?hl=en</code></pre>
+```sh
+https://support.google.com/chrome/answer/95414?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/chrome/a/answer/6350036?hl=en</code></pre>
+```sh
+https://support.google.com/chrome/a/answer/6350036?hl=en
+```
 # SMBv1 Protocol Enabled
 
 ## Threat
@@ -768,23 +1222,47 @@ The SMBv1 protocol is enabled on your system. This protocol is outdated and has 
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { &#x27;SMBv1 enabled&#x27; } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if((Get-SmbServerConfiguration).EnableSMB1Protocol -eq $true) { 'SMBv1 enabled' } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|restart|<pre><code>Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|restart|
+  
+
+
+**Script**
+```sh
+Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|restart|<pre><code>Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|restart|
+  
+
+
+**Script**
+```sh
+Enable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -norestart
+```
+  
 
 # No sign-in options enabled
 
@@ -797,23 +1275,47 @@ Your system currently does not have any sign-in options enabled. It is important
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$lastLoggedOnProvider = (Get-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI&#x27; -Name &#x27;LastLoggedOnProvider&#x27; -ErrorAction SilentlyContinue).LastLoggedOnProvider; if ($null -eq $lastLoggedOnProvider) { &#x27;Registry entry not present&#x27; } elseif ($lastLoggedOnProvider -like &#x27;*NgcPin*&#x27;) { $pinLength = (Get-ItemProperty -Path &#x27;HKLM:\SOFTWARE\Policies\Microsoft\PassportForWork\PINComplexity&#x27; -Name &#x27;MinimumPINLength&#x27; -ErrorAction SilentlyContinue).MinimumPINLength; if ($pinLength -lt 6) { &#x27;Windows Hello PIN does not meet the minimum length requirement.&#x27; } else { &#x27;&#x27; } } else { &#x27;&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$lastLoggedOnProvider = (Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI' -Name 'LastLoggedOnProvider' -ErrorAction SilentlyContinue).LastLoggedOnProvider; if ($null -eq $lastLoggedOnProvider) { 'Registry entry not present' } elseif ($lastLoggedOnProvider -like '*NgcPin*') { $pinLength = (Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\PassportForWork\PINComplexity' -Name 'MinimumPINLength' -ErrorAction SilentlyContinue).MinimumPINLength; if ($pinLength -lt 6) { 'Windows Hello PIN does not meet the minimum length requirement.' } else { '' } } else { '' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>ms-settings:signinoptions</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+ms-settings:signinoptions
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>ms-settings:signinoptions</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+ms-settings:signinoptions
+```
+  
 
 # Windows Hello is not available
 
@@ -826,23 +1328,47 @@ Windows Hello, a crucial security feature, is not available on your system. Enab
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>if (Test-Path &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Ngc\Status&#x27;) { &#x27;&#x27; } else { &#x27;Windows Hello is not available.&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Ngc\Status') { '' } else { 'Windows Hello is not available.' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>ms-settings:signinoptions</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+ms-settings:signinoptions
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>ms-settings:signinoptions</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+ms-settings:signinoptions
+```
+  
 
 # Screensaver lock is not properly configured
 
@@ -857,23 +1383,47 @@ The screensaver lock settings are not properly configured. Ensuring a secure and
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>$screensaverTimeout = (Get-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaveTimeOut&#x27; -ErrorAction SilentlyContinue).ScreenSaveTimeOut; $screensaverActive = (Get-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaveActive&#x27; -ErrorAction SilentlyContinue).ScreenSaveActive; $secureScreensaver = (Get-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaverIsSecure&#x27; -ErrorAction SilentlyContinue).ScreenSaverIsSecure; if ($screensaverActive -eq &#x27;1&#x27; -and $secureScreensaver -eq &#x27;1&#x27; -and $screensaverTimeout -le 600) { &#x27;&#x27; } else { &#x27;Screensaver lock is not properly configured.&#x27; }</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+$screensaverTimeout = (Get-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaveTimeOut' -ErrorAction SilentlyContinue).ScreenSaveTimeOut; $screensaverActive = (Get-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaveActive' -ErrorAction SilentlyContinue).ScreenSaveActive; $secureScreensaver = (Get-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaverIsSecure' -ErrorAction SilentlyContinue).ScreenSaverIsSecure; if ($screensaverActive -eq '1' -and $secureScreensaver -eq '1' -and $screensaverTimeout -le 600) { '' } else { 'Screensaver lock is not properly configured.' }
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|system|<pre><code>Set-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaveTimeOut&#x27; -Value 600; Set-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaveActive&#x27; -Value 1; Set-ItemProperty -Path &#x27;HKCU:\Control Panel\Desktop&#x27; -Name &#x27;ScreenSaverIsSecure&#x27; -Value 1</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|system|
+  
+
+
+**Script**
+```sh
+Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaveTimeOut' -Value 600; Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaveActive' -Value 1; Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name 'ScreenSaverIsSecure' -Value 1
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line||<pre><code>ms-settings:lockscreen</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+ms-settings:lockscreen
+```
+  
 
 # Business rule not respected
 
@@ -886,15 +1436,27 @@ One or more business rules are not respected. Please check the command output fo
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Windows 10|Command line|user|<pre><code>business_rules</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+business_rules
+```
+  
 
 ## Remediation
 
 
-<pre><code>Refer to the business rules documentation for more details.</code></pre>
+```sh
+Refer to the business rules documentation for more details.
+```
 ## Rollback
 
 
-<pre><code>Refer to the business rules documentation for more details.</code></pre>
+```sh
+Refer to the business rules documentation for more details.
+```

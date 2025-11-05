@@ -74,18 +74,30 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>mdm_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+mdm_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/work/android/answer/6191949?hl=en</code></pre>
+```sh
+https://support.google.com/work/android/answer/6191949?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/work/android/answer/6191949?hl=en</code></pre>
+```sh
+https://support.google.com/work/android/answer/6191949?hl=en
+```
 # Screen lock disabled
 
 ## Threat
@@ -99,18 +111,30 @@ Your device doesn't have a screensaver enabled with a password. It leaves it ope
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>screenlock_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+screenlock_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/android/answer/9079129?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/9079129?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/android/answer/9079129?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/9079129?hl=en
+```
 # Your device is jailbroken
 
 ## Threat
@@ -124,18 +148,30 @@ Your device is jailbroken. Either you did it yourself or a bad actor did it to a
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>jailbreak_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+jailbreak_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/android/answer/6088915?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/6088915?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/android/answer/6088915?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/6088915?hl=en
+```
 # Potentially compromised email address
 
 ## Threat
@@ -149,21 +185,39 @@ Check if your email address might have recently appeared in a data breach.
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>pwned -i 365</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+pwned -i 365
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line||<pre><code>digitalidentity_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line||
+  
+
+
+**Script**
+```sh
+digitalidentity_manager
+```
+  
 
 ## Rollback
 
 
-<pre><code>https://haveibeenpwned.com/</code></pre>
+```sh
+https://haveibeenpwned.com/
+```
 # Unverified or unsafe network environment
 
 ## Threat
@@ -177,23 +231,47 @@ The network you are connected to is not a known one or it contains unsafe device
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>lanscan</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+lanscan
+```
+  
 
 ## Remediation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line||<pre><code>network_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 ## Rollback
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line||<pre><code>network_manager</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
 
 # App is not up to date
 
@@ -206,18 +284,30 @@ This app is not up to date. Applications are constantly updated to fix potential
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>latestapp_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+latestapp_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/googleplay/answer/113412?hl=en</code></pre>
+```sh
+https://support.google.com/googleplay/answer/113412?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/googleplay/answer/113412?hl=en</code></pre>
+```sh
+https://support.google.com/googleplay/answer/113412?hl=en
+```
 # Your OS is not up to date
 
 ## Threat
@@ -231,18 +321,30 @@ Your operating system is not up to date, please upgrade it to get the latest sec
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>latestos_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+latestos_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/android/answer/7680439?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/7680439?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/android/answer/7680439?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/7680439?hl=en
+```
 # Weak password
 
 ## Threat
@@ -256,18 +358,30 @@ Your device password strength is insufficient. Ensure you are using at least a 6
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>password_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+password_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/android/answer/9079129?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/9079129?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/android/answer/9079129?hl=en</code></pre>
+```sh
+https://support.google.com/android/answer/9079129?hl=en
+```
 # Biometric authentication disabled
 
 ## Threat
@@ -279,18 +393,30 @@ Your device's biometric authentication is disabled. Enabling biometric authentic
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>biometric_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+biometric_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/pixelphone/answer/9517039?hl=en</code></pre>
+```sh
+https://support.google.com/pixelphone/answer/9517039?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/pixelphone/answer/9517039?hl=en</code></pre>
+```sh
+https://support.google.com/pixelphone/answer/9517039?hl=en
+```
 # Play Protect disabled
 
 ## Threat
@@ -304,18 +430,30 @@ Google Play Protect is disabled on your device. Enable Play Protect to improve s
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>play_protect_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+play_protect_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/googleplay/answer/2812853?hl=en</code></pre>
+```sh
+https://support.google.com/googleplay/answer/2812853?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/googleplay/answer/2812853?hl=en</code></pre>
+```sh
+https://support.google.com/googleplay/answer/2812853?hl=en
+```
 # Device encryption disabled
 
 ## Threat
@@ -329,15 +467,27 @@ Your device's storage is not encrypted. Enable encryption to protect your data f
 ## Implementation
   
 
-|Tested for|Action|Elevation|Script|
-| :--- | :--- | :--- | :--- |
-|Android 11|Command line|user|<pre><code>encryption_check</code></pre>|
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Android 11|Command line|user|
+  
+
+
+**Script**
+```sh
+encryption_check
+```
+  
 
 ## Remediation
 
 
-<pre><code>https://support.google.com/nexus/answer/2844831?hl=en</code></pre>
+```sh
+https://support.google.com/nexus/answer/2844831?hl=en
+```
 ## Rollback
 
 
-<pre><code>https://support.google.com/nexus/answer/2844831?hl=en</code></pre>
+```sh
+https://support.google.com/nexus/answer/2844831?hl=en
+```
