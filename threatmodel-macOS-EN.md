@@ -205,7 +205,8 @@ https://github.com/edamametechnologies/edamame_helper/releases/download
 
 **Script**
 ```sh
-/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh
+printf '%s
+' '/Library/Application\ Support/Edamame/Edamame-Helper/uninstall.sh' | /bin/bash
 ```
   
 
@@ -230,7 +231,8 @@ Your computer will respond if anything on the network is trying to check its pre
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | grep -E "disabled|is off"
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode | grep -E "disabled|is off"' | /bin/bash
 ```
   
 
@@ -245,7 +247,8 @@ Your computer will respond if anything on the network is trying to check its pre
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on' | /bin/bash
 ```
   
 
@@ -260,7 +263,8 @@ Your computer will respond if anything on the network is trying to check its pre
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode off' | /bin/bash
 ```
   
 
@@ -285,7 +289,8 @@ You have one or more Mobile Device Management (MDM) profiles installed on your d
 
 **Script**
 ```sh
-profiles -P | grep profileIdentifier | grep -v digital_health_restrictions | grep -v dateandtime
+printf '%s
+' 'profiles -P | grep profileIdentifier | grep -v digital_health_restrictions | grep -v dateandtime' | /bin/bash
 ```
   
 
@@ -300,7 +305,8 @@ profiles -P | grep profileIdentifier | grep -v digital_health_restrictions | gre
 
 **Script**
 ```sh
-profiles remove -all -forced
+printf '%s
+' 'profiles remove -all -forced' | /bin/bash
 ```
   
 
@@ -331,7 +337,8 @@ Your computer is or can be remotely administered by a 3rd party using the JAMF M
 
 **Script**
 ```sh
-pgrep jamf
+printf '%s
+' 'pgrep jamf' | /bin/bash
 ```
   
 
@@ -346,7 +353,8 @@ pgrep jamf
 
 **Script**
 ```sh
-jamf removeFramework
+printf '%s
+' 'jamf removeFramework' | /bin/bash
 ```
   
 
@@ -377,7 +385,8 @@ Wake on LAN is a feature that can wake up your computer automatically when somet
 
 **Script**
 ```sh
-systemsetup getwakeonnetworkaccess | grep -v Off
+printf '%s
+' 'systemsetup getwakeonnetworkaccess | grep -v Off' | /bin/bash
 ```
   
 
@@ -392,7 +401,8 @@ systemsetup getwakeonnetworkaccess | grep -v Off
 
 **Script**
 ```sh
-systemsetup -setwakeonnetworkaccess off
+printf '%s
+' 'systemsetup -setwakeonnetworkaccess off' | /bin/bash
 ```
   
 
@@ -407,7 +417,8 @@ systemsetup -setwakeonnetworkaccess off
 
 **Script**
 ```sh
-systemsetup -setwakeonnetworkaccess on
+printf '%s
+' 'systemsetup -setwakeonnetworkaccess on' | /bin/bash
 ```
   
 
@@ -432,7 +443,8 @@ Applications are constantly updated to fix potential security issues. It's your 
 
 **Script**
 ```sh
-defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 | grep -v 1
+printf '%s
+' 'defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 | grep -v 1' | /bin/bash
 ```
   
 
@@ -447,7 +459,8 @@ defaults read /Library/Preferences/com.apple.commerce.plist AutoUpdate 2>&1 | gr
 
 **Script**
 ```sh
-defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true
+printf '%s
+' 'defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true' | /bin/bash
 ```
   
 
@@ -462,7 +475,8 @@ defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool tr
 
 **Script**
 ```sh
-defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
+printf '%s
+' 'defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallAppUpdates -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false' | /bin/bash
 ```
   
 
@@ -487,7 +501,8 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate | grep disabled
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate | grep disabled' | /bin/bash
 ```
   
 
@@ -502,7 +517,8 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on' | /bin/bash
 ```
   
 
@@ -517,7 +533,8 @@ Your local firewall is disabled. This is fine in a trusted environment but dange
 
 **Script**
 ```sh
-/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off
+printf '%s
+' '/usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate off' | /bin/bash
 ```
   
 
@@ -542,7 +559,8 @@ Automatic login could appear as very handy but in fact it's a major security thr
 
 **Script**
 ```sh
-defaults read /Library/Preferences/com.apple.loginwindow | grep autoLoginUser
+printf '%s
+' 'defaults read /Library/Preferences/com.apple.loginwindow | grep autoLoginUser' | /bin/bash
 ```
   
 
@@ -557,7 +575,8 @@ defaults read /Library/Preferences/com.apple.loginwindow | grep autoLoginUser
 
 **Script**
 ```sh
-defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser
+printf '%s
+' 'defaults delete /Library/Preferences/com.apple.loginwindow autoLoginUser' | /bin/bash
 ```
   
 
@@ -597,7 +616,8 @@ Remote login is enabled. This is not necessary unless your are an IT professiona
 
 **Script**
 ```sh
-systemsetup -getremotelogin | grep On
+printf '%s
+' 'systemsetup -getremotelogin | grep On' | /bin/bash
 ```
   
 
@@ -612,7 +632,8 @@ systemsetup -getremotelogin | grep On
 
 **Script**
 ```sh
-echo yes | systemsetup -setremotelogin off
+printf '%s
+' 'echo yes | systemsetup -setremotelogin off' | /bin/bash
 ```
   
 
@@ -627,7 +648,8 @@ echo yes | systemsetup -setremotelogin off
 
 **Script**
 ```sh
-systemsetup -setremotelogin on
+printf '%s
+' 'systemsetup -setremotelogin on' | /bin/bash
 ```
   
 
@@ -652,7 +674,8 @@ Remote desktop is enabled. This is not necessary unless your are an IT professio
 
 **Script**
 ```sh
-pgrep ARDAgent
+printf '%s
+' 'pgrep ARDAgent' | /bin/bash
 ```
   
 
@@ -667,7 +690,8 @@ pgrep ARDAgent
 
 **Script**
 ```sh
-/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop
+printf '%s
+' '/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop' | /bin/bash
 ```
   
 
@@ -682,7 +706,8 @@ pgrep ARDAgent
 
 **Script**
 ```sh
-/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate
+printf '%s
+' '/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate' | /bin/bash
 ```
   
 
@@ -707,7 +732,8 @@ File sharing is enabled. While this could be intentional we strongly recommend t
 
 **Script**
 ```sh
-launchctl list | grep smbd
+printf '%s
+' 'launchctl list | grep smbd' | /bin/bash
 ```
   
 
@@ -722,7 +748,8 @@ launchctl list | grep smbd
 
 **Script**
 ```sh
-launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist
+printf '%s
+' 'launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist' | /bin/bash
 ```
   
 
@@ -737,7 +764,8 @@ launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist
 
 **Script**
 ```sh
-launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist && defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk
+printf '%s
+' 'launchctl load -w /System/Library/LaunchDaemons/com.apple.smbd.plist &&' 'defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server.plist EnabledServices -array disk' | /bin/bash
 ```
   
 
@@ -762,7 +790,8 @@ Remote events are enabled. While this could be intentional we strongly recommend
 
 **Script**
 ```sh
-launchctl print-disabled system | grep com.apple.AEServer | grep -E 'enabled|false'
+printf '%s
+' 'launchctl print-disabled system | grep com.apple.AEServer | grep -E '"'"'enabled|false'"'"'' | /bin/bash
 ```
   
 
@@ -777,7 +806,8 @@ launchctl print-disabled system | grep com.apple.AEServer | grep -E 'enabled|fal
 
 **Script**
 ```sh
-systemsetup -setremoteappleevents off
+printf '%s
+' 'systemsetup -setremoteappleevents off' | /bin/bash
 ```
   
 
@@ -792,7 +822,8 @@ systemsetup -setremoteappleevents off
 
 **Script**
 ```sh
-systemsetup -setremoteappleevents on
+printf '%s
+' 'systemsetup -setremoteappleevents on' | /bin/bash
 ```
   
 
@@ -817,7 +848,8 @@ It seems your computer hard disk has been encrypted by your employer. It means t
 
 **Script**
 ```sh
-fdesetup hasinstitutionalrecoverykey | grep true
+printf '%s
+' 'fdesetup hasinstitutionalrecoverykey | grep true' | /bin/bash
 ```
   
 
@@ -854,7 +886,8 @@ Your main storage is not encrypted. While there is a little performance impact b
 
 **Script**
 ```sh
-system_profiler SPHardwareDataType | grep -q 'Virtual' || fdesetup isactive | grep false
+printf '%s
+' 'system_profiler SPHardwareDataType | grep -q '"'"'Virtual'"'"' ||' 'fdesetup isactive | grep false' | /bin/bash
 ```
   
 
@@ -909,7 +942,8 @@ Your computer has been setup to allow unsigned applications to run. This is unus
 
 **Script**
 ```sh
-spctl --status | grep disabled
+printf '%s
+' 'spctl --status | grep disabled' | /bin/bash
 ```
   
 
@@ -924,7 +958,8 @@ spctl --status | grep disabled
 
 **Script**
 ```sh
-spctl --global-enable
+printf '%s
+' 'spctl --global-enable' | /bin/bash
 ```
   
 
@@ -939,7 +974,8 @@ spctl --global-enable
 
 **Script**
 ```sh
-spctl --global-disable
+printf '%s
+' 'spctl --global-disable' | /bin/bash
 ```
   
 
@@ -964,7 +1000,8 @@ System updates are manual. Your really should turn on automatic system updates t
 
 **Script**
 ```sh
-defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null | grep -q 1 || echo macosupdate_disabled
+printf '%s
+' 'defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null | grep -q 1 ||' 'echo macosupdate_disabled' | /bin/bash
 ```
   
 
@@ -979,7 +1016,8 @@ defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstall
 
 **Script**
 ```sh
-defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true; softwareupdate --schedule on
+printf '%s
+' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true;' 'softwareupdate --schedule on' | /bin/bash
 ```
   
 
@@ -994,7 +1032,8 @@ defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabl
 
 **Script**
 ```sh
-defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false; defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false; softwareupdate --schedule off
+printf '%s
+' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool false;' 'defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool false;' 'softwareupdate --schedule off' | /bin/bash
 ```
   
 
@@ -1019,7 +1058,8 @@ Your computer doesn't have a screensaver enabled with a password. It leaves it o
 
 **Script**
 ```sh
-sysadminctl -screenLock status 2>&1 | grep off
+printf '%s
+' 'sysadminctl -screenLock status 2>&1 | grep off' | /bin/bash
 ```
   
 
@@ -1074,7 +1114,8 @@ You don't have any antivirus installed (MalwareBytes, Sentinel One, BitDefender.
 
 **Script**
 ```sh
-if ! ( pgrep BDLDaemon >/dev/null || pgrep RTProtectionDaemon >/dev/null || sentinelctl version 2>/dev/null | grep -q "SentinelOne" || ( xprotect status 2>/dev/null | grep -q "launch scans: enabled" && xprotect status 2>/dev/null | grep -q "background scans: enabled" ) ); then echo "epp_disabled"; fi;
+printf '%s
+' 'set -euo pipefail' '' 'is_proc()  { pgrep -x "$1" >/dev/null 2>&1; }' 'is_fproc() { pgrep -f "$1" >/dev/null 2>&1; }' '' 'has_crowdstrike() {' '  # CrowdStrike Falcon (system extension + app/CLI)' '  [[ -e "/Library/LaunchDaemons/com.crowdstrike.falcon.Agent.plist" ]] && return 0' '  command -v systemextensionsctl >/dev/null 2>&1 && \' '    systemextensionsctl list 2>/dev/null | grep -Fq "com.crowdstrike.falcon.Agent" && return 0' '  [[ -x "/Applications/Falcon.app/Contents/Resources/falconctl" ]] && return 0' '  return 1' '}' '' 'has_carbonblack() {' '  # VMware Carbon Black Cloud / EDR (daemon plist names)' '  [[ -e "/Library/LaunchDaemons/com.vmware.carbonblack.cloud.daemon.plist" ]] && return 0' '  [[ -e "/Library/LaunchDaemons/com.carbonblack.daemon.plist" ]] && return 0' '  command -v systemextensionsctl >/dev/null 2>&1 && \' '    systemextensionsctl list 2>/dev/null | grep -iq "carbonblack" && return 0' '  return 1' '}' '' 'has_ms_defender() {' '  # Microsoft Defender for Endpoint' '  if command -v mdatp >/dev/null 2>&1; then' '    # Prefer a health probe if available' '    ( mdatp health --field real_time_protection_enabled 2>/dev/null | grep -qi "true" ) && return 0' '    ( mdatp health --field healthy 2>/dev/null | grep -qi "true" ) && return 0' '  fi' '  is_fproc "wdavdaemon" && return 0' '  return 1' '}' '' 'has_sophos() {' '  # Sophos Intercept X / Endpoint' '  is_proc "SophosScanD" && return 0' '  is_fproc "com.sophos" && return 0' '  return 1' '}' '' 'has_symantec() {' '  # Symantec Endpoint Protection' '  is_proc "SymDaemon" && return 0' '  return 1' '}' '' 'has_trendmicro() {' '  # Trend Micro Apex One (macOS)' '  is_proc "iCoreService" && return 0' '  command -v systemextensionsctl >/dev/null 2>&1 && \' '    systemextensionsctl list 2>/dev/null | grep -Fq "com.trendmicro.icore.es" && return 0' '  return 1' '}' '' 'has_cortex_xdr() {' '  # Palo Alto Networks Cortex XDR (aka Traps)' '  [[ -x "/Library/Application Support/PaloAltoNetworks/Traps/bin/cytool" ]] && return 0' '  is_fproc "/Library/Application Support/PaloAltoNetworks/Traps/bin/pmd" && return 0' '  [[ -e "/Library/LaunchDaemons/com.paloaltonetworks.cortex.pmd.plist" ]] && return 0' '  return 1' '}' '' 'has_jamf_protect() {' '  is_proc "JamfProtectAgent" && return 0' '  # protectctl exists but may not be on PATH everywhere' '  if [[ -x "/usr/local/bin/protectctl" ]]; then /usr/local/bin/protectctl version >/dev/null 2>&1 && return 0; fi' '  if command -v protectctl >/dev/null 2>&1; then protectctl version >/dev/null 2>&1 && return 0; fi' '  return 1' '}' '' 'has_cylance() {' '  # Cylance / BlackBerry Protect' '  [[ -e "/Library/LaunchDaemons/com.cylance.agent_service.plist" ]] && return 0' '  is_fproc "CylanceSvc" && return 0' '  return 1' '}' '' 'has_eset() {' '  # ESET Endpoint Security for macOS' '  is_proc "esets_daemon" && return 0' '  return 1' '}' '' 'has_bitdefender() { is_proc "BDLDaemon" && return 0; return 1; }   # Bitdefender' 'has_malwarebytes() { is_proc "RTProtectionDaemon" && return 0; return 1; } # Malwarebytes' 'has_sentinelone() { command -v sentinelctl >/dev/null 2>&1 && sentinelctl version 2>/dev/null | grep -q "SentinelOne" && return 0; return 1; }' '' 'has_xprotect() {' '  # Apple XProtect Remediator (built-in)' '  if command -v xprotect >/dev/null 2>&1; then' '    xprotect status 2>/dev/null | grep -Fq "launch scans: enabled" || return 1' '    xprotect status 2>/dev/null | grep -Fq "background scans: enabled" || return 1' '    return 0' '  fi' '' '  # Fallback for older macOS versions where only the XProtect process exists' '  is_fproc "xprotect" && return 0' '  is_proc "XProtect" && return 0' '  return 1' '}' '' 'has_any_edr() {' '  has_bitdefender      && return 0' '  has_malwarebytes     && return 0' '  has_sentinelone      && return 0' '  has_crowdstrike      && return 0' '  has_carbonblack      && return 0' '  has_ms_defender      && return 0' '  has_sophos           && return 0' '  has_symantec         && return 0' '  has_trendmicro       && return 0' '  has_cortex_xdr       && return 0' '  has_jamf_protect     && return 0' '  has_cylance          && return 0' '  has_eset             && return 0' '  has_xprotect         && return 0  # treat “good XProtect status” as EPP present' '  return 1' '}' '' 'if ! has_any_edr; then' '  echo "epp_disabled"' 'fi' | /bin/bash
 ```
   
 
@@ -1109,7 +1150,8 @@ You don't have any password manager installed. It's recommended to install one.
 
 **Script**
 ```sh
-([ -d "/Applications/1Password.app" ] || [ -d "/Applications/LastPass.app" ] || [ -d "/Applications/KeePassXC.app" ] || [ -d "/Applications/1Password7.app" ] || [ -d "$HOME/Applications/Chrome Apps.localized/Google Password Manager.app" ] || [ -d "/Applications/Bitwarden.app" ]) >/dev/null 2>&1 || echo "No password manager installed"
+printf '%s
+' 'set -euo pipefail' '' 'found_pm=0' '' '# --- Native (desktop or App Store “container” apps incl. Safari extensions) ---' 'app_paths=(' '  "/Applications/1Password.app"' '  "/Applications/1Password 7.app"      # legacy' '  "/Applications/1Password7.app"       # legacy naming' '  "/Applications/1Password for Safari.app"' '  "/Applications/Bitwarden.app"' '  "/Applications/LastPass.app"' '  "/Applications/LastPass for Safari.app"' '  "/Applications/Dashlane.app"' '  "/Applications/Keeper Password Manager.app"' '  "/Applications/Keeper for Safari.app"' '  "/Applications/Enpass.app"' '  "/Applications/KeePassXC.app"' '  "/Applications/NordPass.app"' '  "/Applications/RoboForm.app"' '  "/Applications/Zoho Vault.app"' '  "/Applications/Proton Pass.app"' '  "$HOME/Applications/Chrome Apps.localized/Google Password Manager.app"' ')' '' 'for p in "${app_paths[@]}"; do' '  if [[ -d "$p" ]]; then' '    found_pm=1; break' '  fi' 'done' '' '# --- Chromium-family extensions (Chrome, Edge, Brave, Vivaldi) ---' '# Known extension IDs' 'chrome_ids=(' '  "aeblfdkhhhdcdjpifhhbdiojplfjncoa"   # 1Password – Password Manager (stable)' '  "khgocmkkpikpnmmkgmdnfckapcdkgfaf"   # 1Password Beta' '  "nngceckbapebfimnlniiiahkandclblb"   # Bitwarden' '  "hdokiejnpimakedhajhdlcegeplioahd"   # LastPass' '  "fdjamakpfbbddfjaooikfcpapjohcfmg"   # Dashlane' '  "bfogiafebfohielmmehodmfbbebbbpei"   # Keeper' '  "igkpcodhieompeloncfnbekccinhapdb"   # Zoho Vault' '  "eiaeiblijfjekdanodkjadfinkhbfgcd"   # NordPass' '  "pnlccmojcmeohlpggmfnbbiapkmbliob"   # RoboForm' '  "oboonakemofpalcgghocfoadofidjkkk"   # KeePassXC-Browser' '  "kmcfomidfpdkfieipokbalgegidffkal"   # Enpass' '  "ghmbeldphafepmbegfdlkpapadhbakde"   # Proton Pass' ')' '' 'chromium_bases=(' '  "$HOME/Library/Application Support/Google/Chrome"' '  "$HOME/Library/Application Support/Microsoft Edge"' '  "$HOME/Library/Application Support/BraveSoftware/Brave-Browser"' '  "$HOME/Library/Application Support/Vivaldi"' ')' '' 'if [[ $found_pm -eq 0 ]]; then' '  for base in "${chromium_bases[@]}"; do' '    [[ -d "$base" ]] || continue' '    for profile in "$base"/*; do' '      [[ -d "$profile/Extensions" ]] || continue' '      for id in "${chrome_ids[@]}"; do' '        if [[ -d "$profile/Extensions/$id" ]]; then' '          found_pm=1; break' '        fi' '      done' '      [[ $found_pm -eq 1 ]] && break' '    done' '    [[ $found_pm -eq 1 ]] && break' '  done' 'fi' '' '# --- Firefox extensions (look for known names in extensions.json) ---' 'if [[ $found_pm -eq 0 ]]; then' '  ff_root="$HOME/Library/Application Support/Firefox/Profiles"' '  if [[ -d "$ff_root" ]]; then' '    for prof in "$ff_root"/*; do' '      ej="$prof/extensions.json"' '      if [[ -f "$ej" ]] && \' '         grep -Eiq '"'"'"name".*"(1Password|Bitwarden|LastPass|Dashlane|Keeper|Enpass|NordPass|Zoho Vault|Proton Pass|KeePassXC)"'"'"' "$ej"; then' '        found_pm=1; break' '      fi' '    done' '  fi' 'fi' '' '# --- Result ---' 'if [[ $found_pm -eq 0 ]]; then' '  echo "No password manager installed"' 'fi' | /bin/bash
 ```
   
 
@@ -1142,7 +1184,8 @@ System Integrity Protection is a great ability of macOS that prevents any softwa
 
 **Script**
 ```sh
-csrutil status | grep disabled
+printf '%s
+' 'csrutil status | grep disabled' | /bin/bash
 ```
   
 
@@ -1179,7 +1222,8 @@ Guest account is enabled. This is usually fine but it's not that easy to limit a
 
 **Script**
 ```sh
-sysadminctl -guestAccount status 2>&1 | grep enabled
+printf '%s
+' 'sysadminctl -guestAccount status 2>&1 | grep enabled' | /bin/bash
 ```
   
 
@@ -1194,7 +1238,8 @@ sysadminctl -guestAccount status 2>&1 | grep enabled
 
 **Script**
 ```sh
-sysadminctl -guestAccount off
+printf '%s
+' 'sysadminctl -guestAccount off' | /bin/bash
 ```
   
 
@@ -1209,7 +1254,8 @@ sysadminctl -guestAccount off
 
 **Script**
 ```sh
-sysadminctl -guestAccount on
+printf '%s
+' 'sysadminctl -guestAccount on' | /bin/bash
 ```
   
 
@@ -1234,7 +1280,8 @@ A special system user has been configured on your computer. This is unusual and 
 
 **Script**
 ```sh
-dscl . -read /Users/root Password | grep '\*\*'
+printf '%s
+' 'dscl . -read /Users/root Password | grep '"'"'\*\*'"'"'' | /bin/bash
 ```
   
 
@@ -1271,7 +1318,8 @@ Your computer system settings can be modified by any users. You should restrict 
 
 **Script**
 ```sh
-security authorizationdb read system.preferences 2> /dev/null | grep -A1 shared | grep true
+printf '%s
+' 'security authorizationdb read system.preferences 2> /dev/null | grep -A1 shared | grep true' | /bin/bash
 ```
   
 
@@ -1286,7 +1334,8 @@ security authorizationdb read system.preferences 2> /dev/null | grep -A1 shared 
 
 **Script**
 ```sh
-security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist
+printf '%s
+' 'security authorizationdb read system.preferences > /tmp/system.preferences.plist;' '/usr/libexec/PlistBuddy -c "Set :shared false" /tmp/system.preferences.plist;' 'security authorizationdb write system.preferences < /tmp/system.preferences.plist' | /bin/bash
 ```
   
 
@@ -1301,7 +1350,8 @@ security authorizationdb read system.preferences > /tmp/system.preferences.plist
 
 **Script**
 ```sh
-security authorizationdb read system.preferences > /tmp/system.preferences.plist; /usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist; security authorizationdb write system.preferences < /tmp/system.preferences.plist
+printf '%s
+' 'security authorizationdb read system.preferences > /tmp/system.preferences.plist;' '/usr/libexec/PlistBuddy -c "Set :shared true" /tmp/system.preferences.plist;' 'security authorizationdb write system.preferences < /tmp/system.preferences.plist' | /bin/bash
 ```
   
 
@@ -1482,7 +1532,8 @@ Your operating system is not up to date, please proceed to upgrade to get the la
 
 **Script**
 ```sh
-defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist | grep macOS
+printf '%s
+' 'defaults read /Library/Preferences/com.apple.SoftwareUpdate.plist | grep macOS' | /bin/bash
 ```
   
 
@@ -1526,9 +1577,10 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 **Script**
 ```sh
-defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null && { local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString); latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" | sed -n 's/.*\"version\": \"\([^\"]*\)\".*/\1/p'); if [ "$(printf '%s
+printf '%s
+' 'defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString &>/dev/null &&' '{ local_version=$(defaults read /Applications/Google\ Chrome.app/Contents/Info.plist CFBundleShortVersionString);' 'latest_version=$(curl -s "https://formulae.brew.sh/api/cask/google-chrome.json" | sed -n '"'"'s/.*\"version\": \"\([^\"]*\)\".*/\1/p'"'"');' 'if [ "$(printf '"'"'%s
 %s
-' "$local_version" "$latest_version" | sort -V | tail -n1)" = "$latest_version" ] && [ "$local_version" != "$latest_version" ]; then echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)"; fi; }
+'"'"' "$local_version" "$latest_version" | sort -V | tail -n1)" = "$latest_version" ] &&' '[ "$local_version" != "$latest_version" ];' 'then echo "Chrome is not up to date (Installed: $local_version, Latest: $latest_version)";' 'fi;' '}' | /bin/bash
 ```
   
 
@@ -1600,7 +1652,8 @@ Command-line interface (CLI) access is not restricted for standard users. Non-ad
 
 **Script**
 ```sh
-grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc || echo CLI not restricted
+printf '%s
+' 'grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc ||' 'echo CLI not restricted' | /bin/bash
 ```
   
 
@@ -1615,19 +1668,8 @@ grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc || echo CLI not restricted
 
 **Script**
 ```sh
-grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc || cat <<'EOF' >> /etc/zshrc
-# BEGIN RESTRICT_ZSH_NONADMINS
-## Prevent non-admin users from using interactive zsh shells
-if [[ -t 1 ]]; then
-  if ! id -Gn | grep -qw admin; then
-    echo ""
-    echo "Command-line access is restricted by your administrator."
-    osascript -e "display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}" 2>/dev/null || true
-    exit 1
-  fi
-fi
-# END RESTRICT_ZSH_NONADMINS
-EOF
+printf '%s
+' 'grep -q "BEGIN RESTRICT_ZSH_NONADMINS" /etc/zshrc ||' 'cat <<'"'"'EOF'"'"' >> /etc/zshrc' '# BEGIN RESTRICT_ZSH_NONADMINS' '## Prevent non-admin users from using interactive zsh shells' 'if [[ -t 1 ]];' 'then' '  if ! id -Gn | grep -qw admin;' 'then' '    echo ""' '    echo "Command-line access is restricted by your administrator."' '    osascript -e "display alert \"Access Restricted\" message \"Command-line tools are blocked for standard users.\" buttons {\"OK\"}" 2>/dev/null ||' 'true' '    exit 1' '  fi' 'fi' '# END RESTRICT_ZSH_NONADMINS' 'EOF' | /bin/bash
 ```
   
 
@@ -1642,23 +1684,7 @@ EOF
 
 **Script**
 ```sh
-python3 - <<'PY'
-skip = False
-lines = []
-with open("/etc/zshrc") as src:
-    for line in src:
-        if "BEGIN RESTRICT_ZSH_NONADMINS" in line:
-            skip = True
-            continue
-        if "END RESTRICT_ZSH_NONADMINS" in line:
-            skip = False
-            continue
-        if not skip:
-            lines.append(line)
-with open("/etc/zshrc", "w") as dst:
-    dst.writelines(lines)
-print("[OK] zsh block removed")
-PY
-
+printf '%s
+' 'python3 - <<'"'"'PY'"'"'' 'skip = False' 'lines = []' 'with open("/etc/zshrc") as src:' '    for line in src:' '        if "BEGIN RESTRICT_ZSH_NONADMINS" in line:' '            skip = True' '            continue' '        if "END RESTRICT_ZSH_NONADMINS" in line:' '            skip = False' '            continue' '        if not skip:' '            lines.append(line)' 'with open("/etc/zshrc", "w") as dst:' '    dst.writelines(lines)' 'print("[OK] zsh block removed")' 'PY' | /bin/bash
 ```
   
