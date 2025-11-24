@@ -1163,6 +1163,10 @@ https://en.wikipedia.org/wiki/Password_manager
 ```
 ## Rollback
 
+
+```sh
+https://en.wikipedia.org/wiki/Password_manager
+```
 # System Integrity Protection disabled
 
 ## Threat
