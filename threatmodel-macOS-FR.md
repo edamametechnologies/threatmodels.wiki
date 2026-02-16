@@ -1560,7 +1560,7 @@ x-apple.systempreferences:com.apple.preferences.softwareupdate
 
 
 ```sh
-https://www.techadvisor.com/article/1490855/comment-installer-ancienne-version-macos.html
+https://www.agnosys.com/reinstaller-une-ancienne-version-de-macos
 ```
 # Navigateur Chrome non à jour
 
