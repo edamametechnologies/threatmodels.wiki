@@ -50,6 +50,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Unverified or unsafe services exposed to the LAN](#unverified-or-unsafe-services-exposed-to-the-lan)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Unverified or anomalous traffic](#unverified-or-anomalous-traffic)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -536,6 +541,61 @@ The network you are connected to is not a known one or it contains unsafe device
 **Script**
 ```sh
 lanscan
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
+
+# Unverified or unsafe services exposed to the LAN
+
+## Threat
+
+
+**Dimension : network / Severity : 1**
+
+*Tags : Personal Posture*
+
+Your device is exposing services to the local network that may be unsafe or unverified. Go to the network tab, select your own device, and review the open ports and associated vulnerabilities.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+lanscan_host
 ```
   
 

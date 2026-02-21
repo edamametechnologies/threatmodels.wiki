@@ -38,6 +38,7 @@ By reporting a detailed score, you agree to share the following information with
   * Unprotected system changes
   * Potentially compromised email address
   * Unverified or unsafe network environment
+  * Unverified or unsafe services exposed to the LAN
   * Unverified or anomalous traffic
   * Your OS is not up to date
   * Chrome browser not up to date

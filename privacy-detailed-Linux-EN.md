@@ -19,6 +19,7 @@ By reporting a detailed score, you agree to share the following information with
   * Disk encryption disabled
   * Potentially compromised email address
   * Unverified or unsafe network environment
+  * Unverified or unsafe services exposed to the LAN
   * Unverified or anomalous traffic
   * File permissions /etc/passwd
   * File permissions /etc/shadow

@@ -130,6 +130,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Services non vérifiés ou non sécurisés exposés sur le réseau local](#services-non-vrifis-ou-non-scuriss-exposs-sur-le-rseau-local)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Trafic sortant non vérifié ou non sécurisé](#trafic-sortant-non-vrifi-ou-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -1427,6 +1432,61 @@ Le réseau auquel vous êtes connecté n'est pas connu ou contient des appareils
 **Script**
 ```sh
 lanscan
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+network_manager
+```
+  
+
+# Services non vérifiés ou non sécurisés exposés sur le réseau local
+
+## Menace
+
+
+**Dimension : network / Sévérité : 1**
+
+*Tags : Personal Posture*
+
+Votre appareil expose des services sur le réseau local qui peuvent être non sécurisés ou non vérifiés. Allez dans l'onglet réseau, sélectionnez votre propre appareil et examinez les ports ouverts et les vulnérabilités associées.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+lanscan_host
 ```
   
 

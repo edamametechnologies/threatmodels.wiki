@@ -22,6 +22,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Connexion automatique activée
   * Adresse e-mail potentiellement compromise
   * Environement réseau non vérifié ou non sécurisé
+  * Services non vérifiés ou non sécurisés exposés sur le réseau local
   * Trafic sortant non vérifié ou non sécurisé
   * Windows Script Host activé
   * Protocole de Bureau à distance (RDP) activé

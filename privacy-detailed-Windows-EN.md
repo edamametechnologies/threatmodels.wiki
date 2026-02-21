@@ -22,6 +22,7 @@ By reporting a detailed score, you agree to share the following information with
   * Automatic logon enabled
   * Potentially compromised email address
   * Unverified or unsafe network environment
+  * Unverified or unsafe services exposed to the LAN
   * Unverified or anomalous traffic
   * Windows Script Host enabled
   * Remote Desktop Protocol (RDP) enabled
