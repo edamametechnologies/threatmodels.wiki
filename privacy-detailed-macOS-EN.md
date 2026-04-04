@@ -40,6 +40,9 @@ By reporting a detailed score, you agree to share the following information with
   * Unverified or unsafe network environment
   * Unverified or unsafe services exposed to the LAN
   * Unverified or anomalous traffic
+  * Unreviewed vulnerability findings
+  * Behavioral divergence detected
+  * Escalated actions pending review
   * Your OS is not up to date
   * Chrome browser not up to date
   * Business rule not respected

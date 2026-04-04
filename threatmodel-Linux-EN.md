@@ -45,6 +45,21 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Unreviewed vulnerability findings](#unreviewed-vulnerability-findings)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Behavioral divergence detected](#behavioral-divergence-detected)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Escalated actions pending review](#escalated-actions-pending-review)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [File permissions /etc/passwd](#file-permissions-etcpasswd)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -487,6 +502,171 @@ session_manager
 **Script**
 ```sh
 session_manager
+```
+  
+
+# Unreviewed vulnerability findings
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 1**
+
+*Tags : Personal Posture*
+
+The AI security agent has detected active vulnerability findings that require review.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line|user|
+  
+
+
+**Script**
+```sh
+vulnerabilities
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+# Behavioral divergence detected
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 1**
+
+*Tags : Personal Posture*
+
+A behavioral divergence has been detected between declared agent intent and observed system activity.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line|user|
+  
+
+
+**Script**
+```sh
+divergence
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+divergence_manager
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+divergence_manager
+```
+  
+
+# Escalated actions pending review
+
+## Threat
+
+
+**Dimension : system integrity / Severity : 1**
+
+*Tags : Personal Posture*
+
+The AI security agent has escalated actions that require manual review before they can proceed.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line|user|
+  
+
+
+**Script**
+```sh
+escalated
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+security_agent
 ```
   
 

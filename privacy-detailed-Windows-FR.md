@@ -24,6 +24,9 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Environement réseau non vérifié ou non sécurisé
   * Services non vérifiés ou non sécurisés exposés sur le réseau local
   * Trafic sortant non vérifié ou non sécurisé
+  * Vulnerabilites non examinees
+  * Divergence comportementale detectee
+  * Actions escaladees en attente d'examen
   * Windows Script Host activé
   * Protocole de Bureau à distance (RDP) activé
   * Mise à jour Windows désactivée

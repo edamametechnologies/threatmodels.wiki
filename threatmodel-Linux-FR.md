@@ -45,6 +45,21 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Vulnerabilites non examinees](#vulnerabilites-non-examinees)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Divergence comportementale detectee](#divergence-comportementale-detectee)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Actions escaladees en attente d'examen](#actions-escaladees-en-attente-dexamen)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Permissions du fichier /etc/passwd](#permissions-du-fichier-etcpasswd)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -475,6 +490,171 @@ session_manager
 **Script**
 ```sh
 session_manager
+```
+  
+
+# Vulnerabilites non examinees
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 1**
+
+*Tags : Personal Posture*
+
+L'agent de securite IA a detecte des vulnerabilites actives necessitant un examen.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+vulnerabilities
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+# Divergence comportementale detectee
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 1**
+
+*Tags : Personal Posture*
+
+Une divergence comportementale a ete detectee entre l'intention declaree de l'agent et l'activite systeme observee.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+divergence
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+divergence_manager
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+divergence_manager
+```
+  
+
+# Actions escaladees en attente d'examen
+
+## Menace
+
+
+**Dimension : system integrity / Sévérité : 1**
+
+*Tags : Personal Posture*
+
+L'agent de securite IA a escalade des actions necessitant un examen manuel avant de pouvoir continuer.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+escalated
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+security_agent
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+security_agent
 ```
   
 
