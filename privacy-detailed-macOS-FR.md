@@ -47,6 +47,11 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Navigateur Chrome non à jour
   * Règle métier non respectée
   * CLI non restreint pour les utilisateurs standard
+  * Agent Cursor non sécurisé (observateur en pause)
+  * Agent Claude Code non sécurisé (observateur en pause)
+  * Agent Claude Desktop non sécurisé (observateur en pause)
+  * Agent OpenClaw non sécurisé (observateur en pause)
+  * Agent Codex CLI non sécurisé (observateur en pause)
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

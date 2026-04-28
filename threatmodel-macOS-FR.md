@@ -175,6 +175,31 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Agent Cursor non sécurisé (observateur en pause)](#agent-cursor-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent Claude Code non sécurisé (observateur en pause)](#agent-claude-code-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent Claude Desktop non sécurisé (observateur en pause)](#agent-claude-desktop-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent OpenClaw non sécurisé (observateur en pause)](#agent-openclaw-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent Codex CLI non sécurisé (observateur en pause)](#agent-codex-cli-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -1932,3 +1957,213 @@ printf '%s
 ' 'python3 - <<'"'"'PY'"'"'' 'skip = False' 'lines = []' 'with open("/etc/zshrc") as src:' '    for line in src:' '        if "BEGIN RESTRICT_ZSH_NONADMINS" in line:' '            skip = True' '            continue' '        if "END RESTRICT_ZSH_NONADMINS" in line:' '            skip = False' '            continue' '        if not skip:' '            lines.append(line)' 'with open("/etc/zshrc", "w") as dst:' '    dst.writelines(lines)' 'print("[OK] zsh block removed")' 'PY' | /bin/bash
 ```
   
+
+# Agent Cursor non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Cursor est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_cursor
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+
+# Agent Claude Code non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Claude Code est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_claude_code
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+
+# Agent Claude Desktop non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Claude Desktop est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_claude_desktop
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+
+# Agent OpenClaw non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+OpenClaw est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_openclaw
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+
+# Agent Codex CLI non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Codex CLI est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_codex
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière

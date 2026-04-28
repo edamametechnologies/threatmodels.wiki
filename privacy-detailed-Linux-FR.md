@@ -39,6 +39,11 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Secure Boot désactivé
   * Politique de mot de passe faible
   * Règle métier non respectée
+  * Agent Cursor non sécurisé (observateur en pause)
+  * Agent Claude Code non sécurisé (observateur en pause)
+  * Agent Claude Desktop non sécurisé (observateur en pause)
+  * Agent OpenClaw non sécurisé (observateur en pause)
+  * Agent Codex CLI non sécurisé (observateur en pause)
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

@@ -175,6 +175,31 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Cursor agent unsecured (observer paused)](#cursor-agent-unsecured-observer-paused)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Claude Code agent unsecured (observer paused)](#claude-code-agent-unsecured-observer-paused)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Claude Desktop agent unsecured (observer paused)](#claude-desktop-agent-unsecured-observer-paused)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [OpenClaw agent unsecured (observer paused)](#openclaw-agent-unsecured-observer-paused)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Codex CLI agent unsecured (observer paused)](#codex-cli-agent-unsecured-observer-paused)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -1932,3 +1957,213 @@ printf '%s
 ' 'python3 - <<'"'"'PY'"'"'' 'skip = False' 'lines = []' 'with open("/etc/zshrc") as src:' '    for line in src:' '        if "BEGIN RESTRICT_ZSH_NONADMINS" in line:' '            skip = True' '            continue' '        if "END RESTRICT_ZSH_NONADMINS" in line:' '            skip = False' '            continue' '        if not skip:' '            lines.append(line)' 'with open("/etc/zshrc", "w") as dst:' '    dst.writelines(lines)' 'print("[OK] zsh block removed")' 'PY' | /bin/bash
 ```
   
+
+# Cursor agent unsecured (observer paused)
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+Cursor is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_cursor
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+
+# Claude Code agent unsecured (observer paused)
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+Claude Code is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_claude_code
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+
+# Claude Desktop agent unsecured (observer paused)
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+Claude Desktop is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_claude_desktop
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+
+# OpenClaw agent unsecured (observer paused)
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+OpenClaw is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_openclaw
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+
+# Codex CLI agent unsecured (observer paused)
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+Codex CLI is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_codex
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback

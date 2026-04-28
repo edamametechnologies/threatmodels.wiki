@@ -43,6 +43,11 @@ By reporting a detailed score, you agree to share the following information with
   * Windows Hello is not available
   * Screensaver lock is not properly configured
   * Business rule not respected
+  * Cursor agent unsecured (observer paused)
+  * Claude Code agent unsecured (observer paused)
+  * Claude Desktop agent unsecured (observer paused)
+  * OpenClaw agent unsecured (observer paused)
+  * Codex CLI agent unsecured (observer paused)
 
 This information is used solely by EDAMAME and is not shared with any third party.
 
