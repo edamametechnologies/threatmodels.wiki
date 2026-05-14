@@ -135,27 +135,27 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Cursor agent unsecured (observer paused)](#cursor-agent-unsecured-observer-paused)
+* [Cursor agent unsecured](#cursor-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Claude Code agent unsecured (observer paused)](#claude-code-agent-unsecured-observer-paused)
+* [Claude Code agent unsecured](#claude-code-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Claude Desktop agent unsecured (observer paused)](#claude-desktop-agent-unsecured-observer-paused)
+* [Claude Desktop agent unsecured](#claude-desktop-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [OpenClaw agent unsecured (observer paused)](#openclaw-agent-unsecured-observer-paused)
+* [OpenClaw agent unsecured](#openclaw-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Codex CLI agent unsecured (observer paused)](#codex-cli-agent-unsecured-observer-paused)
+* [Codex CLI agent unsecured](#codex-cli-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
@@ -1415,7 +1415,7 @@ Refer to the business rules documentation for more details.
 ```sh
 Refer to the business rules documentation for more details.
 ```
-# Cursor agent unsecured (observer paused)
+# Cursor agent unsecured
 
 ## Threat
 
@@ -1456,8 +1456,21 @@ agentic_ai_settings
   
 
 ## Rollback
+  
 
-# Claude Code agent unsecured (observer paused)
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Claude Code agent unsecured
 
 ## Threat
 
@@ -1498,8 +1511,21 @@ agentic_ai_settings
   
 
 ## Rollback
+  
 
-# Claude Desktop agent unsecured (observer paused)
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Claude Desktop agent unsecured
 
 ## Threat
 
@@ -1540,8 +1566,21 @@ agentic_ai_settings
   
 
 ## Rollback
+  
 
-# OpenClaw agent unsecured (observer paused)
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# OpenClaw agent unsecured
 
 ## Threat
 
@@ -1582,8 +1621,21 @@ agentic_ai_settings
   
 
 ## Rollback
+  
 
-# Codex CLI agent unsecured (observer paused)
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Codex CLI agent unsecured
 
 ## Threat
 
@@ -1624,3 +1676,16 @@ agentic_ai_settings
   
 
 ## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  

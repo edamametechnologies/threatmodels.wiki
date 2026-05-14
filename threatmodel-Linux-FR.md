@@ -1428,6 +1428,19 @@ agentic_ai_settings
   
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
 
 # Agent Claude Code non sécurisé (observateur en pause)
 
@@ -1470,6 +1483,19 @@ agentic_ai_settings
   
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
 
 # Agent Claude Desktop non sécurisé (observateur en pause)
 
@@ -1512,6 +1538,19 @@ agentic_ai_settings
   
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
 
 # Agent OpenClaw non sécurisé (observateur en pause)
 
@@ -1554,6 +1593,19 @@ agentic_ai_settings
   
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
 
 # Agent Codex CLI non sécurisé (observateur en pause)
 
@@ -1596,3 +1648,16 @@ agentic_ai_settings
   
 
 ## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  

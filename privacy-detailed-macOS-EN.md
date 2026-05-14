@@ -47,11 +47,11 @@ By reporting a detailed score, you agree to share the following information with
   * Chrome browser not up to date
   * Business rule not respected
   * CLI not restricted for standard users
-  * Cursor agent unsecured (observer paused)
-  * Claude Code agent unsecured (observer paused)
-  * Claude Desktop agent unsecured (observer paused)
-  * OpenClaw agent unsecured (observer paused)
-  * Codex CLI agent unsecured (observer paused)
+  * Cursor agent unsecured
+  * Claude Code agent unsecured
+  * Claude Desktop agent unsecured
+  * OpenClaw agent unsecured
+  * Codex CLI agent unsecured
 
 This information is used solely by EDAMAME and is not shared with any third party.
 
