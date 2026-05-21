@@ -399,13 +399,13 @@ $__EDAMAME_LINES = @('if ((Get-WmiObject -Class Win32_ComputerSystem).Model -not
 
 
 ```sh
-https://support.microsoft.com/fr-fr/windows/activer-le-chiffrement-de-l-appareil-0c453637-bc88-7d95-5074-dc66c78d6d5b
+https://support.microsoft.com/fr-fr/windows/chiffrement-d-appareil-dans-windows-cf7e2b6f-3e70-4882-9532-18633605b7df
 ```
 ## Retour en arrière
 
 
 ```sh
-https://support.microsoft.com/fr-fr/windows/d%C3%A9sactiver-bitlocker-c98bb8d0-0fe7-88d8-7436-c29e90abef0c
+https://support.microsoft.com/fr-fr/windows/chiffrement-de-lecteur-bitlocker-76b92ac9-1040-48d6-9f5f-d14b3c5fa178
 ```
 # Contrôle de compte d'utilisateur désactivé
 

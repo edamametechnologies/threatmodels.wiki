@@ -395,13 +395,13 @@ $__EDAMAME_LINES = @('if ((Get-WmiObject -Class Win32_ComputerSystem).Model -not
 
 
 ```sh
-https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-7d95-5074-dc66c78d6d5b
+https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df
 ```
 ## Rollback
 
 
 ```sh
-https://support.microsoft.com/en-us/windows/turn-off-bitlocker-drive-encryption-0026063e-abe0-0e75-12dc-f6239c715f5d
+https://support.microsoft.com/en-us/windows/bitlocker-drive-encryption-76b92ac9-1040-48d6-9f5f-d14b3c5fa178
 ```
 # User Account Control disabled
 
