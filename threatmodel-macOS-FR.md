@@ -678,7 +678,7 @@ printf '%s
 **Script**
 ```sh
 printf '%s
-' 'echo yes | systemsetup -setremotelogin off' | /bin/bash
+' '# Disable Remote Login (SSH). Newer macOS releases no longer reliably honor' '# systemsetup -setremotelogin off, so also unload the SSH LaunchDaemon. Try' '# both approaches and ignore individual failures so at least one takes effect.' 'launchctl unload -w /System/Library/LaunchDaemons/ssh.plist 2>/dev/null' 'echo yes | systemsetup -setremotelogin off 2>/dev/null' | /bin/bash
 ```
   
 
@@ -694,7 +694,7 @@ printf '%s
 **Script**
 ```sh
 printf '%s
-' 'systemsetup -setremotelogin on' | /bin/bash
+' '# Enable Remote Login (SSH). Newer macOS releases no longer reliably honor' '# systemsetup -setremotelogin on, so also load the SSH LaunchDaemon. Try both' '# approaches and ignore individual failures so at least one takes effect.' 'launchctl load -w /System/Library/LaunchDaemons/ssh.plist 2>/dev/null' 'systemsetup -setremotelogin on 2>/dev/null' | /bin/bash
 ```
   
 
