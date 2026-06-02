@@ -48,6 +48,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Agent Claude Desktop non sécurisé (observateur en pause)
   * Agent OpenClaw non sécurisé (observateur en pause)
   * Agent Codex CLI non sécurisé (observateur en pause)
+  * Agent Hermes non sécurisé (observateur en pause)
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

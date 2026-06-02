@@ -44,6 +44,7 @@ By reporting a detailed score, you agree to share the following information with
   * Claude Desktop agent unsecured
   * OpenClaw agent unsecured
   * Codex CLI agent unsecured
+  * Hermes agent unsecured
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

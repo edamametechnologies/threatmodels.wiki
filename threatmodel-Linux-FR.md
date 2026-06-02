@@ -160,6 +160,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Agent Hermes non sécurisé (observateur en pause)](#agent-hermes-non-scuris-observateur-en-pause)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -1629,6 +1634,61 @@ Codex CLI est installé mais l'observateur de transcripts EDAMAME est en pause. 
 **Script**
 ```sh
 unsecured_codex
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent Hermes non sécurisé (observateur en pause)
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Hermes Agent est installé mais l'observateur de transcripts EDAMAME est en pause. L'intention de l'agent n'est plus corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_hermes
 ```
   
 

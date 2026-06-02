@@ -160,6 +160,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Hermes agent unsecured](#hermes-agent-unsecured)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -1657,6 +1662,61 @@ Codex CLI is installed but the EDAMAME transcript observer is paused. Reasoning-
 **Script**
 ```sh
 unsecured_codex
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Hermes agent unsecured
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+Hermes Agent is installed but the EDAMAME transcript observer is paused. Reasoning-plane intent is no longer correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_hermes
 ```
   
 
