@@ -155,6 +155,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Agent capability surface drift detected](#agent-capability-surface-drift-detected)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Codex CLI agent unsecured](#codex-cli-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -1607,6 +1612,61 @@ OpenClaw is installed but the EDAMAME transcript observer is paused. Reasoning-p
 **Script**
 ```sh
 unsecured_openclaw
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent capability surface drift detected
+
+## Threat
+
+
+**Dimension : applications / Severity : 3**
+
+*Tags : AI Agent Posture*
+
+An AI agent's capability surface (MCP servers, tools, secret bindings, or instruction files) has drifted from its approved baseline. Unapproved capability changes can indicate supply-chain tampering or privilege escalation.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Command line|user|
+  
+
+
+**Script**
+```sh
+agent_sbom_drift
 ```
   
 

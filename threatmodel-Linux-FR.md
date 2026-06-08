@@ -155,6 +155,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Derive de la surface de capacites de l'agent detectee](#derive-de-la-surface-de-capacites-de-lagent-detectee)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Agent Codex CLI non sécurisé (observateur en pause)](#agent-codex-cli-non-scuris-observateur-en-pause)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -1579,6 +1584,61 @@ OpenClaw est installé mais l'observateur de transcripts EDAMAME est en pause. L
 **Script**
 ```sh
 unsecured_openclaw
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Derive de la surface de capacites de l'agent detectee
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 3**
+
+*Tags : AI Agent Posture*
+
+La surface de capacites d'un agent IA (serveurs MCP, outils, liaisons de secrets ou fichiers d'instructions) a devie de sa reference approuvee. Des changements non approuves peuvent indiquer une compromission de la chaine d'approvisionnement ou une elevation de privileges.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+agent_sbom_drift
 ```
   
 

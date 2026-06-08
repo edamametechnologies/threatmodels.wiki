@@ -47,6 +47,7 @@ By reporting a detailed score, you agree to share the following information with
   * Claude Code agent unsecured
   * Claude Desktop agent unsecured
   * OpenClaw agent unsecured
+  * Agent capability surface drift detected
   * Codex CLI agent unsecured
   * Hermes agent unsecured
 

@@ -43,6 +43,7 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Agent Claude Code non sécurisé (observateur en pause)
   * Agent Claude Desktop non sécurisé (observateur en pause)
   * Agent OpenClaw non sécurisé (observateur en pause)
+  * Derive de la surface de capacites de l'agent detectee
   * Agent Codex CLI non sécurisé (observateur en pause)
   * Agent Hermes non sécurisé (observateur en pause)
 
