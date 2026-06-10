@@ -175,6 +175,16 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Agent IA avec un rayon d'impact eleve sur l'hote](#agent-ia-avec-un-rayon-dimpact-eleve-sur-lhote)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agents IA sans harnais de gouvernance](#agents-ia-sans-harnais-de-gouvernance)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Derive de la surface de capacites de l'agent detectee](#derive-de-la-surface-de-capacites-de-lagent-detectee)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -1950,6 +1960,116 @@ agentic_ai_settings
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
 |Windows 10|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent IA avec un rayon d'impact eleve sur l'hote
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 3**
+
+*Tags : AI Agent Posture*
+
+Un agent de codage IA s'execute sans bac a sable (acces complet a vos fichiers utilisateur) et possede un rayon d'impact eleve sur l'hote : l'hote accorde un sudo sans mot de passe a l'utilisateur de l'agent, et/ou l'agent a ete observe en train de lancer des sous-processus critiques (ssh, netcat, docker, shells bruts). Si un tel agent est compromis, l'attaquant herite de cette portee.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+agents_with_blast_radius
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agents IA sans harnais de gouvernance
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture*
+
+Des agents de codage IA sont presents sur cet hote mais aucun ne s'execute dans un harnais de gouvernance (plan de controle) reconnu tel qu'AgentField ou Rippletide. Sans harnais, aucune politique, identite, budget par tache, liste d'autorisation d'outils ni piste d'audit n'encadre les actions de l'agent - une lacune dans les phases 'plan' et 'conception' de votre AI-SDLC. EDAMAME detecte l'empreinte sur disque des harnais connus ; cela disparait des qu'un harnais est installe pour l'utilisateur qui execute les agents.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+agents_without_harness
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
   
 
 

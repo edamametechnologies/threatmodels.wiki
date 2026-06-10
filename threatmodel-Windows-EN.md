@@ -175,6 +175,16 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [AI agent with high host blast radius](#ai-agent-with-high-host-blast-radius)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [AI agents run without a governance harness](#ai-agents-run-without-a-governance-harness)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Agent capability surface drift detected](#agent-capability-surface-drift-detected)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -1946,6 +1956,116 @@ agentic_ai_settings
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
 |Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# AI agent with high host blast radius
+
+## Threat
+
+
+**Dimension : applications / Severity : 3**
+
+*Tags : AI Agent Posture*
+
+An AI coding agent runs unsandboxed (full access to your user files) and has an outsized host blast radius: the host grants the agent's user passwordless sudo, and/or the agent has been observed spawning critical subprocesses (ssh, netcat, docker, raw shells). If such an agent is compromised, the attacker inherits that reach.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line|user|
+  
+
+
+**Script**
+```sh
+agents_with_blast_radius
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# AI agents run without a governance harness
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture*
+
+AI coding agents are present on this host but none of them runs inside a recognized agent governance harness (control plane) such as AgentField or Rippletide. Without a harness there is no policy enforcement, identity, per-task budget, tool allow-listing, or audit trail wrapping the agent's actions - a gap in the 'plan' and 'design' phases of your AI-SDLC. EDAMAME detects the on-disk footprint of known harnesses; this clears once one is installed for the user running the agents.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line|user|
+  
+
+
+**Script**
+```sh
+agents_without_harness
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
   
 
 
