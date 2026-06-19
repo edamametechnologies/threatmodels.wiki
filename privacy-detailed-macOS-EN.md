@@ -53,6 +53,7 @@ By reporting a detailed score, you agree to share the following information with
   * OpenClaw agent unsecured
   * AI agent with high host blast radius
   * AI agents run without a governance harness
+  * Agent escapes its governance harness boundary
   * Agent capability surface drift detected
   * Codex CLI agent unsecured
   * Hermes agent unsecured

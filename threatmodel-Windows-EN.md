@@ -185,6 +185,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Agent escapes its governance harness boundary](#agent-escapes-its-governance-harness-boundary)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Agent capability surface drift detected](#agent-capability-surface-drift-detected)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -2042,6 +2047,61 @@ AI coding agents are present on this host but none of them runs inside a recogni
 **Script**
 ```sh
 agents_without_harness
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent escapes its governance harness boundary
+
+## Threat
+
+
+**Dimension : applications / Severity : 4**
+
+*Tags : AI Agent Posture*
+
+An AI coding agent on this host runs inside a recognized agent governance harness (control plane) such as AgentField or Rippletide, yet it still shows host blast-radius escape - it is unsandboxed AND can become root (passwordless sudo) and/or was observed spawning a critical subprocess (ssh, netcat, docker, a raw shell). A control plane is deployed but is not actually confining the agent, which is worse than having no harness at all: the governance layer is being bypassed. EDAMAME reads the harness footprint and the agent's host reach from disk; this clears when the breach is resolved (agent sandboxed, passwordless sudo removed).
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line|user|
+  
+
+
+**Script**
+```sh
+harness_divergence
 ```
   
 

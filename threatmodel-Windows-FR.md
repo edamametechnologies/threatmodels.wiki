@@ -185,6 +185,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [L'agent echappe a la frontiere de son harnais de gouvernance](#lagent-echappe-a-la-frontiere-de-son-harnais-de-gouvernance)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Derive de la surface de capacites de l'agent detectee](#derive-de-la-surface-de-capacites-de-lagent-detectee)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -2046,6 +2051,61 @@ Des agents de codage IA sont presents sur cet hote mais aucun ne s'execute dans 
 **Script**
 ```sh
 agents_without_harness
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# L'agent echappe a la frontiere de son harnais de gouvernance
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 4**
+
+*Tags : AI Agent Posture*
+
+Un agent de codage IA sur cet hote s'execute dans un harnais de gouvernance (plan de controle) reconnu tel qu'AgentField ou Rippletide, mais presente neanmoins une evasion de son rayon d'impact sur l'hote - il n'a pas de bac a sable ET peut devenir root (sudo sans mot de passe) et/ou a ete observe en train de lancer un sous-processus critique (ssh, netcat, docker, un shell brut). Un plan de controle est deploye mais ne confine pas reellement l'agent, ce qui est pire que l'absence de harnais : la couche de gouvernance est contournee. EDAMAME lit l'empreinte du harnais et la portee de l'agent sur l'hote depuis le disque ; cela disparait quand la breche est corrigee (agent place dans un bac a sable, sudo sans mot de passe supprime).
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+harness_divergence
 ```
   
 
