@@ -210,11 +210,6 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Derive de la surface de capacites de l'agent detectee](#derive-de-la-surface-de-capacites-de-lagent-detectee)
-	* [Menace](#menace)
-	* [Implémentation](#implmentation)
-	* [Remédiation](#remdiation)
-	* [Retour en arrière](#retour-en-arrire)
 * [Agent Codex CLI non sécurisé (observateur en pause)](#agent-codex-cli-non-scuris-observateur-en-pause)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -2267,7 +2262,7 @@ agentic_ai_settings
 
 *Tags : AI Agent Posture*
 
-Des agents de codage IA sont presents sur cet hote mais aucun ne s'execute dans un harnais de gouvernance (plan de controle) reconnu tel qu'AgentField ou Rippletide. Sans harnais, aucune politique, identite, budget par tache, liste d'autorisation d'outils ni piste d'audit n'encadre les actions de l'agent - une lacune dans les phases 'plan' et 'conception' de votre AI-SDLC. EDAMAME detecte l'empreinte sur disque des harnais connus ; cela disparait des qu'un harnais est installe pour l'utilisateur qui execute les agents.
+Des agents de codage IA sont presents sur cet hote mais aucun ne s'execute dans un harnais de gouvernance (plan de controle) reconnu tel qu'AgentField ou Rippletide. Sans harnais, aucune politique, identite, budget par tache, liste d'autorisation d'outils ni piste d'audit n'encadre les actions de l'agent - une lacune de gouvernance pour les agents IA qui s'executent sur cet hote. EDAMAME detecte l'empreinte sur disque des harnais connus ; cela disparait des qu'un harnais est installe pour l'utilisateur qui execute les agents.
 ## Implémentation
   
 
@@ -2335,61 +2330,6 @@ Un agent de codage IA sur cet hote s'execute dans un harnais de gouvernance (pla
 **Script**
 ```sh
 harness_divergence
-```
-  
-
-## Remédiation
-  
-
-|Testé pour|Action|Elevation|
-| :--- | :--- | :--- |
-|macOS 12|Ligne de commande||
-  
-
-
-**Script**
-```sh
-agentic_ai_settings
-```
-  
-
-## Retour en arrière
-  
-
-|Testé pour|Action|Elevation|
-| :--- | :--- | :--- |
-|macOS 12|Ligne de commande||
-  
-
-
-**Script**
-```sh
-agentic_ai_settings
-```
-  
-
-# Derive de la surface de capacites de l'agent detectee
-
-## Menace
-
-
-**Dimension : applications / Sévérité : 3**
-
-*Tags : AI Agent Posture*
-
-La surface de capacites d'un agent IA (serveurs MCP, outils, liaisons de secrets ou fichiers d'instructions) a devie de sa reference approuvee. Des changements non approuves peuvent indiquer une compromission de la chaine d'approvisionnement ou une elevation de privileges.
-## Implémentation
-  
-
-|Testé pour|Action|Elevation|
-| :--- | :--- | :--- |
-|macOS 12|Ligne de commande|user|
-  
-
-
-**Script**
-```sh
-agent_sbom_drift
 ```
   
 

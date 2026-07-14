@@ -50,7 +50,6 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Agent IA avec un rayon d'impact eleve sur l'hote
   * Agents IA sans harnais de gouvernance
   * L'agent echappe a la frontiere de son harnais de gouvernance
-  * Derive de la surface de capacites de l'agent detectee
   * Agent Codex CLI non sécurisé (observateur en pause)
   * Agent Hermes non sécurisé (observateur en pause)
 

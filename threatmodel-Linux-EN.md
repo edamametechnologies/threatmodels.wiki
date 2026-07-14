@@ -170,11 +170,6 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
-* [Agent capability surface drift detected](#agent-capability-surface-drift-detected)
-	* [Threat](#threat)
-	* [Implementation](#implementation)
-	* [Remediation](#remediation)
-	* [Rollback](#rollback)
 * [Codex CLI agent unsecured](#codex-cli-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -1724,7 +1719,7 @@ agentic_ai_settings
 
 *Tags : AI Agent Posture*
 
-AI coding agents are present on this host but none of them runs inside a recognized agent governance harness (control plane) such as AgentField or Rippletide. Without a harness there is no policy enforcement, identity, per-task budget, tool allow-listing, or audit trail wrapping the agent's actions - a gap in the 'plan' and 'design' phases of your AI-SDLC. EDAMAME detects the on-disk footprint of known harnesses; this clears once one is installed for the user running the agents.
+AI coding agents are present on this host but none of them runs inside a recognized agent governance harness (control plane) such as AgentField or Rippletide. Without a harness there is no policy enforcement, identity, per-task budget, tool allow-listing, or audit trail wrapping the agent's actions - a governance gap for the AI agents running on this host. EDAMAME detects the on-disk footprint of known harnesses; this clears once one is installed for the user running the agents.
 ## Implementation
   
 
@@ -1816,61 +1811,6 @@ agentic_ai_settings
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
 |Linux 12|Command line||
-  
-
-
-**Script**
-```sh
-agentic_ai_settings
-```
-  
-
-# Agent capability surface drift detected
-
-## Threat
-
-
-**Dimension : applications / Severity : 3**
-
-*Tags : AI Agent Posture*
-
-An AI agent's capability surface (MCP servers, tools, secret bindings, or instruction files) has drifted from its approved baseline. Unapproved capability changes can indicate supply-chain tampering or privilege escalation.
-## Implementation
-  
-
-|Tested for|Action|Elevation|
-| :--- | :--- | :--- |
-|Linux 3|Command line|user|
-  
-
-
-**Script**
-```sh
-agent_sbom_drift
-```
-  
-
-## Remediation
-  
-
-|Tested for|Action|Elevation|
-| :--- | :--- | :--- |
-|Linux 3|Command line||
-  
-
-
-**Script**
-```sh
-agentic_ai_settings
-```
-  
-
-## Rollback
-  
-
-|Tested for|Action|Elevation|
-| :--- | :--- | :--- |
-|Linux 3|Command line||
   
 
 
