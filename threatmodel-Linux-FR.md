@@ -1663,7 +1663,7 @@ agents_with_blast_radius
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
@@ -1678,7 +1678,7 @@ agentic_ai_settings
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
@@ -1718,7 +1718,7 @@ agents_without_harness
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
@@ -1733,7 +1733,7 @@ agentic_ai_settings
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
@@ -1773,7 +1773,7 @@ harness_divergence
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
@@ -1788,7 +1788,7 @@ agentic_ai_settings
 
 **Script**
 ```sh
-agentic_ai_settings
+agents_exposure
 ```
   
 
