@@ -190,6 +190,11 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [AI agent exposes an unprotected MCP server](#ai-agent-exposes-an-unprotected-mcp-server)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 * [Codex CLI agent unsecured](#codex-cli-agent-unsecured)
 	* [Threat](#threat)
 	* [Implementation](#implementation)
@@ -2097,6 +2102,61 @@ An AI coding agent on this host runs inside a recognized agent governance harnes
 **Script**
 ```sh
 harness_divergence
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agents_exposure
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line||
+  
+
+
+**Script**
+```sh
+agents_exposure
+```
+  
+
+# AI agent exposes an unprotected MCP server
+
+## Threat
+
+
+**Dimension : applications / Severity : 3**
+
+*Tags : AI Agent Posture*
+
+An AI coding agent on this host declares an MCP (Model Context Protocol) server that is reachable beyond this machine without adequate protection: a local server bound to all interfaces rather than loopback and with no strong authentication, a remote endpoint contacted over cleartext http:// or ws://, or a LAN-reachable server exposing privileged tooling (shell, filesystem, containers) with no authentication at all. MCP servers execute tools on the agent's behalf, so anyone who can reach the endpoint inherits the capabilities granted to the agent - without ever compromising the agent itself. This clears once the server is bound to loopback, moved to TLS, or put behind authentication.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 12|Command line|user|
+  
+
+
+**Script**
+```sh
+mcp_risk
 ```
   
 

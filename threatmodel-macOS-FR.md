@@ -210,6 +210,11 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Un agent IA expose un serveur MCP non protege](#un-agent-ia-expose-un-serveur-mcp-non-protege)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 * [Agent Codex CLI non sécurisé (observateur en pause)](#agent-codex-cli-non-scuris-observateur-en-pause)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
@@ -2330,6 +2335,61 @@ Un agent de codage IA sur cet hote s'execute dans un harnais de gouvernance (pla
 **Script**
 ```sh
 harness_divergence
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agents_exposure
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agents_exposure
+```
+  
+
+# Un agent IA expose un serveur MCP non protege
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 3**
+
+*Tags : AI Agent Posture*
+
+Un agent de codage IA sur cet hote declare un serveur MCP (Model Context Protocol) joignable au-dela de cette machine sans protection adequate : un serveur local lie a toutes les interfaces plutot qu'a la boucle locale et sans authentification forte, un point de terminaison distant contacte en clair via http:// ou ws://, ou un serveur joignable sur le reseau local exposant des outils privilegies (shell, systeme de fichiers, conteneurs) sans aucune authentification. Les serveurs MCP executent des outils pour le compte de l'agent : quiconque atteint le point de terminaison herite donc des capacites accordees a l'agent, sans jamais compromettre l'agent lui-meme. Cela disparait des que le serveur est lie a la boucle locale, passe en TLS ou place derriere une authentification.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|macOS 12|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+mcp_risk
 ```
   
 

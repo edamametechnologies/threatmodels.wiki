@@ -50,6 +50,7 @@ By reporting a detailed score, you agree to share the following information with
   * AI agent with high host blast radius
   * AI agents run without a governance harness
   * Agent escapes its governance harness boundary
+  * AI agent exposes an unprotected MCP server
   * Codex CLI agent unsecured
   * Hermes agent unsecured
 
