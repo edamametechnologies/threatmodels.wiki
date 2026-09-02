@@ -756,7 +756,7 @@ session_manager
 
 **Dimension : system integrity / Severity : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 The AI security agent has detected active vulnerability findings that require review.
 ## Implementation
@@ -811,7 +811,7 @@ security_agent
 
 **Dimension : system integrity / Severity : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 A behavioral divergence has been detected between declared agent intent and observed system activity.
 ## Implementation
@@ -866,7 +866,7 @@ divergence_manager
 
 **Dimension : system integrity / Severity : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 The AI security agent has escalated actions that require manual review before they can proceed.
 ## Implementation

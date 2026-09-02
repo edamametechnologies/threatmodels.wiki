@@ -1647,7 +1647,7 @@ session_manager
 
 **Dimension : system integrity / Sévérité : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 L'agent de securite IA a detecte des vulnerabilites actives necessitant un examen.
 ## Implémentation
@@ -1702,7 +1702,7 @@ security_agent
 
 **Dimension : system integrity / Sévérité : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 Une divergence comportementale a ete detectee entre l'intention declaree de l'agent et l'activite systeme observee.
 ## Implémentation
@@ -1757,7 +1757,7 @@ divergence_manager
 
 **Dimension : system integrity / Sévérité : 1**
 
-*Tags : Personal Posture*
+*Tags : AI Agent Posture*
 
 L'agent de securite IA a escalade des actions necessitant un examen manuel avant de pouvoir continuer.
 ## Implémentation
