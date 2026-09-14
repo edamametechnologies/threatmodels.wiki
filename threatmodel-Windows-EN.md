@@ -1483,7 +1483,12 @@ Your Google Chrome browser is not up to date. Running the latest version ensures
 
 **Script**
 ```sh
-$__EDAMAME_LINES = @('$path = ''HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome''', 'if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion', '$web_content = Invoke-WebRequest -UseBasicParsing ''https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1''', '$latest_version = ($web_content.Content | ConvertFrom-Json)[0].version', 'if ([version]$latest_version -le [version]$local_version) { Write-Output '''' } else { Write-Output ''Chrome is not up to date (Installed: $local_version, Latest: $latest_version)''', '} } else { Write-Output '''' }'); $__EDAMAME_SCRIPT = $__EDAMAME_LINES -join "`n"; Invoke-Expression $__EDAMAME_SCRIPT
+$path = 'HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Google Chrome'
+if (Test-Path $path) { $local_version = (Get-ItemProperty -Path $path).DisplayVersion
+$web_content = Invoke-WebRequest -UseBasicParsing 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Windows&num=1'
+$latest_version = ($web_content.Content | ConvertFrom-Json)[0].version
+if ([version]$latest_version -le [version]$local_version) { Write-Output '' } else { Write-Output 'Chrome is not up to date (Installed: $local_version, Latest: $latest_version)'
+} } else { Write-Output '' }
 ```
   
 
