@@ -270,7 +270,7 @@ printf '%s
 
 
 ```sh
-https://help.ubuntu.com/community/Antivirus
+https://wiki.debian.org/ClamAV
 ```
 ## Rollback
 
@@ -336,13 +336,13 @@ printf '%s
 
 
 ```sh
-https://help.ubuntu.com/community/FullDiskEncryptionHowto
+https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system
 ```
 ## Rollback
 
 
 ```sh
-https://help.ubuntu.com/community/FullDiskEncryptionHowto
+https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system
 ```
 # Potentially compromised email address
 
