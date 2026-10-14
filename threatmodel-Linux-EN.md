@@ -1675,7 +1675,7 @@ An AI coding agent runs unsandboxed (full access to your user files) and has an 
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line|user|
+|Linux 3|Command line|user|
   
 
 
@@ -1690,7 +1690,7 @@ agents_with_blast_radius
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1705,7 +1705,7 @@ agents_exposure
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1730,7 +1730,7 @@ AI coding agents are present on this host but none of them runs inside a recogni
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line|user|
+|Linux 3|Command line|user|
   
 
 
@@ -1745,7 +1745,7 @@ agents_without_harness
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1760,7 +1760,7 @@ agents_exposure
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1785,7 +1785,7 @@ An AI coding agent on this host runs inside a recognized agent governance harnes
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line|user|
+|Linux 3|Command line|user|
   
 
 
@@ -1800,7 +1800,7 @@ harness_divergence
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1815,7 +1815,7 @@ agents_exposure
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1840,7 +1840,7 @@ An AI coding agent on this host declares an MCP (Model Context Protocol) server 
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line|user|
+|Linux 3|Command line|user|
   
 
 
@@ -1855,7 +1855,7 @@ mcp_risk
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 
@@ -1870,7 +1870,7 @@ agents_exposure
 
 |Tested for|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Command line||
+|Linux 3|Command line||
   
 
 

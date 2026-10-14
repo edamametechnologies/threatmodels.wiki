@@ -1647,7 +1647,7 @@ Un agent de codage IA s'execute sans bac a sable (acces complet a vos fichiers u
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande|user|
+|Linux 3|Ligne de commande|user|
   
 
 
@@ -1662,7 +1662,7 @@ agents_with_blast_radius
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1677,7 +1677,7 @@ agents_exposure
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1702,7 +1702,7 @@ Des agents de codage IA sont presents sur cet hote mais aucun ne s'execute dans 
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande|user|
+|Linux 3|Ligne de commande|user|
   
 
 
@@ -1717,7 +1717,7 @@ agents_without_harness
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1732,7 +1732,7 @@ agents_exposure
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1757,7 +1757,7 @@ Un agent de codage IA sur cet hote s'execute dans un harnais de gouvernance (pla
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande|user|
+|Linux 3|Ligne de commande|user|
   
 
 
@@ -1772,7 +1772,7 @@ harness_divergence
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1787,7 +1787,7 @@ agents_exposure
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1812,7 +1812,7 @@ Un agent de codage IA sur cet hote declare un serveur MCP (Model Context Protoco
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande|user|
+|Linux 3|Ligne de commande|user|
   
 
 
@@ -1827,7 +1827,7 @@ mcp_risk
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
@@ -1842,7 +1842,7 @@ agents_exposure
 
 |Testé pour|Action|Elevation|
 | :--- | :--- | :--- |
-|Linux 12|Ligne de commande||
+|Linux 3|Ligne de commande||
   
 
 
