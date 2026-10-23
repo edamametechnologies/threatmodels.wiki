@@ -47,16 +47,16 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Navigateur Chrome non à jour
   * Règle métier non respectée
   * CLI non restreint pour les utilisateurs standard
-  * Agent Cursor non sécurisé (observateur en pause)
-  * Agent Claude Code non sécurisé (observateur en pause)
-  * Agent Claude Desktop non sécurisé (observateur en pause)
-  * Agent OpenClaw non sécurisé (observateur en pause)
+  * Agent Cursor non sécurisé
+  * Agent Claude Code non sécurisé
+  * Agent Claude Desktop non sécurisé
+  * Agent OpenClaw non sécurisé
   * Agent IA avec un rayon d'impact eleve sur l'hote
   * Agents IA sans harnais de gouvernance
   * L'agent echappe a la frontiere de son harnais de gouvernance
   * Un agent IA expose un serveur MCP non protege
-  * Agent Codex CLI non sécurisé (observateur en pause)
-  * Agent Hermes non sécurisé (observateur en pause)
+  * Agent Codex CLI non sécurisé
+  * Agent Hermes non sécurisé
 * Le détail de chaque test de sécurité IA en échec parmi ceux listés ci-dessus :
   * Pour chaque agent de codage IA pris en charge par EDAMAME, s'il est installé sur cette machine et si son observateur de transcriptions est actif
   * Le nom de l'agent concerné par l'échec, par exemple `cursor` ou `claude_code`

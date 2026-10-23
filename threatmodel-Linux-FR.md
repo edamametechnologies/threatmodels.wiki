@@ -135,22 +135,22 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent Cursor non sécurisé (observateur en pause)](#agent-cursor-non-scuris-observateur-en-pause)
+* [Agent Cursor non sécurisé](#agent-cursor-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent Claude Code non sécurisé (observateur en pause)](#agent-claude-code-non-scuris-observateur-en-pause)
+* [Agent Claude Code non sécurisé](#agent-claude-code-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent Claude Desktop non sécurisé (observateur en pause)](#agent-claude-desktop-non-scuris-observateur-en-pause)
+* [Agent Claude Desktop non sécurisé](#agent-claude-desktop-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent OpenClaw non sécurisé (observateur en pause)](#agent-openclaw-non-scuris-observateur-en-pause)
+* [Agent OpenClaw non sécurisé](#agent-openclaw-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -175,12 +175,12 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent Codex CLI non sécurisé (observateur en pause)](#agent-codex-cli-non-scuris-observateur-en-pause)
+* [Agent Codex CLI non sécurisé](#agent-codex-cli-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
-* [Agent Hermes non sécurisé (observateur en pause)](#agent-hermes-non-scuris-observateur-en-pause)
+* [Agent Hermes non sécurisé](#agent-hermes-non-scuris)
 	* [Menace](#menace)
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
@@ -1412,7 +1412,7 @@ Ce contrôle exécute le script défini par votre organisation dans EDAMAME_BUSI
 ```sh
 Ce contrôle exécute le script défini par votre organisation dans EDAMAME_BUSINESS_RULES_CMD ; la sortie du contrôle sur cette fiche nomme la règle en défaut. Sans script défini, le contrôle est signalé comme non configuré, pas comme un échec. Documentation : <a href="https://github.com/edamametechnologies/edamame_posture_cli?tab=readme-ov-file#business-rules">Règles métier</a>.
 ```
-# Agent Cursor non sécurisé (observateur en pause)
+# Agent Cursor non sécurisé
 
 ## Menace
 
@@ -1467,7 +1467,7 @@ agentic_ai_settings
 ```
   
 
-# Agent Claude Code non sécurisé (observateur en pause)
+# Agent Claude Code non sécurisé
 
 ## Menace
 
@@ -1522,7 +1522,7 @@ agentic_ai_settings
 ```
   
 
-# Agent Claude Desktop non sécurisé (observateur en pause)
+# Agent Claude Desktop non sécurisé
 
 ## Menace
 
@@ -1577,7 +1577,7 @@ agentic_ai_settings
 ```
   
 
-# Agent OpenClaw non sécurisé (observateur en pause)
+# Agent OpenClaw non sécurisé
 
 ## Menace
 
@@ -1852,7 +1852,7 @@ agents_exposure
 ```
   
 
-# Agent Codex CLI non sécurisé (observateur en pause)
+# Agent Codex CLI non sécurisé
 
 ## Menace
 
@@ -1907,7 +1907,7 @@ agentic_ai_settings
 ```
   
 
-# Agent Hermes non sécurisé (observateur en pause)
+# Agent Hermes non sécurisé
 
 ## Menace
 
