@@ -185,6 +185,21 @@ Contents
 	* [Implémentation](#implmentation)
 	* [Remédiation](#remdiation)
 	* [Retour en arrière](#retour-en-arrire)
+* [Agent Cline non sécurisé](#agent-cline-non-scuris)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent Paseo non sécurisé](#agent-paseo-non-scuris)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
+* [Agent Pi non sécurisé](#agent-pi-non-scuris)
+	* [Menace](#menace)
+	* [Implémentation](#implmentation)
+	* [Remédiation](#remdiation)
+	* [Retour en arrière](#retour-en-arrire)
 
 # EDAMAME Helper inactif
 
@@ -1929,6 +1944,171 @@ Hermes Agent est installé mais EDAMAME ne le protège pas complètement : la d�
 **Script**
 ```sh
 unsecured_hermes
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent Cline non sécurisé
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Cline est installé mais EDAMAME ne le protège pas complètement : la détection des schémas d'attaque ou la détection de divergence d'intention est désactivée, aucun modèle d'IA n'arbitre, ou son observateur de transcripts est en pause. L'intention de l'agent n'est pas corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_cline
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent Paseo non sécurisé
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Paseo est installé mais EDAMAME ne le protège pas complètement : la détection des schémas d'attaque ou la détection de divergence d'intention est désactivée, aucun modèle d'IA n'arbitre, ou son observateur de transcripts est en pause. Paseo lance d'autres agents de code : EDAMAME lit leurs sessions dans le stockage propre à chaque agent, et seulement pour les agents pris en charge.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_paseo
+```
+  
+
+## Remédiation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Retour en arrière
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Agent Pi non sécurisé
+
+## Menace
+
+
+**Dimension : applications / Sévérité : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Pi est installé mais EDAMAME ne le protège pas complètement : la détection des schémas d'attaque ou la détection de divergence d'intention est désactivée, aucun modèle d'IA n'arbitre, ou son observateur de transcripts est en pause. L'intention de l'agent n'est pas corrélée avec la télémétrie système et l'agent est moins protégé.
+## Implémentation
+  
+
+|Testé pour|Action|Elevation|
+| :--- | :--- | :--- |
+|Linux 3|Ligne de commande|user|
+  
+
+
+**Script**
+```sh
+unsecured_pi
 ```
   
 

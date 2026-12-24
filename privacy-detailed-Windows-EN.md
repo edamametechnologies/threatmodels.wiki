@@ -53,6 +53,9 @@ By reporting a detailed score, you agree to share the following information with
   * AI agent exposes an unprotected MCP server
   * Codex CLI agent unsecured
   * Hermes agent unsecured
+  * Cline agent unsecured
+  * Paseo agent unsecured
+  * Pi agent unsecured
 
 This information is used solely by EDAMAME and is not shared with any third party.
 

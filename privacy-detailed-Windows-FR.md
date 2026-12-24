@@ -53,6 +53,9 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Un agent IA expose un serveur MCP non protege
   * Agent Codex CLI non sécurisé
   * Agent Hermes non sécurisé
+  * Agent Cline non sécurisé
+  * Agent Paseo non sécurisé
+  * Agent Pi non sécurisé
 
 Ces informations sont utilisées uniquement par EDAMAME et ne sont pas partagées avec des tiers.
 

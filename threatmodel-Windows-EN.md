@@ -205,6 +205,21 @@ Contents
 	* [Implementation](#implementation)
 	* [Remediation](#remediation)
 	* [Rollback](#rollback)
+* [Cline agent unsecured](#cline-agent-unsecured)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Paseo agent unsecured](#paseo-agent-unsecured)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
+* [Pi agent unsecured](#pi-agent-unsecured)
+	* [Threat](#threat)
+	* [Implementation](#implementation)
+	* [Remediation](#remediation)
+	* [Rollback](#rollback)
 
 # EDAMAME helper inactive
 
@@ -2272,6 +2287,171 @@ Hermes Agent is installed but EDAMAME does not fully protect it: attack-pattern 
 **Script**
 ```sh
 unsecured_hermes
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Cline agent unsecured
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Cline is installed but EDAMAME does not fully protect it: attack-pattern detection or intent-divergence detection is off, no AI model adjudicates, or its transcript observer is paused. Reasoning-plane intent is not correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_cline
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Paseo agent unsecured
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Paseo is installed but EDAMAME does not fully protect it: attack-pattern detection or intent-divergence detection is off, no AI model adjudicates, or its transcript observer is paused. Paseo launches other coding agents: EDAMAME reads their sessions in each agent's own store, and only for the agents it supports.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_paseo
+```
+  
+
+## Remediation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+## Rollback
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line||
+  
+
+
+**Script**
+```sh
+agentic_ai_settings
+```
+  
+
+# Pi agent unsecured
+
+## Threat
+
+
+**Dimension : applications / Severity : 2**
+
+*Tags : AI Agent Posture, Agentic Trust Controls,GOV-02-Agent-specific incident response, Agentic Trust Controls,GOV-04-Acceptable use and shadow-agent policy, Agentic Trust Controls,RBM-01-Behavioral telemetry generation, Agentic Trust Controls,RBM-02-Behavioral drift detection, Agentic Trust Controls,RBM-05-Runtime monitoring and anomaly handling, Agentic Trust Controls,RBM-06-Runtime enforcement and containment capability, Agentic Trust Controls,RBM-07-Telemetry review and SOC integration, Agentic Trust Controls,RII-04-Goal-integrity verification, Agentic Trust Controls,TUE-05-Circuit-breaker and kill-switch, ISO 27001:2022,A.5.10-Acceptable use of information and other associated assets, ISO 27001:2022,A.5.24-Information security incident management planning and preparation, ISO 27001:2022,A.8.16-Monitoring activities, ISO/IEC 42001:2023,A.6.2.6-AI system operation and monitoring, OWASP GenAI Agentic Top 10,ASI10-Rogue Agents*
+
+Pi is installed but EDAMAME does not fully protect it: attack-pattern detection or intent-divergence detection is off, no AI model adjudicates, or its transcript observer is paused. Reasoning-plane intent is not correlated with system telemetry, weakening agent posture.
+## Implementation
+  
+
+|Tested for|Action|Elevation|
+| :--- | :--- | :--- |
+|Windows 10|Command line|user|
+  
+
+
+**Script**
+```sh
+unsecured_pi
 ```
   
 

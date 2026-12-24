@@ -49,6 +49,9 @@ By reporting a detailed score, you agree to share the following information with
   * AI agent exposes an unprotected MCP server
   * Codex CLI agent unsecured
   * Hermes agent unsecured
+  * Cline agent unsecured
+  * Paseo agent unsecured
+  * Pi agent unsecured
 * The details of each failing AI agent security check listed above:
   * For every AI coding agent EDAMAME supports, whether it is installed on this machine and whether its transcript observer is running
   * The name of the agent a failure belongs to, for example `cursor` or `claude_code`

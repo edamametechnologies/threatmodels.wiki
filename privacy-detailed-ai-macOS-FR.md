@@ -57,6 +57,9 @@ En rapportant un score détaillé, vous acceptez de partager les informations su
   * Un agent IA expose un serveur MCP non protege
   * Agent Codex CLI non sécurisé
   * Agent Hermes non sécurisé
+  * Agent Cline non sécurisé
+  * Agent Paseo non sécurisé
+  * Agent Pi non sécurisé
 * Le détail de chaque test de sécurité IA en échec parmi ceux listés ci-dessus :
   * Pour chaque agent de codage IA pris en charge par EDAMAME, s'il est installé sur cette machine et si son observateur de transcriptions est actif
   * Le nom de l'agent concerné par l'échec, par exemple `cursor` ou `claude_code`
